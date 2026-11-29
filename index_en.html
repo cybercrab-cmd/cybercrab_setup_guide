@@ -174,20 +174,60 @@
         /* ================= Diagnostic Grid ================= */
         .diag-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
         .diag-item {
+            --ic: 56, 189, 248;
             background: var(--card-bg); border: 1px solid var(--border); padding: 18px;
             border-radius: 16px; cursor: pointer; display: flex; align-items: center; gap: 15px;
             transition: 0.2s;
         }
-        .diag-item:hover { border-color: var(--accent); background: rgba(56, 189, 248, 0.05); transform: translateY(-2px); }
-        .diag-item i { font-style: normal; font-size: 1.6rem; }
+        .diag-item:hover {
+            border-color: rgb(var(--ic));
+            background: rgba(var(--ic), 0.06);
+            transform: translateY(-2px);
+        }
+        .diag-item i {
+            font-style: normal;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(var(--ic), 0.12);
+            color: rgb(var(--ic));
+            flex-shrink: 0;
+        }
+        .diag-item i svg {
+            width: 22px;
+            height: 22px;
+        }
         .diag-item .label-box { flex-grow: 1; display: flex; flex-direction: column; }
         .diag-item .label-heading { font-weight: 700; font-size: 1.05rem; color: #fff; margin-bottom: 2px; }
         .diag-item .label-desc { font-size: 0.85rem; color: var(--text-muted); }
 
-        .diag-item:active, .app-btn:active, .btn-mini:active, .support-item:active {
-            transform: scale(0.97); background: rgba(56, 189, 248, 0.1);
+        /* Цвета пунктов главного меню */
+        .diag-item[onclick*="view-setup"]         { --ic: 52, 211, 153; }  /* Изумрудный */
+        .diag-item[onclick*="view-payment"]       { --ic: 251, 191, 36; }  /* Янтарный */
+        .diag-item[onclick*="view-per-app"]       { --ic: 129, 140, 248; } /* Индиго */
+        .diag-item[onclick*="view-issues"]        { --ic: 251, 113, 133; } /* Коралловый */
+        .diag-item[onclick*="view-v2ray-routing"] { --ic: 192, 132, 252; } /* Фиолетовый */
+        .diag-item[onclick*="view-share"]         { --ic: 34, 211, 238; }  /* Бирюзовый */
+        .diag-item[onclick*="view-tv"]            { --ic: 251, 146, 60; }  /* Оранжевый */
+        .diag-item[onclick*="view-faq"]           { --ic: 56, 189, 248; }  /* Голубой */
+
+        /* Цвета подменю «Проблемы с VPN» */
+        .diag-item[onclick*="view-issue-connect"]  { --ic: 251, 113, 133; } /* Коралловый */
+        .diag-item[onclick*="view-issue-internet"] { --ic: 251, 146, 60; }  /* Оранжевый */
+        .diag-item[onclick*="view-slow-internet"]  { --ic: 251, 191, 36; }  /* Янтарный */
+
+        /* Нейтральная подложка для белых логотипов приложений в Split Tunneling */
+        #view-per-app .diag-item i {
+            background: rgba(255, 255, 255, 0.08);
         }
 
+        .diag-item:active, .app-btn:active, .support-item:active {
+            transform: scale(0.97);
+        }
+        
         /* ================= Views & Info Blocks ================= */
         .view { display: none; animation: fadeIn 0.2s cubic-bezier(0.2, 1, 0.3, 1); }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
@@ -196,7 +236,34 @@
         .content-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 15px; }
         
         .instant-fix { background: rgba(16, 185, 129, 0.1); border: 1px solid var(--success); padding: 15px; border-radius: 12px; margin-bottom: 15px; font-size: 0.9rem; }
-        .instant-fix::before { content: '⚡ Quick Solution'; display: block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: var(--success); margin-bottom: 4px; }
+        .instant-fix::before {
+            content: 'Quick Solution';
+            display: flex;
+            align-items: center;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--success);
+            margin-bottom: 6px;
+            padding-left: 19px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310b981' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='13 3 13 10 19 10 11 21 11 14 5 14 13 3'/%3E%3C/svg%3E") left center / 14px 14px no-repeat;
+        }
+
+        .box-icon {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+        }
+
+        .info-box-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
         
         .success-finish { background: rgba(16, 185, 129, 0.15); border: 1px solid var(--success); padding: 15px; border-radius: 12px; font-size: 0.95rem; text-align: center; font-weight: 600; }
         .sol-card { background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 12px; border-radius: 12px; margin-bottom: 10px; }
@@ -341,7 +408,7 @@
 
                         <div class="warning-box">
                             <div class="warning-box-header">
-                                ⚠️ <b>Time Limit</b> 
+                                <svg class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"/><path d="M12 16h.01"/></svg> <b>Time Limit</b> 
                             </div>
                             <p>
                                 Demo profile access time is limited. Please use this option for initial testing and app setup only.
@@ -375,7 +442,7 @@
 
         <div class="warning-box" style="margin-bottom: 24px;">
             <div class="warning-box-header">
-                💡 <b>Cleanup Tip:</b> 
+                <svg class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg> <b>Cleanup Tip:</b> 
             </div>
             <p>
                 After setting up your main subscription, don't forget to delete the demo profile (🦀[trial]) so you don't get confused between servers later.
@@ -384,7 +451,7 @@
 
         <div class="diag-grid">
             <div class="diag-item" onclick="showView('view-setup')">
-                <i>🚀</i>
+                <i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3" /><path d="M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3" /><circle cx="15" cy="9" r="1" /></svg></i>
                 <div class="label-box">
                   <span class="label-heading">Connect for free</span>
                   <span class="label-desc">Quick start guide for new users</span>
@@ -392,7 +459,7 @@
             </div>
 
             <div class="diag-item" onclick="showView('view-payment')">
-                <i>💳</i>
+                <i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3" /><line x1="3" y1="10" x2="21" y2="10" /><line x1="7" y1="15" x2="7.01" y2="15" /><line x1="11" y1="15" x2="13" y2="15" /></svg></i>
                 <div class="label-box">
                   <span class="label-heading">How to pay for a subscription?</span>
                   <span class="label-desc">Pay via SBP, Telegram Stars, or cryptocurrency</span>
@@ -400,7 +467,7 @@
             </div>
 
             <div class="diag-item" onclick="showView('view-per-app')">
-                <i>📱</i>
+                <i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2" /><line x1="11" y1="4" x2="13" y2="4" /><line x1="12" y1="17" x2="12" y2="17.01" /></svg></i>
                 <div class="label-box">
                   <span class="label-heading">V&ZeroWidthSpace;Р&ZeroWidthSpace;N for selected apps</span>
                   <span class="label-desc">Split Tunneling on Android</span>
@@ -408,7 +475,7 @@
             </div>
 
             <div class="diag-item" onclick="showView('view-issues')">
-                <i>🔧</i>
+                <i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10h3v-3l-3.5 -3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1 -3 3l-6 -6a6 6 0 0 1 -8 -8l3.5 3.5" /></svg></i>
                 <div class="label-box">
                   <span class="label-heading">Issues with V&ZeroWidthSpace;Р&ZeroWidthSpace;N?</span>
                   <span class="label-desc">Not connecting or no internet access</span>
@@ -416,7 +483,7 @@
             </div>
 
             <div class="diag-item" onclick="showView('view-v2ray-routing')">
-                <i>🧬</i>
+                <i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2" /><circle cx="18" cy="5" r="2" /><path d="M8 19h8.5a3.5 3.5 0 0 0 0 -7h-9a3.5 3.5 0 0 1 0 -7h8.5" /></svg></i>
                 <div class="label-box">
                   <span class="label-heading">Smart routing in v2raytun</span>
                   <span class="label-desc">Configure traffic rules in the app</span>
@@ -424,7 +491,7 @@
             </div>
 
             <div class="diag-item" onclick="showView('view-share')">
-                <i>📲</i>
+                <i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><path d="M14 14h3v3h-3z" /><path d="M20 14v.01" /><path d="M14 20v.01" /><path d="M17 20h3v-3" /></svg></i>
                 <div class="label-box">
                   <span class="label-heading">How to share a subscription?</span>
                   <span class="label-desc">Transfer to another device via QR code</span>
@@ -432,7 +499,7 @@
             </div>
 
             <div class="diag-item" onclick="showView('view-tv')">
-                <i>📺</i>
+                <i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2" /><polyline points="16 3 12 7 8 3" /></svg></i>
                 <div class="label-box">
                   <span class="label-heading">Set up on a TV</span>
                   <span class="label-desc">Android TV &amp; Smart TV (LocalSend)</span>
@@ -440,7 +507,7 @@
             </div>
 
             <div class="diag-item" onclick="showView('view-faq')">
-                <i>❓</i>
+                <i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><line x1="12" y1="17" x2="12" y2="17.01" /><path d="M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4" /></svg></i>
                 <div class="label-box">
                   <span class="label-heading">Other questions</span>
                   <span class="label-desc">Servers, subscriptions, routing modes</span>
@@ -463,7 +530,7 @@
 
         <div class="warning-box">
             <div class="warning-box-header">
-                <i>💡</i> <b>Cleanup Tip:</b> 
+                <svg class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg> <b>Cleanup Tip:</b> 
             </div>
             <p>
                 If you previously used the demo profile from the website, remove the <b>🦀[trial]</b> profile from your app list after setting up your main subscription to avoid server confusion.
@@ -493,7 +560,7 @@
 
         <div class="warning-box">
             <div class="warning-box-header">
-                <i>💡</i> <b>Cleanup Tip:</b> 
+                <svg class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg> <b>Cleanup Tip:</b> 
             </div>
             <p>
                 If you previously used the demo profile from the website, remove the <b>🦀[trial]</b> profile from your app list after setting up your main subscription to avoid server confusion.
@@ -504,9 +571,18 @@
     <div id="view-issues" class="view">
         <div class="back-nav" onclick="showView('view-main')">← Back</div>
         <div class="diag-grid">
-            <div class="diag-item" onclick="showView('view-issue-connect')"><i>🔌</i> <div class="label">Won't connect</div></div>
-            <div class="diag-item" onclick="showView('view-issue-internet')"><i>🌐</i> <div class="label">Connected, but no internet</div></div>
-            <div class="diag-item" onclick="showView('view-slow-internet')"><i>🐌</i> <div class="label">Slow connection</div></div>
+            <div class="diag-item" onclick="showView('view-issue-connect')">
+                <i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.785 6l8.215 8.215l-2.054 2.054a5.81 5.81 0 1 1 -8.215 -8.215l2.054 -2.054z" /><path d="M4 20l3.5 -3.5" /><path d="M15 4l-3.5 3.5" /><path d="M20 9l-3.5 3.5" /></svg></i>
+                <div class="label">Won't connect</div>
+            </div>
+            <div class="diag-item" onclick="showView('view-issue-internet')">
+                <i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><line x1="3.6" y1="9" x2="20.4" y2="9" /><line x1="3.6" y1="15" x2="20.4" y2="15" /><path d="M11.5 3a17 17 0 0 0 0 18" /><path d="M12.5 3a17 17 0 0 1 0 18" /></svg></i>
+                <div class="label">Connected, but no internet</div>
+            </div>
+            <div class="diag-item" onclick="showView('view-slow-internet')">
+                <i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="1" /><line x1="13.41" y1="10.59" x2="16" y2="8" /><path d="M7 12a5 5 0 0 1 5 -5" /></svg></i>
+                <div class="label">Slow connection</div>
+            </div>
         </div>
     </div>
 
@@ -555,8 +631,11 @@
             <div class="sol-card"><b>4. Activation</b><p>Go back to "Traffic Rules" and turn on the top toggle "Enable feature".</p></div>
 
             <div class="info-box">
-                <i>💡 <b>Why enable this?</b><br>
-                This rule instructs the app to sort traffic automatically: local websites and banking apps (Sberbank, Gosuslugi) connect directly, while international services use the encrypted V&ZeroWidthSpace;Р&ZeroWidthSpace;N connection. You won't need to constantly toggle the app on and off.</i>
+                <div class="info-box-header">
+                    <svg class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg>
+                    <span>Why enable this?</span>
+                </div>
+                This rule instructs the app to sort traffic automatically: local websites and banking apps (Sberbank, Gosuslugi) connect directly, while international services use the encrypted V&ZeroWidthSpace;Р&ZeroWidthSpace;N connection. You won't need to constantly toggle the app on and off.
             </div>
         </div>
     </div>
@@ -588,7 +667,7 @@
 
         <div class="warning-box">
             <div class="warning-box-header">
-                <i>💡</i> <b>Important:</b> 
+                <svg class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg> <b>Important:</b> 
             </div>
             <p>This QR code contains your personal key. Do not share it publicly.</p>
         </div>
@@ -631,7 +710,7 @@
             <p style="margin-top:8px; font-size:0.8rem; opacity:0.8;">Then find the apps you need (browser, work apps, etc.) in the list and check them.</p>
         </div>
         <div class="warning-box">
-            <div class="warning-box-header"><i>💡</i> <b>Important:</b></div>
+            <div class="warning-box-header"><svg class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg> <b>Important:</b></div>
             <p>After changing Split Tunneling settings, disconnect and reconnect in the app to apply the changes.</p>
         </div>
     </div>
@@ -644,7 +723,7 @@
             <p style="margin-top:8px; font-size:0.8rem; opacity:0.8;">Select the apps from the list or use the search bar.</p>
         </div>
         <div class="warning-box">
-            <div class="warning-box-header"><i>💡</i> <b>Important:</b></div>
+            <div class="warning-box-header"><svg class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg> <b>Important:</b></div>
             <p>After changing Split Tunneling settings, disconnect and reconnect in the app to apply the changes.</p>
         </div>
     </div>
@@ -657,7 +736,7 @@
             <p style="margin-top:8px; font-size:0.8rem; opacity:0.8;">Select the desired apps from the list that appears.</p>
         </div>
         <div class="warning-box">
-            <div class="warning-box-header"><i>💡</i> <b>Important:</b></div>
+            <div class="warning-box-header"><svg class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg> <b>Important:</b></div>
             <p>After changing Split Tunneling settings, disconnect and reconnect in the app to apply the changes.</p>
         </div>
     </div>
