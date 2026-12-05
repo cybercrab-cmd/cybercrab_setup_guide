@@ -6,305 +6,138 @@
     <title>V&ZeroWidthSpace;Р&ZeroWidthSpace;N Setup Guide | CyberCrab</title>
     <style>
         /* ================= Variables & Base ================= */
-        :root {
-            --bg-color: #0f172a; --card-bg: #1e293b; --text-main: #f8fafc;
-            --text-muted: #94a3b8; --accent: #38bdf8; --border: #334155;
-            --success: #10b981; --warning: #f59e0b; --danger: #ef4444;
-        }
-        
-        * { 
-            box-sizing: border-box; 
-            -webkit-tap-highlight-color: transparent; 
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color); color: var(--text-main);
-            margin: 0; padding: 20px; line-height: 1.6;
-        }
-        
+        :root { --bg-color: #0f172a; --card-bg: #1e293b; --text-main: #f8fafc; --text-muted: #94a3b8; --accent: #38bdf8; --border: #334155; --success: #10b981; --warning: #f59e0b; --danger: #ef4444; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg-color); color: var(--text-main); margin: 0; padding: 20px; line-height: 1.6; }
         .container { max-width: 600px; margin: 0 auto; }
 
         /* ================= Header & Logo ================= */
-        .header { 
-            display: flex; justify-content: space-between; align-items: center; 
-            padding: 10px 20px; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; 
-        }
-
+        .header { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
         .logo-box { display: flex; align-items: center; }
         .logo-box img { margin-right: 16px; height: 100px; width: auto; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .logo-box:hover img { transform: scale(1.08) rotate(-3deg); }
         .logo-box span { font-weight: 800; font-size: 1.8rem; letter-spacing: -1px; }
         .logo-text { white-space: nowrap; font-weight: bold; }
         .vpn-text { margin-left: 2px; color: #007bff; }
-
-        .lang-link { 
-            color: var(--text-muted); text-decoration: none; font-size: 0.8rem; 
-            font-weight: 600; padding: 5px 12px; border: 1px solid var(--border); 
-            border-radius: 20px; transition: 0.2s; 
-        }
+        .lang-link { color: var(--text-muted); text-decoration: none; font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border: 1px solid var(--border); border-radius: 20px; transition: 0.2s; }
         .lang-link:hover { color: var(--accent); border-color: var(--accent); }
 
         /* ================= App Buttons ================= */
-        .app-links { 
-            display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; 
-        }
-        .app-btn { 
-            display: flex;
-            flex: 1 1 130px;
-            justify-content: center;
-            align-items: center; gap: 8px; 
-            background: rgba(255,255,255,0.05); border: 1px solid var(--border); 
-            padding: 10px 16px;
-            border-radius: 8px; color: var(--text-main); 
-            text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: all 0.2s ease; 
-            white-space: nowrap;
-        }
-        .app-btn:hover { 
-            background: rgba(56, 189, 248, 0.1); border-color: var(--accent); 
-            color: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(56, 189, 248, 0.15); 
-        }
-        .app-btn svg { 
-            width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; 
-        }
+        .app-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+        .app-btn { display: flex; flex: 1 1 130px; justify-content: center; align-items: center; gap: 8px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 10px 16px; border-radius: 8px; color: var(--text-main); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: all 0.2s ease; white-space: nowrap; }
+        .app-btn:hover { background: rgba(56, 189, 248, 0.1); border-color: var(--accent); color: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(56, 189, 248, 0.15); }
+        .app-btn svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
 
-        /* ================= Timeline (Setup Guide) ================= */
-        .stepper-card {
-            background: var(--card-bg); padding-left: 8px; padding-bottom: 20px; padding-right: 20px; padding-top: 20px; border-radius: 18px;
-            margin-bottom: 25px; border: 1px solid var(--border);
-            border-top: 4px solid #108eb9;
-        }
-        .stepper-card h3 { margin: 0 0 25px 0; text-align: center; font-size: 1.2rem; }
-        
+        /* ================= Timeline (Collapsible Setup Guide) ================= */
+        .stepper-card { background: linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(14, 116, 144, 0.12) 100%), var(--card-bg); border-radius: 18px; margin-bottom: 20px; border: 1px solid rgba(56, 189, 248, 0.42); border-top: 4px solid var(--accent); box-shadow: 0 6px 24px rgba(14, 165, 233, 0.14); overflow: hidden; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+        .stepper-card:hover { border-color: rgba(56, 189, 248, 0.72); border-top-color: var(--accent); box-shadow: 0 8px 28px rgba(56, 189, 248, 0.22); }
+        .stepper-summary { padding: 18px 20px; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; user-select: none; transition: background 0.2s ease; }
+        .stepper-summary::-webkit-details-marker { display: none; }
+        .stepper-summary:hover { background: rgba(56, 189, 248, 0.08); }
+        .stepper-summary-text { display: flex; flex-direction: column; }
+        .stepper-summary-title { font-weight: 700; font-size: 1.15rem; color: var(--text-main); }
+        .stepper-summary-desc { font-size: 0.85rem; color: #bae6fd; opacity: 0.85; margin-top: 2px; }
+        .stepper-chevron { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; transition: transform 0.25s ease; }
+        .stepper-card[open] .stepper-chevron { transform: rotate(180deg); }
+        .stepper-body { background: var(--card-bg); padding: 18px 20px 20px 8px; border-top: 1px solid rgba(56, 189, 248, 0.25); }
+        .stepper-body .warning-box { margin-top: 20px; margin-left: 12px; }
         .timeline { position: relative; padding-left: 10px; }
-        .timeline::before {
-            content: ''; position: absolute; left: 24px; top: 10px; bottom: 30px;
-            width: 2px; background: var(--border);
-        }
-        
+        .timeline::before { content: ''; position: absolute; left: 24px; top: 10px; bottom: 30px; width: 2px; background: var(--border); }
         .timeline-step { display: flex; position: relative; margin-bottom: 30px; align-items: flex-start; }
         .timeline-step:last-child { margin-bottom: 0; }
-        
-        .timeline-icon {
-            width: 30px; height: 30px; background: var(--card-bg); border: 2px solid var(--accent);
-            color: var(--accent); border-radius: 50%; display: flex; align-items: center;
-            justify-content: center; font-weight: 800; font-size: 0.9rem;
-            margin-right: 18px; z-index: 1; flex-shrink: 0;
-        }
-        
+        .timeline-icon { width: 30px; height: 30px; background: var(--card-bg); border: 2px solid var(--accent); color: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; margin-right: 18px; z-index: 1; flex-shrink: 0; }
         .timeline-content { padding-top: 2px; width: 100%; }
         .timeline-content b { color: #fff; font-size: 1rem; display: block; margin-bottom: 5px; }
         .timeline-content p { margin: 0; font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
-
-        .timeline-content p b {
-            display: inline;
-            margin-bottom: 0;
-        }
+        .timeline-content p b { display: inline; margin-bottom: 0; }
 
         /* ================= Cards ================= */
-        .card { 
-            background-color: var(--card-bg); border-radius: 16px; padding: 25px; 
-            margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
-            border: 1px solid var(--border); position: relative; overflow: hidden; 
-        }
+        .card { background-color: var(--card-bg); border-radius: 16px; padding: 25px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border: 1px solid var(--border); position: relative; overflow: hidden; }
         .card-support { border-bottom: 4px solid var(--warning); margin-top: 25px; }
 
         /* ================= Unified Buttons (Bot & Trial) ================= */
-        .btn-main {
-            display: flex; align-items: center; justify-content: center; gap: 10px;
-            width: 100%; border: none; padding: 0 24px; border-radius: 14px;
-            height: 56px;
-            margin-top: 15px;
-            font-family: inherit; font-weight: 700; font-size: 1.05rem; 
-            cursor: pointer; text-decoration: none; transition: all 0.3s ease;
-            box-sizing: border-box; color: #282735 !important;
-        }
-        
-        .btn-bot { 
-            background: linear-gradient(135deg, var(--accent) 0%, #02c7a9 100%); 
-            box-shadow: 0 4px 15px rgba(16, 185, 165, 0.2); 
-        }
-        .btn-bot:hover { 
-            background: linear-gradient(135deg, #02c7a9 100%, #0284c7 100%);
-            transform: translateY(-2px); box-shadow: 0 6px 20px rgba(9, 239, 216, 0.5);
-        }
-
-        .btn-trial {
-            background: linear-gradient(135deg, var(--accent) 0%, #02c7a9 100%); 
-            box-shadow: 0 4px 15px rgba(16, 185, 165, 0.2); 
-            color: #282735 !important;
-        }
-        .btn-trial:hover {
-            background: linear-gradient(135deg, #02c7a9 100%, #0284c7 100%);
-            transform: translateY(-2px); box-shadow: 0 6px 20px rgba(9, 239, 216, 0.5);
-        }
-        .btn-trial:disabled {
-            background: var(--border); color: var(--text-muted) !important;
-            cursor: not-allowed; box-shadow: none; transform: none;
-        }
-
-        .vpn-trial-wrapper {
-            margin-bottom: 0;
-            width: 100%;
-        }
-        
-        #vpn-status {
-            margin-top: 8px;
-            font-size: 0.85rem;
-            min-height: 0px;
-            text-align: center;
-        }
+        .btn-main { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; border: none; padding: 0 24px; border-radius: 14px; height: 56px; margin-top: 15px; font-family: inherit; font-weight: 700; font-size: 1.05rem; cursor: pointer; text-decoration: none; transition: all 0.3s ease; box-sizing: border-box; color: #282735 !important; }
+        .btn-bot { background: linear-gradient(135deg, var(--accent) 0%, #02c7a9 100%); box-shadow: 0 4px 15px rgba(16, 185, 165, 0.2); }
+        .btn-bot:hover { background: linear-gradient(135deg, #02c7a9 100%, #0284c7 100%); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(9, 239, 216, 0.5); }
+        .btn-trial { background: linear-gradient(135deg, var(--accent) 0%, #02c7a9 100%); box-shadow: 0 4px 15px rgba(16, 185, 165, 0.2); color: #282735 !important; gap: 0; padding: 0 16px; }
+        .btn-trial:hover { background: linear-gradient(135deg, #02c7a9 100%, #0284c7 100%); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(9, 239, 216, 0.5); }
+        .btn-trial:disabled { background: var(--border); color: var(--text-muted) !important; cursor: not-allowed; box-shadow: none; transform: none; }
+        .btn-os-icon { width: 20px; height: 20px; flex-shrink: 0; }
+        .btn-sep { width: 1px; height: 20px; background: currentColor; opacity: 0.28; margin: 0 12px; flex-shrink: 0; }
+        .btn-trial-label { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+        .btn-trial .btn-trial-label { order: 1; }
+        .btn-trial .btn-sep { order: 2; }
+        .btn-trial .btn-os-icon { order: 3; }
+        .btn-trial-label svg { width: 20px; height: 20px; flex-shrink: 0; }
+        .vpn-trial-wrapper { margin-bottom: 0; width: 100%; }
+        #vpn-status { margin-top: 8px; font-size: 0.85rem; min-height: 0px; text-align: center; }
         .status-loading { color: var(--accent); }
         .status-success { color: var(--success); font-weight: bold; }
         .status-error { color: var(--danger); font-weight: bold; }
-        
-        .fallback-btn {
-            display: inline-block;
-            margin-top: 10px;
-            padding: 8px 16px;
-            background: rgba(56, 189, 248, 0.1);
-            color: var(--accent);
-            text-decoration: none;
-            border-radius: 8px;
-            border: 1px solid var(--accent);
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
+        .fallback-btn { display: inline-block; margin-top: 10px; padding: 8px 16px; background: rgba(56, 189, 248, 0.1); color: var(--accent); text-decoration: none; border-radius: 8px; border: 1px solid var(--accent); font-size: 0.85rem; font-weight: 600; }
 
         /* ================= Diagnostic Grid ================= */
         .diag-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-        .diag-item {
-            --ic: 56, 189, 248;
-            background: var(--card-bg); border: 1px solid var(--border); padding: 18px;
-            border-radius: 16px; cursor: pointer; display: flex; align-items: center; gap: 15px;
-            transition: 0.2s;
-        }
-        .diag-item:hover {
-            border-color: rgb(var(--ic));
-            background: rgba(var(--ic), 0.06);
-            transform: translateY(-2px);
-        }
-        .diag-item i {
-            font-style: normal;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: rgba(var(--ic), 0.12);
-            color: rgb(var(--ic));
-            flex-shrink: 0;
-        }
-        .diag-item i svg {
-            width: 22px;
-            height: 22px;
-        }
+        .diag-item { --ic: 56, 189, 248; background: var(--card-bg); border: 1px solid var(--border); padding: 18px; border-radius: 16px; cursor: pointer; display: flex; align-items: center; gap: 15px; transition: 0.2s; }
+        .diag-item:hover { border-color: rgb(var(--ic)); background: rgba(var(--ic), 0.06); transform: translateY(-2px); }
+        .diag-item i { font-style: normal; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px; background: rgba(var(--ic), 0.12); color: rgb(var(--ic)); flex-shrink: 0; }
+        .diag-item i svg { width: 22px; height: 22px; }
         .diag-item .label-box { flex-grow: 1; display: flex; flex-direction: column; }
         .diag-item .label-heading { font-weight: 700; font-size: 1.05rem; color: #fff; margin-bottom: 2px; }
         .diag-item .label-desc { font-size: 0.85rem; color: var(--text-muted); }
 
-        /* Цвета пунктов главного меню */
-        .diag-item[onclick*="view-setup"]         { --ic: 52, 211, 153; }  /* Изумрудный */
-        .diag-item[onclick*="view-payment"]       { --ic: 251, 191, 36; }  /* Янтарный */
-        .diag-item[onclick*="view-per-app"]       { --ic: 129, 140, 248; } /* Индиго */
-        .diag-item[onclick*="view-issues"]        { --ic: 251, 113, 133; } /* Коралловый */
-        .diag-item[onclick*="view-v2ray-routing"] { --ic: 192, 132, 252; } /* Фиолетовый */
-        .diag-item[onclick*="view-share"]         { --ic: 34, 211, 238; }  /* Бирюзовый */
-        .diag-item[onclick*="view-tv"]            { --ic: 251, 146, 60; }  /* Оранжевый */
-        .diag-item[onclick*="view-faq"]           { --ic: 56, 189, 248; }  /* Голубой */
+        /* Main menu item colors */
+        .diag-item[onclick*="view-setup"] { --ic: 52, 211, 153; }
+        .diag-item[onclick*="view-payment"] { --ic: 251, 191, 36; }
+        .diag-item[onclick*="view-devices"] { --ic: 244, 114, 182; }
+        .diag-item[onclick*="view-per-app"] { --ic: 129, 140, 248; }
+        .diag-item[onclick*="view-issues"] { --ic: 251, 113, 133; }
+        .diag-item[onclick*="view-v2ray-routing"] { --ic: 192, 132, 252; }
+        .diag-item[onclick*="view-share"] { --ic: 34, 211, 238; }
+        .diag-item[onclick*="view-tv"] { --ic: 251, 146, 60; }
+        .diag-item[onclick*="view-faq"] { --ic: 56, 189, 248; }
 
-        /* Цвета подменю «Проблемы с VPN» */
-        .diag-item[onclick*="view-issue-connect"]  { --ic: 251, 113, 133; } /* Коралловый */
-        .diag-item[onclick*="view-issue-internet"] { --ic: 251, 146, 60; }  /* Оранжевый */
-        .diag-item[onclick*="view-slow-internet"]  { --ic: 251, 191, 36; }  /* Янтарный */
+        /* "Issues with VPN" submenu colors */
+        .diag-item[onclick*="view-issue-connect"] { --ic: 251, 113, 133; }
+        .diag-item[onclick*="view-issue-internet"] { --ic: 251, 146, 60; }
+        .diag-item[onclick*="view-slow-internet"] { --ic: 251, 191, 36; }
 
-        /* Нейтральная подложка для белых логотипов приложений в Split Tunneling */
-        #view-per-app .diag-item i {
-            background: rgba(255, 255, 255, 0.08);
-        }
+        /* Neutral icon background for white app logos in Split Tunneling */
+        #view-per-app .diag-item i { background: rgba(255, 255, 255, 0.08); }
+        .diag-item:active, .app-btn:active, .support-item:active { transform: scale(0.97); }
 
-        .diag-item:active, .app-btn:active, .support-item:active {
-            transform: scale(0.97);
-        }
-        
         /* ================= Views & Info Blocks ================= */
         .view { display: none; animation: fadeIn 0.2s cubic-bezier(0.2, 1, 0.3, 1); }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-        
         .back-nav { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); cursor: pointer; margin-bottom: 15px; font-weight: 600; font-size: 0.9rem; }
         .content-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 15px; }
-        
         .instant-fix { background: rgba(16, 185, 129, 0.1); border: 1px solid var(--success); padding: 15px; border-radius: 12px; margin-bottom: 15px; font-size: 0.9rem; }
-        .instant-fix::before {
-            content: 'Quick Solution';
-            display: flex;
-            align-items: center;
-            font-size: 0.7rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            color: var(--success);
-            margin-bottom: 6px;
-            padding-left: 19px;
-            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310b981' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='13 3 13 10 19 10 11 21 11 14 5 14 13 3'/%3E%3C/svg%3E") left center / 14px 14px no-repeat;
-        }
-
-        .box-icon {
-            width: 17px;
-            height: 17px;
-            flex-shrink: 0;
-        }
-
-        .info-box-header {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--accent);
-            font-size: 0.9rem;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-        
+        .instant-fix::before { content: 'Quick Solution'; display: flex; align-items: center; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: var(--success); margin-bottom: 6px; padding-left: 19px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310b981' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='13 3 13 10 19 10 11 21 11 14 5 14 13 3'/%3E%3C/svg%3E") left center / 14px 14px no-repeat; }
+        .box-icon { width: 17px; height: 17px; flex-shrink: 0; }
+        .info-box-header { display: flex; align-items: center; gap: 8px; color: var(--accent); font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
         .success-finish { background: rgba(16, 185, 129, 0.15); border: 1px solid var(--success); padding: 15px; border-radius: 12px; font-size: 0.95rem; text-align: center; font-weight: 600; }
         .sol-card { background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 12px; border-radius: 12px; margin-bottom: 10px; }
         .sol-card b { color: var(--accent); font-size: 0.95rem; display: block; }
         .sol-card p { margin: 4px 0 0; font-size: 0.85rem; color: var(--text-muted); }
-
+        .sol-card p b { display: inline; color: var(--text-main); font-size: inherit; }
+        .sol-list { margin: 8px 0 0; padding-left: 18px; font-size: 0.85rem; color: var(--text-muted); }
+        .sol-list li { margin-bottom: 6px; }
+        .sol-list li:last-child { margin-bottom: 0; }
+        .sol-list strong { color: var(--text-main); }
         .info-box { background: rgba(56, 189, 248, 0.1); border-left: 4px solid var(--accent); padding: 15px; border-radius: 0 8px 8px 0; margin-top: 15px; font-size: 0.85rem; }
         .toggle-btn { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; margin-top: 8px; }
         .screenshot-content img { width: 100%; border-radius: 8px; margin-top: 10px; }
         .cyber-link { color: var(--accent); text-decoration: none; font-weight: bold; border-bottom: 1px dashed; }
 
         /* ================= Warning / Tip Box ================= */
-        .warning-box {
-            margin-top: 12px;
-            padding: 12px;
-            border-radius: 10px;
-            border: 1px dashed var(--warning);
-            background: rgba(245, 158, 11, 0.03);
-        }
+        .warning-box { margin-top: 12px; padding: 12px; border-radius: 10px; border: 1px dashed var(--warning); background: rgba(245, 158, 11, 0.03); }
+        .warning-box p { margin: 6px 0 0; font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; }
+        .warning-box-header { display: flex; align-items: center; gap: 8px; color: var(--warning); font-size: 0.85rem; font-weight: 700; }
+        .warning-box-header b { display: inline !important; color: inherit !important; margin-bottom: 0 !important; }
 
-        .warning-box p {
-            margin: 6px 0 0;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            line-height: 1.4;
-        }
-        .warning-box-header {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--warning);
-            font-size: 0.85rem;
-            font-weight: 700;
-        }
-        
         /* ================= FAQ ================= */
         .faq-item { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
-        .faq-item summary {
-            padding: 15px; cursor: pointer; color: var(--accent); font-weight: 700; font-size: 1rem;
-            list-style: none; display: flex; justify-content: space-between; align-items: center; transition: background 0.3s;
-        }
+        .faq-item summary { padding: 15px; cursor: pointer; color: var(--accent); font-weight: 700; font-size: 1rem; list-style: none; display: flex; justify-content: space-between; align-items: center; transition: background 0.3s; }
         .faq-item summary:hover { background: rgba(255,255,255,0.02); }
         .faq-item summary::-webkit-details-marker { display: none; }
         .faq-item summary::after { content: '▼'; font-size: 0.7rem; transition: transform 0.3s; opacity: 0.5; }
@@ -314,11 +147,7 @@
         /* ================= Support ================= */
         .support-title { color: var(--warning); font-size: 1.2rem; font-weight: bold; margin-bottom: 10px; text-align: center; }
         .support-links-grid { display: flex; flex-direction: column; gap: 10px; }
-        .support-item {
-            display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-main);
-            background: rgba(255,255,255,0.02); padding: 12px 18px; border-radius: 12px;
-            border: 1px solid var(--border); transition: 0.2s; font-weight: 600; font-size: 0.9rem;
-        }
+        .support-item { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-main); background: rgba(255,255,255,0.02); padding: 12px 18px; border-radius: 12px; border: 1px solid var(--border); transition: 0.2s; font-weight: 600; font-size: 0.9rem; }
         .support-item:hover { border-color: var(--warning); background: rgba(245, 158, 11, 0.05); transform: translateX(5px); }
         .support-icon { width: 18px; height: 18px; color: var(--warning); flex-shrink: 0; }
 
@@ -328,20 +157,15 @@
         .footer-links a:hover { color: var(--accent); }
         .copyright { margin-top: 10px; color: var(--text-muted); opacity: 0.6; }
 
-        .warning-box-header b {
-            display: inline !important;
-            color: inherit !important;
-            margin-bottom: 0 !important;
-        }
-
         /* ================= Responsive (Media Queries) ================= */
         @media (max-width: 600px) {
-            html { font-size: 14px; } 
+            html { font-size: 14px; }
             .header { padding: 10px; margin-bottom: 15px; }
             .logo-box img { height: 70px; margin-right: 8px; }
-            .logo-box span { font-size: 1.3rem; } 
+            .logo-box span { font-size: 1.3rem; }
             .lang-link { font-size: 0.75rem; padding: 4px 10px; }
             .card { padding: 15px; }
+            .btn-main { padding: 0 14px; font-size: 0.95rem; height: 52px; }
         }
     </style>
 
@@ -364,90 +188,107 @@
 
     <div id="view-main" class="view" style="display: block;">
 
-        <div class="stepper-card">
-            <h3>How to set it up?</h3>
-            <div class="timeline">
-                
-                <div class="timeline-step">
-                    <div class="timeline-icon">1</div>
-                    <div class="timeline-content">
-                        <b>Install the app</b>
-                        <p>To get started, download the free app for your device:</p>
-                        <div class="app-links">
-                            <a href="https://apps.apple.com/ru/app/rabbithole-vpn-client/id6683309629" target="_blank" class="app-btn"><svg viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.943 3.96.988 1.695.046 2.682-1.42 3.685-2.919 1.154-1.714 1.63-3.383 1.66-3.469-.036-.015-3.238-1.246-3.264-4.97-.02-3.09 2.518-4.57 2.625-4.636-1.455-2.13-3.69-2.42-4.524-2.47-1.748-.12-3.526 1.066-4.468 1.066M14.78 4.092c.783-.951 1.309-2.276 1.164-3.592-1.127.045-2.515.752-3.322 1.713-.728.85-1.328 2.205-1.164 3.491 1.26.098 2.527-.66 3.322-1.612z"></path></svg> App Store</a>
-                            <a href="https://github.com/pluralplay/FlClashX/releases/download/v0.5.8/FlClashX-android-universal.apk" target="_blank" class="app-btn"><svg viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0004.5511-.4482.9997-.9993.9997zm-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993s-.4482.9997-.9993.9997zm11.4045-6.02l1.9973-3.4592c.1158-.201.046-.4573-.1558-.5732-.2006-.1158-.4569-.0461-.5731.1554l-2.0298 3.5158c-1.464-.6728-3.2081-1.0468-5.1201-1.0468s-3.656.374-5.1201 1.0468l-2.0298-3.5158c-.1158-.2015-.3721-.2716-.5731-.1554-.2018.1159-.2716.3722-.1558.5732l1.9973 3.4592c-4.1487 2.2726-6.966 6.5501-7.1352 11.536h23.9168c-.1688-4.9859-2.9861-9.2634-7.1352-11.536z"></path></svg> GitHub (Android)</a>
-                            <a href="https://github.com/pluralplay/FlClashX/releases" target="_blank" class="app-btn"><svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"/></svg> GitHub</a>
+        <details class="stepper-card">
+            <summary class="stepper-summary">
+                <div class="stepper-summary-text">
+                    <span class="stepper-summary-title">Quick Connect</span>
+                    <span class="stepper-summary-desc">Step-by-step guide for your first connection in 4 steps</span>
+                </div>
+                <svg class="stepper-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+            </summary>
+
+            <div class="stepper-body">
+                <div class="timeline">
+                    
+                    <div class="timeline-step">
+                        <div class="timeline-icon">1</div>
+                        <div class="timeline-content">
+                            <b>Install the app</b>
+                            <p>To get started, download the free app for your device:</p>
+                            <div class="app-links">
+                                <a href="https://apps.apple.com/ru/app/rabbithole-vpn-client/id6683309629" target="_blank" class="app-btn"><svg viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.943 3.96.988 1.695.046 2.682-1.42 3.685-2.919 1.154-1.714 1.63-3.383 1.66-3.469-.036-.015-3.238-1.246-3.264-4.97-.02-3.09 2.518-4.57 2.625-4.636-1.455-2.13-3.69-2.42-4.524-2.47-1.748-.12-3.526 1.066-4.468 1.066M14.78 4.092c.783-.951 1.309-2.276 1.164-3.592-1.127.045-2.515.752-3.322 1.713-.728.85-1.328 2.205-1.164 3.491 1.26.098 2.527-.66 3.322-1.612z"></path></svg> App Store</a>
+                                <a href="https://github.com/pluralplay/FlClashX/releases/download/v0.5.8/FlClashX-android-universal.apk" target="_blank" class="app-btn"><svg viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0004.5511-.4482.9997-.9993.9997zm-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993s-.4482.9997-.9993.9997zm11.4045-6.02l1.9973-3.4592c.1158-.201.046-.4573-.1558-.5732-.2006-.1158-.4569-.0461-.5731.1554l-2.0298 3.5158c-1.464-.6728-3.2081-1.0468-5.1201-1.0468s-3.656.374-5.1201 1.0468l-2.0298-3.5158c-.1158-.2015-.3721-.2716-.5731-.1554-.2018.1159-.2716.3722-.1558.5732l1.9973 3.4592c-4.1487 2.2726-6.966 6.5501-7.1352 11.536h23.9168c-.1688-4.9859-2.9861-9.2634-7.1352-11.536z"></path></svg> GitHub (Android)</a>
+                                <a href="https://github.com/pluralplay/FlClashX/releases" target="_blank" class="app-btn"><svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"/></svg> GitHub (other OS)</a>
+                            </div>
                         </div>
                     </div>
-                </div>
-                
-                <div class="timeline-step">
-                    <div class="timeline-icon">2</div>
-                    <div class="timeline-content">
-                        <b>Quick connection test (Demo profile)</b>
-                        <span style="color: var(--warning);">You can test how the app works before choosing a plan.</span>
-                        <p>Tap the button for your client to add a demo configuration and test encrypted connection stability. The app will launch — tap <b>"Import"</b> and the profile will be added automatically.</p>
+                    
+                    <div class="timeline-step">
+                        <div class="timeline-icon">2</div>
+                        <div class="timeline-content">
+                            <b>Quick connection test (Demo profile)</b>
+                            <span style="color: var(--warning);">You can test how the app works before choosing a plan.</span>
+                            <p>Tap the button for your client to add a demo configuration and test encrypted connection stability. The app will launch — tap <b>"Import"</b> and the profile will be added automatically.</p>
+                            
+                            <div class="vpn-trial-wrapper" style="display: flex; flex-direction: column; gap: 10px;">
+                                <div style="display: flex; justify-content: center; margin-top: 12px;">
+                                    <div class="cf-turnstile" data-sitekey="0x4AAAAAAGUhnY1ODJmpc7Ue" data-theme="dark"></div>
+                                </div>
 
-                        <div class="vpn-trial-wrapper" style="display: flex; flex-direction: column; gap: 10px;">
-                            <div style="display: flex; justify-content: center; margin-top: 12px;">
-                                <div class="cf-turnstile" data-sitekey="0x4AAAAAAGUhnY1ODJmpc7Ue" data-theme="dark"></div>
+                                <button type="button" id="trial-btn-rabbit" class="btn-main btn-trial" onclick="requestTrial('rabbit')">
+                                    <svg class="btn-os-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.943 3.96.988 1.695.046 2.682-1.42 3.685-2.919 1.154-1.714 1.63-3.383 1.66-3.469-.036-.015-3.238-1.246-3.264-4.97-.02-3.09 2.518-4.57 2.625-4.636-1.455-2.13-3.69-2.42-4.524-2.47-1.748-.12-3.526 1.066-4.468 1.066M14.78 4.092c.783-.951 1.309-2.276 1.164-3.592-1.127.045-2.515.752-3.322 1.713-.728.85-1.328 2.205-1.164 3.491 1.26.098 2.527-.66 3.322-1.612z"/></svg>
+                                    <span class="btn-sep"></span>
+                                    <span class="btn-trial-label">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M12 12l3 2" /><path d="M12 7v5" /></svg>
+                                        VPN [RabbitHole]
+                                    </span>
+                                </button>
+
+                                <button type="button" id="trial-btn-flclash" class="btn-main btn-trial" onclick="requestTrial('flclash')">
+                                    <svg class="btn-os-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0004.5511-.4482.9997-.9993.9997zm-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993s-.4482.9997-.9993.9997zm11.4045-6.02l1.9973-3.4592c.1158-.201.046-.4573-.1558-.5732-.2006-.1158-.4569-.0461-.5731.1554l-2.0298 3.5158c-1.464-.6728-3.2081-1.0468-5.1201-1.0468s-3.656.374-5.1201 1.0468l-2.0298-3.5158c-.1158-.2015-.3721-.2716-.5731-.1554-.2018.1159-.2716.3722-.1558.5732l1.9973 3.4592c-4.1487 2.2726-6.966 6.5501-7.1352 11.536h23.9168c-.1688-4.9859-2.9861-9.2634-7.1352-11.536z"/></svg>
+                                    <span class="btn-sep"></span>
+                                    <span class="btn-trial-label">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M12 12l3 2" /><path d="M12 7v5" /></svg>
+                                        VPN [FLClash X]
+                                    </span>
+                                </button>
+
+                                <div id="vpn-status"></div>
                             </div>
 
-                            <button type="button" id="trial-btn-rabbit" class="btn-main btn-trial" onclick="requestTrial('rabbit')">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M12 12l3 2" /><path d="M12 7v5" /></svg>
-                                Temporary VPN [RabbitHole]
-                            </button>
-
-                            <button type="button" id="trial-btn-flclash" class="btn-main btn-trial" onclick="requestTrial('flclash')">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M12 12l3 2" /><path d="M12 7v5" /></svg>
-                                Temporary VPN [FLClash X]
-                            </button>
-
-                            <div id="vpn-status"></div>
-                        </div>
-
-                        <div class="warning-box">
-                            <div class="warning-box-header">
-                                <svg class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"/><path d="M12 16h.01"/></svg> <b>Time Limit</b> 
+                            <div class="warning-box">
+                                <div class="warning-box-header">
+                                    <svg class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"/><path d="M12 16h.01"/></svg> <b>Time Limit</b> 
+                                </div>
+                                <p>
+                                    Demo profile access time is limited. Please use this option for initial testing and app setup only.
+                                </p>
                             </div>
-                            <p>
-                                Demo profile access time is limited. Please use this option for initial testing and app setup only.
-                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-step">
+                        <div class="timeline-icon">3</div>
+                        <div class="timeline-content">
+                            <b>Open the Telegram Bot</b>
+                            <p>In our bot, you can get a free trial, purchase a full subscription, and manage your devices. This is your personal dashboard.</p>
+                            
+                            <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" class="btn-main btn-bot">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"></path></svg>
+                                Open Telegram Bot
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-step">
+                        <div class="timeline-icon">4</div>
+                        <div class="timeline-content">
+                            <b>Configure &amp; Enjoy</b>
+                            <p>Send /start and tap "Connect" if you already have an active subscription.</p>
                         </div>
                     </div>
                 </div>
-                
-                <div class="timeline-step">
-                    <div class="timeline-icon">3</div>
-                    <div class="timeline-content">
-                        <b>Open the Telegram Bot</b>
-                        <p>In our bot, you can get a free trial, purchase a full subscription, and manage your devices. This is your personal dashboard.</p>
-                        
-                        <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" class="btn-main btn-bot">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"></path></svg>
-                            Open Telegram Bot
-                        </a>
-                    </div>
-                </div>
-                
-                <div class="timeline-step">
-                    <div class="timeline-icon">4</div>
-                    <div class="timeline-content">
-                        <b>Configure &amp; Enjoy</b>
-                        <p>Send /start and tap "Connect" if you already have an active subscription.</p>
-                    </div>
-                </div>
-            </div>            
-        </div>
 
-        <div class="warning-box" style="margin-bottom: 24px;">
-            <div class="warning-box-header">
-                <svg class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg> <b>Cleanup Tip:</b> 
+                <div class="warning-box">
+                    <div class="warning-box-header">
+                        <svg class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg> <b>Cleanup Tip:</b> 
+                    </div>
+                    <p>
+                        After setting up your main subscription, don't forget to delete the demo profile (🦀[trial]) so you don't get confused between servers later.
+                    </p>
+                </div>
             </div>
-            <p>
-                After setting up your main subscription, don't forget to delete the demo profile (🦀[trial]) so you don't get confused between servers later.
-            </p>
-        </div>
+        </details>
 
         <div class="diag-grid">
             <div class="diag-item" onclick="showView('view-setup')">
@@ -463,6 +304,14 @@
                 <div class="label-box">
                   <span class="label-heading">How to pay for a subscription?</span>
                   <span class="label-desc">Pay via SBP, Telegram Stars, or cryptocurrency</span>
+                </div>
+            </div>
+
+            <div class="diag-item" onclick="showView('view-devices')">
+                <i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 9a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1v-10z" /><path d="M18 8v-3a1 1 0 0 0 -1 -1h-13a1 1 0 0 0 -1 1v12a1 1 0 0 0 1 1h9" /><path d="M16 9h2" /></svg></i>
+                <div class="label-box">
+                  <span class="label-heading">Switch device</span>
+                  <span class="label-desc">Reset, remove, or add devices</span>
                 </div>
             </div>
 
@@ -565,6 +414,57 @@
             <p>
                 If you previously used the demo profile from the website, remove the <b>🦀[trial]</b> profile from your app list after setting up your main subscription to avoid server confusion.
             </p>
+        </div>
+    </div>
+
+    <div id="view-devices" class="view">
+        <div class="back-nav" onclick="showView('view-main')">← Back to menu</div>
+        
+        <div class="content-card">
+            <h3 style="margin-top: 0;">Switch device</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">
+                If you want to move your subscription from one device to another without adding extra device slots, you can remove a specific device or reset all linked devices yourself in our bot.
+            </p>
+            
+            <div class="sol-card">
+                <b>1. Open "Subscription"</b>
+                <p>First, open the <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" class="cyber-link">Telegram Bot</a> and tap <b>"Subscription"</b>.</p>
+                <button class="toggle-btn" onclick="toggleScreenshot(this)">👁️ Show screenshot</button>
+                <div class="screenshot-content" style="display: none;">
+                    <img src="img/bot_01.jpg" alt="Subscription button in Telegram bot">
+                </div>
+            </div>
+            
+            <div class="sol-card">
+                <b>2. Go to "Settings"</b>
+                <p>Then tap the <b>"Settings"</b> button in the subscription menu.</p>
+                <button class="toggle-btn" onclick="toggleScreenshot(this)">👁️ Show screenshot</button>
+                <div class="screenshot-content" style="display: none;">
+                    <img src="img/bot_02.jpg" alt="Settings button in subscription menu">
+                </div>
+            </div>
+            
+            <div class="sol-card">
+                <b>3. Choose an action</b>
+                <p>In the subscription settings menu, you can:</p>
+                <ul class="sol-list">
+                    <li><strong>"Change Devices"</strong> — increase the number of devices allowed on your subscription.</li>
+                    <li><strong>"Manage Devices"</strong> — reset all devices at once or selectively remove a specific one.</li>
+                    <li><strong>"Reissue Subscription"</strong> — generate a new connection link (the old link will stop working).</li>
+                </ul>
+                <button class="toggle-btn" onclick="toggleScreenshot(this)">👁️ Show screenshot</button>
+                <div class="screenshot-content" style="display: none;">
+                    <img src="img/bot_03.jpg" alt="Subscription settings menu in the bot">
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <div class="info-box-header">
+                <svg class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg>
+                <span>After resetting</span>
+            </div>
+            As soon as you remove the old device in "Manage Devices", the slot becomes available — you can immediately add and connect your subscription on the new device.
         </div>
     </div>
 
