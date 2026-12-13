@@ -5,8 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0f172a">
     <meta http-equiv="content-language" content="ru">
-    <title>CyberCrab V&ZeroWidthSpace;Р&ZeroWidthSpace;N — Умная маршрутизация и защита от рекламы</title>
-    <meta name="description" content="Быстрый V&#8203;Р&#8203;N для всех устройств и Smart TV: банки работают напрямую, блокировка рекламы до 95%, тест 1 час на сайте и 3 дня бесплатно в Telegram.">
+    <title>CyberCrab V&ZeroWidthSpace;Р&ZeroWidthSpace;N — Умная маршрутизация и фильтрация рекламы</title>
+    <meta name="description" content="Быстрый V&#8203;Р&#8203;N для всех устройств и Smart TV: банки работают напрямую, фильтрация рекламы до 95%, тест 1 час на сайте и 3 дня бесплатно в Telegram.">
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" href="favicon-48x48.png" sizes="48x48">
+    <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
     <link rel="canonical" href="https://cybercrab.cc/">
     <link rel="alternate" hreflang="ru" href="https://cybercrab.cc/">
     <link rel="alternate" hreflang="en" href="https://cybercrab.cc/index_en.html">
@@ -18,11 +23,55 @@
     <meta property="og:title" content="CyberCrab V&#8203;Р&#8203;N — Умная маршрутизация и защита на всех устройствах">
     <meta property="og:description" content="Шифрование трафика без отключения российских банков и Госуслуг, фильтрация рекламы до 95% и управление подпиской в Telegram-боте. 3 дня бесплатно.">
     <meta property="og:url" content="https://cybercrab.cc/">
-    <meta property="og:image" content="https://cybercrab.cc/img/CyberCrab_logo.png">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://cybercrab.cc/img/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="CyberCrab — защищённое сетевое соединение, умная маршрутизация и фильтрация рекламы">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="CyberCrab V&#8203;Р&#8203;N — Умная маршрутизация и защита на всех устройствах">
-    <meta name="twitter:description" content="Шифрование трафика без отключения российских банков и Госуслуг, фильтрация рекламы до 95% и управление подпиской в Telegram-боте.">
-    <meta name="twitter:image" content="https://cybercrab.cc/img/CyberCrab_logo.png">
+    <meta name="twitter:description" content="Шифрование трафика без отключения российских банков и Госуслуг, фильтрация рекламы до 95% и управление подпиской в Telegram-боте. 3 дня бесплатно.">
+    <meta name="twitter:image" content="https://cybercrab.cc/img/og-card.jpg">
+    <meta name="twitter:image:alt" content="CyberCrab — защищённое сетевое соединение, умная маршрутизация и фильтрация рекламы">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://cybercrab.cc/#organization",
+          "name": "CyberCrab",
+          "url": "https://cybercrab.cc/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://cybercrab.cc/android-chrome-512x512.png",
+            "width": 512,
+            "height": 512
+          },
+          "sameAs": [
+            "https://t.me/cybercrab_cc_vpn_bot"
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "support@cybercrab.cc",
+            "availableLanguage": ["Russian", "English"]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://cybercrab.cc/#website",
+          "url": "https://cybercrab.cc/",
+          "name": "CyberCrab",
+          "inLanguage": "ru-RU",
+          "description": "Защищённое сетевое соединение с умной маршрутизацией и фильтрацией рекламы до 95% для всех устройств и Smart TV.",
+          "publisher": {
+            "@id": "https://cybercrab.cc/#organization"
+          }
+        }
+      ]
+    }
+    </script>
     <style>
         /* ================= Токены бренда CyberCrab ================= */
         :root {
@@ -111,6 +160,10 @@
             gap: 12px;
             text-decoration: none;
             color: var(--text-main);
+            flex-shrink: 0;
+        }
+        .brand picture {
+            display: flex;
             flex-shrink: 0;
         }
         .brand img {
@@ -1030,7 +1083,10 @@
 <header class="site-header">
     <div class="wrap header-inner">
         <a href="index.html" class="brand" aria-label="CyberCrab — Главная">
-            <img src="img/CyberCrab_logo.png" alt="Логотип CyberCrab" width="649" height="649">
+            <picture>
+                <source srcset="img/CyberCrab_logo.webp" type="image/webp">
+                <img src="img/CyberCrab_logo.png" alt="Логотип CyberCrab" width="192" height="192" fetchpriority="high" decoding="async">
+            </picture>
             <span class="brand-title" translate="no">CyberCrab<span class="brand-vpn">V&ZeroWidthSpace;Р&ZeroWidthSpace;N</span></span>
         </a>
 

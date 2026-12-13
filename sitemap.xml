@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://cybercrab.cc/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cybercrab.cc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cybercrab.cc/index_en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybercrab.cc/"/>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://cybercrab.cc/index_en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cybercrab.cc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cybercrab.cc/index_en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybercrab.cc/"/>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cybercrab.cc/help.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cybercrab.cc/help.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cybercrab.cc/help_en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybercrab.cc/help.html"/>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cybercrab.cc/help_en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cybercrab.cc/help.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cybercrab.cc/help_en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybercrab.cc/help.html"/>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cybercrab.cc/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cybercrab.cc/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cybercrab.cc/terms_en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybercrab.cc/terms.html"/>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://cybercrab.cc/terms_en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cybercrab.cc/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cybercrab.cc/terms_en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybercrab.cc/terms.html"/>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://cybercrab.cc/policy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cybercrab.cc/policy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cybercrab.cc/policy_en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybercrab.cc/policy.html"/>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://cybercrab.cc/policy_en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cybercrab.cc/policy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cybercrab.cc/policy_en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybercrab.cc/policy.html"/>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>
