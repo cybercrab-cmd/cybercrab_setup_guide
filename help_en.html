@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <meta http-equiv="content-language" content="en">
+    <title>V&ZeroWidthSpace;Р&ZeroWidthSpace;N Setup Guide &amp; Help Center | CyberCrab</title>
+    <meta name="description" content="Step-by-step CyberCrab V&#8203;Р&#8203;N setup guide for iOS, Android, Windows, macOS, and Android TV. 1-hour demo profile without registration, smart routing, and troubleshooting.">
+    <link rel="canonical" href="https://cybercrab.cc/help_en.html">
+    <link rel="alternate" hreflang="ru" href="https://cybercrab.cc/help.html">
+    <link rel="alternate" hreflang="en" href="https://cybercrab.cc/help_en.html">
+    <link rel="alternate" hreflang="x-default" href="https://cybercrab.cc/help.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CyberCrab">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="ru_RU">
+    <meta property="og:title" content="V&#8203;Р&#8203;N Setup Guide &amp; Help Center | CyberCrab">
+    <meta property="og:description" content="Quick connection in 4 steps, 1-hour demo profile without registration, and guides for all devices and Smart TV.">
+    <meta property="og:url" content="https://cybercrab.cc/help_en.html">
+    <meta property="og:image" content="https://cybercrab.cc/img/CyberCrab_logo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="V&#8203;Р&#8203;N Setup Guide &amp; Help Center | CyberCrab">
+    <meta name="twitter:description" content="Quick connection in 4 steps, 1-hour demo profile without registration, and guides for all devices and Smart TV.">
+    <meta name="twitter:image" content="https://cybercrab.cc/img/CyberCrab_logo.png">
+    <style>
+        /* ================= Variables & Base ================= */
+        :root { --bg-color: #0f172a; --card-bg: #1e293b; --text-main: #f8fafc; --text-muted: #94a3b8; --accent: #38bdf8; --border: #334155; --success: #10b981; --warning: #f59e0b; --danger: #ef4444; color-scheme: dark; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { background-color: var(--bg-color); }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg-color); color: var(--text-main); margin: 0; padding: 20px; line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 600px; margin: 0 auto; }
+        h1, h2, h3 { text-wrap: balance; }
+        .nw { white-space: nowrap; }
+        a, button, summary { touch-action: manipulation; }
+        a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--accent); color: #0f172a; padding: 8px 14px; border-radius: 8px; font-weight: 700; text-decoration: none; }
+        .skip-link:focus { left: 16px; }
+
+        /* ================= Header & Logo ================= */
+        .header { display: flex; justify-content: space-between; align-items: center; padding: 10px 4px; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+        .logo-box { display: flex; align-items: center; text-decoration: none; color: inherit; }
+        .logo-box img { margin-right: 12px; height: 76px; width: auto; transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .logo-box:hover img { transform: scale(1.06) rotate(-3deg); }
+        .logo-box span { font-weight: 800; font-size: 1.55rem; letter-spacing: -0.8px; }
+        .logo-text { white-space: nowrap; font-weight: bold; }
+        .vpn-text { margin-left: 3px; color: #38bdf8; }
+        .header-nav { display: flex; align-items: center; gap: 8px; }
+        .home-link { display: inline-flex; align-items: center; gap: 5px; color: var(--text-main); background: rgba(56, 189, 248, 0.1); text-decoration: none; font-size: 0.82rem; font-weight: 600; padding: 6px 12px; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 20px; transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease; white-space: nowrap; }
+        .home-link:hover { color: var(--accent); border-color: var(--accent); background: rgba(56, 189, 248, 0.16); }
+        .home-link svg { width: 15px; height: 15px; flex-shrink: 0; }
+        .lang-link { color: var(--text-muted); text-decoration: none; font-size: 0.8rem; font-weight: 600; padding: 6px 12px; border: 1px solid var(--border); border-radius: 20px; transition: color 0.2s ease, border-color 0.2s ease; white-space: nowrap; }
+        .lang-link:hover { color: var(--accent); border-color: var(--accent); }
+        .page-heading { font-size: 1.25rem; font-weight: 800; margin: 0 0 14px; color: var(--text-main); letter-spacing: -0.3px; }
+
+        /* ================= App Buttons ================= */
+        .app-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+        .app-btn { display: flex; flex: 1 1 130px; justify-content: center; align-items: center; gap: 8px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 10px 16px; border-radius: 8px; color: var(--text-main); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; white-space: nowrap; }
+        .app-btn:hover { background: rgba(56, 189, 248, 0.1); border-color: var(--accent); color: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(56, 189, 248, 0.15); }
+        .app-btn svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+
+        /* ================= Timeline (Collapsible Setup Guide) ================= */
+        .stepper-card { scroll-margin-top: 20px; background: linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(14, 116, 144, 0.12) 100%), var(--card-bg); border-radius: 18px; margin-bottom: 20px; border: 1px solid rgba(56, 189, 248, 0.42); border-top: 4px solid var(--accent); box-shadow: 0 6px 24px rgba(14, 165, 233, 0.14); overflow: hidden; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+        .stepper-card:hover { border-color: rgba(56, 189, 248, 0.72); border-top-color: var(--accent); box-shadow: 0 8px 28px rgba(56, 189, 248, 0.22); }
+        .stepper-summary { padding: 18px 20px; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; user-select: none; transition: background-color 0.2s ease; }
+        .stepper-summary::-webkit-details-marker { display: none; }
+        .stepper-summary:hover { background: rgba(56, 189, 248, 0.08); }
+        .stepper-summary-text { display: flex; flex-direction: column; min-width: 0; }
+        .stepper-summary-title { font-weight: 700; font-size: 1.15rem; color: var(--text-main); }
+        .stepper-summary-desc { font-size: 0.85rem; color: #bae6fd; opacity: 0.85; margin-top: 2px; }
+        .stepper-chevron { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; transition: transform 0.25s ease; }
+        .stepper-card[open] .stepper-chevron { transform: rotate(180deg); }
+        .stepper-body { background: var(--card-bg); padding: 18px 20px 20px 8px; border-top: 1px solid rgba(56, 189, 248, 0.25); }
+        .stepper-body .warning-box { margin-top: 20px; margin-left: 12px; }
+        .timeline { position: relative; padding-left: 10px; }
+        .timeline::before { content: ''; position: absolute; left: 24px; top: 10px; bottom: 30px; width: 2px; background: var(--border); }
+        .timeline-step { display: flex; position: relative; margin-bottom: 30px; align-items: flex-start; }
+        .timeline-step:last-child { margin-bottom: 0; }
+        .timeline-icon { width: 30px; height: 30px; background: var(--card-bg); border: 2px solid var(--accent); color: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; margin-right: 18px; z-index: 1; flex-shrink: 0; }
+        .timeline-content { padding-top: 2px; width: 100%; min-width: 0; }
+        .timeline-content b { color: #fff; font-size: 1rem; display: block; margin-bottom: 5px; }
+        .timeline-content p { margin: 0; font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
+        .timeline-content p b { display: inline; margin-bottom: 0; }
+
+        /* ================= Cards ================= */
+        .card { background-color: var(--card-bg); border-radius: 16px; padding: 25px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border: 1px solid var(--border); position: relative; overflow: hidden; }
+        .card-support { border-bottom: 4px solid var(--warning); margin-top: 25px; }
+
+        /* ================= Unified Buttons (Bot & Trial) ================= */
+        .btn-main { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; border: none; padding: 0 24px; border-radius: 14px; height: 56px; margin-top: 15px; font-family: inherit; font-weight: 700; font-size: 1.05rem; cursor: pointer; text-decoration: none; transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, opacity 0.25s ease; box-sizing: border-box; color: #282735 !important; }
+        .btn-bot { background: linear-gradient(135deg, var(--accent) 0%, #02c7a9 100%); box-shadow: 0 4px 15px rgba(16, 185, 165, 0.2); }
+        .btn-bot:hover { background: linear-gradient(135deg, #02c7a9 0%, #0284c7 100%); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(9, 239, 216, 0.45); }
+        .btn-trial { background: linear-gradient(135deg, var(--accent) 0%, #02c7a9 100%); box-shadow: 0 4px 15px rgba(16, 185, 165, 0.2); color: #282735 !important; gap: 0; padding: 0 16px; }
+        .btn-trial:hover { background: linear-gradient(135deg, #02c7a9 0%, #0284c7 100%); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(9, 239, 216, 0.45); }
+        .btn-trial:disabled { background: var(--border); color: var(--text-muted) !important; cursor: not-allowed; box-shadow: none; transform: none; }
+        .btn-os-icon { width: 20px; height: 20px; flex-shrink: 0; }
+        .btn-sep { width: 1px; height: 20px; background: currentColor; opacity: 0.28; margin: 0 12px; flex-shrink: 0; }
+        .btn-trial-label { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+        .btn-trial .btn-trial-label { order: 1; }
+        .btn-trial .btn-sep { order: 2; }
+        .btn-trial .btn-os-icon { order: 3; }
+        .btn-trial-label svg { width: 20px; height: 20px; flex-shrink: 0; }
+        .vpn-trial-wrapper { margin-bottom: 0; width: 100%; }
+        #vpn-status { margin-top: 8px; font-size: 0.85rem; min-height: 0; text-align: center; }
+        .status-loading { color: var(--accent); }
+        .status-success { color: var(--success); font-weight: bold; }
+        .status-error { color: var(--danger); font-weight: bold; }
+        .fallback-btn { display: inline-block; margin-top: 10px; padding: 8px 16px; background: rgba(56, 189, 248, 0.1); color: var(--accent); text-decoration: none; border-radius: 8px; border: 1px solid var(--accent); font-size: 0.85rem; font-weight: 600; }
+
+        /* ================= Diagnostic Grid ================= */
+        .diag-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        .diag-item { --ic: 56, 189, 248; width: 100%; text-align: left; font-family: inherit; color: var(--text-main); background: var(--card-bg); border: 1px solid var(--border); padding: 18px; border-radius: 16px; cursor: pointer; display: flex; align-items: center; gap: 15px; transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease; }
+        .diag-item:hover { border-color: rgb(var(--ic)); background: rgba(var(--ic), 0.06); transform: translateY(-2px); }
+        .diag-item i { font-style: normal; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px; background: rgba(var(--ic), 0.12); color: rgb(var(--ic)); flex-shrink: 0; }
+        .diag-item i svg { width: 22px; height: 22px; }
+        .diag-item .label-box { flex-grow: 1; display: flex; flex-direction: column; min-width: 0; }
+        .diag-item .label-heading { font-weight: 700; font-size: 1.05rem; color: #fff; margin-bottom: 2px; }
+        .diag-item .label-desc { font-size: 0.85rem; color: var(--text-muted); }
+        .diag-item .label { font-weight: 700; font-size: 1rem; color: #fff; }
+
+        /* Main menu item colors */
+        .diag-item[onclick*="view-setup"] { --ic: 52, 211, 153; }
+        .diag-item[onclick*="view-payment"] { --ic: 251, 191, 36; }
+        .diag-item[onclick*="view-devices"] { --ic: 244, 114, 182; }
+        .diag-item[onclick*="view-per-app"] { --ic: 129, 140, 248; }
+        .diag-item[onclick*="view-issues"] { --ic: 251, 113, 133; }
+        .diag-item[onclick*="view-v2ray-routing"] { --ic: 192, 132, 252; }
+        .diag-item[onclick*="view-share"] { --ic: 34, 211, 238; }
+        .diag-item[onclick*="view-tv"] { --ic: 251, 146, 60; }
+        .diag-item[onclick*="view-faq"] { --ic: 56, 189, 248; }
+
+        /* "Issues with VPN" submenu colors */
+        .diag-item[onclick*="view-issue-connect"] { --ic: 251, 113, 133; }
+        .diag-item[onclick*="view-issue-internet"] { --ic: 251, 146, 60; }
+        .diag-item[onclick*="view-slow-internet"] { --ic: 251, 191, 36; }
+
+        /* Neutral icon background for white app logos in Split Tunneling */
+        #view-per-app .diag-item i { background: rgba(255, 255, 255, 0.08); }
+        .diag-item:active, .app-btn:active, .support-item:active { transform: scale(0.98); }
+
+        /* ================= Views & Info Blocks ================= */
+        .view { display: none; animation: fadeIn 0.2s cubic-bezier(0.2, 1, 0.3, 1); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .back-nav { display: inline-flex; align-items: center; gap: 8px; background: none; border: none; padding: 4px 0; font-family: inherit; color: var(--accent); cursor: pointer; margin-bottom: 15px; font-weight: 600; font-size: 0.9rem; }
+        .back-nav:hover { text-decoration: underline; }
+        .content-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 15px; }
+        .instant-fix { background: rgba(16, 185, 129, 0.1); border: 1px solid var(--success); padding: 15px; border-radius: 12px; margin-bottom: 15px; font-size: 0.9rem; }
+        .instant-fix::before { content: 'Quick Solution'; display: flex; align-items: center; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: var(--success); margin-bottom: 6px; padding-left: 19px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310b981' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='13 3 13 10 19 10 11 21 11 14 5 14 13 3'/%3E%3C/svg%3E") left center / 14px 14px no-repeat; }
+        .box-icon { width: 17px; height: 17px; flex-shrink: 0; }
+        .info-box-header { display: flex; align-items: center; gap: 8px; color: var(--accent); font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
+        .success-finish { display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(16, 185, 129, 0.15); border: 1px solid var(--success); padding: 15px; border-radius: 12px; font-size: 0.95rem; text-align: center; font-weight: 600; }
+        .sol-card { background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 12px; border-radius: 12px; margin-bottom: 10px; }
+        .sol-card b { color: var(--accent); font-size: 0.95rem; display: block; }
+        .sol-card p { margin: 4px 0 0; font-size: 0.85rem; color: var(--text-muted); }
+        .sol-card p b { display: inline; color: var(--text-main); font-size: inherit; }
+        .sol-list { margin: 8px 0 0; padding-left: 18px; font-size: 0.85rem; color: var(--text-muted); }
+        .sol-list li { margin-bottom: 6px; }
+        .sol-list li:last-child { margin-bottom: 0; }
+        .sol-list strong { color: var(--text-main); }
+        .info-box { background: rgba(56, 189, 248, 0.1); border-left: 4px solid var(--accent); padding: 15px; border-radius: 0 8px 8px 0; margin-top: 15px; font-size: 0.85rem; }
+        .toggle-btn { display: inline-flex; align-items: center; gap: 6px; background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.8rem; font-weight: 600; margin-top: 8px; transition: background-color 0.2s ease; }
+        .toggle-btn:hover { background: rgba(56, 189, 248, 0.1); }
+        .screenshot-content img { width: 100%; height: auto; border-radius: 8px; margin-top: 10px; display: block; }
+        .cyber-link { color: var(--accent); text-decoration: none; font-weight: bold; border-bottom: 1px dashed; }
+
+        /* ================= Warning / Tip Box ================= */
+        .warning-box { margin-top: 12px; padding: 12px; border-radius: 10px; border: 1px dashed var(--warning); background: rgba(245, 158, 11, 0.03); }
+        .warning-box p { margin: 6px 0 0; font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; }
+        .warning-box-header { display: flex; align-items: center; gap: 8px; color: var(--warning); font-size: 0.85rem; font-weight: 700; }
+        .warning-box-header b { display: inline !important; color: inherit !important; margin-bottom: 0 !important; }
+
+        /* ================= FAQ ================= */
+        .faq-item { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+        .faq-item summary { padding: 15px; cursor: pointer; color: var(--accent); font-weight: 700; font-size: 1rem; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; transition: background-color 0.2s ease; }
+        .faq-item summary:hover { background: rgba(255,255,255,0.02); }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::after { content: '▼'; font-size: 0.7rem; transition: transform 0.25s ease; opacity: 0.6; flex-shrink: 0; }
+        .faq-item[open] summary::after { transform: rotate(180deg); }
+        .faq-answer { padding: 0 15px 15px 15px; color: var(--text-muted); font-size: 0.85rem; }
+
+        /* ================= Support ================= */
+        .support-title { color: var(--warning); font-size: 1.2rem; font-weight: bold; margin-bottom: 10px; text-align: center; }
+        .support-links-grid { display: flex; flex-direction: column; gap: 10px; }
+        .support-item { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-main); background: rgba(255,255,255,0.02); padding: 12px 18px; border-radius: 12px; border: 1px solid var(--border); transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease; font-weight: 600; font-size: 0.9rem; }
+        .support-item:hover { border-color: var(--warning); background: rgba(245, 158, 11, 0.05); transform: translateX(5px); }
+        .support-icon { width: 18px; height: 18px; color: var(--warning); flex-shrink: 0; }
+
+        /* ================= Footer ================= */
+        .footer-links { text-align: center; margin-top: 40px; margin-bottom: 20px; font-size: 0.85rem; border-top: 1px solid var(--border); padding-top: 25px; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; margin: 0 10px; transition: color 0.2s ease; }
+        .footer-links a:hover { color: var(--accent); }
+        .copyright { margin-top: 10px; color: var(--text-muted); opacity: 0.6; }
+
+        /* ================= Responsive (Media Queries) ================= */
+        @media (max-width: 600px) {
+            html { font-size: 14px; }
+            body { padding: 14px; }
+            .header { padding: 4px 0; margin-bottom: 14px; gap: 6px; }
+            .logo-box img { height: 42px; margin-right: 8px; }
+            .logo-box span { font-size: 1.18rem; }
+            .home-link { font-size: 0.76rem; padding: 5px 9px; }
+            .lang-link { font-size: 0.76rem; padding: 5px 9px; }
+            .card { padding: 15px; }
+            .btn-main { padding: 0 14px; font-size: 0.95rem; height: 52px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+        }
+    </style>
+
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<div class="container">
+
+    <header class="header">
+        <a href="index_en.html" class="logo-box" aria-label="CyberCrab — back to homepage">
+            <img src="img/CyberCrab_logo.png" alt="CyberCrab Logo" width="649" height="649">
+            <div class="logo-text" translate="no">
+                <span>CyberCrab</span><span class="vpn-text">V&ZeroWidthSpace;Р&ZeroWidthSpace;N</span>
+            </div>
+        </a>
+        <nav class="header-nav" aria-label="Navigation">
+            <a href="index_en.html" class="home-link">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                <span>Home</span>
+            </a>
+            <a href="help.html" class="lang-link" lang="ru">Русский</a>
+        </nav>
+    </header>
+
+    <main id="main-content">
+    <h1 class="page-heading">Setup Guide &amp; Help Center</h1>
+
+    <div id="view-main" class="view" style="display: block;">
+
+        <details id="quick-connect" class="stepper-card">
+            <summary class="stepper-summary">
+                <div class="stepper-summary-text">
+                    <span class="stepper-summary-title">Quick Connect</span>
+                    <span class="stepper-summary-desc">Step-by-step guide for your first connection in 4 steps</span>
+                </div>
+                <svg aria-hidden="true" class="stepper-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+            </summary>
+
+            <div class="stepper-body">
+                <div class="timeline">
+
+                    <div class="timeline-step">
+                        <div class="timeline-icon">1</div>
+                        <div class="timeline-content">
+                            <b>Install the app</b>
+                            <p>To get started, download the free app for your device:</p>
+                            <div class="app-links">
+                                <a href="https://apps.apple.com/ru/app/rabbithole-vpn-client/id6683309629" target="_blank" rel="noopener noreferrer" class="app-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.943 3.96.988 1.695.046 2.682-1.42 3.685-2.919 1.154-1.714 1.63-3.383 1.66-3.469-.036-.015-3.238-1.246-3.264-4.97-.02-3.09 2.518-4.57 2.625-4.636-1.455-2.13-3.69-2.42-4.524-2.47-1.748-.12-3.526 1.066-4.468 1.066M14.78 4.092c.783-.951 1.309-2.276 1.164-3.592-1.127.045-2.515.752-3.322 1.713-.728.85-1.328 2.205-1.164 3.491 1.26.098 2.527-.66 3.322-1.612z"></path></svg> App Store</a>
+                                <a href="https://github.com/pluralplay/FlClashX/releases/download/v0.5.8/FlClashX-android-universal.apk" target="_blank" rel="noopener noreferrer" class="app-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0004.5511-.4482.9997-.9993.9997zm-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993s-.4482.9997-.9993.9997zm11.4045-6.02l1.9973-3.4592c.1158-.201.046-.4573-.1558-.5732-.2006-.1158-.4569-.0461-.5731.1554l-2.0298 3.5158c-1.464-.6728-3.2081-1.0468-5.1201-1.0468s-3.656.374-5.1201 1.0468l-2.0298-3.5158c-.1158-.2015-.3721-.2716-.5731-.1554-.2018.1159-.2716.3722-.1558.5732l1.9973 3.4592c-4.1487 2.2726-6.966 6.5501-7.1352 11.536h23.9168c-.1688-4.9859-2.9861-9.2634-7.1352-11.536z"></path></svg> GitHub (Android)</a>
+                                <a href="https://github.com/pluralplay/FlClashX/releases" target="_blank" rel="noopener noreferrer" class="app-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"/></svg> GitHub (other OS)</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step">
+                        <div class="timeline-icon">2</div>
+                        <div class="timeline-content">
+                            <b>Quick connection test (1-hour Demo profile)</b>
+                            <span style="color: var(--warning);">You can test how the app works before choosing a plan.</span>
+                            <p>Tap the button for your client to add a demo configuration and test encrypted connection stability. The app will launch — tap <b>“Import”</b> and the profile will be added automatically.</p>
+
+                            <div class="vpn-trial-wrapper" style="display: flex; flex-direction: column; gap: 10px;">
+                                <div style="display: flex; justify-content: center; margin-top: 12px;">
+                                    <div class="cf-turnstile" data-sitekey="0x4AAAAAAGUhnY1ODJmpc7Ue" data-theme="dark"></div>
+                                </div>
+
+                                <button type="button" id="trial-btn-rabbit" class="btn-main btn-trial" onclick="requestTrial('rabbit')">
+                                    <svg aria-hidden="true" class="btn-os-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.943 3.96.988 1.695.046 2.682-1.42 3.685-2.919 1.154-1.714 1.63-3.383 1.66-3.469-.036-.015-3.238-1.246-3.264-4.97-.02-3.09 2.518-4.57 2.625-4.636-1.455-2.13-3.69-2.42-4.524-2.47-1.748-.12-3.526 1.066-4.468 1.066M14.78 4.092c.783-.951 1.309-2.276 1.164-3.592-1.127.045-2.515.752-3.322 1.713-.728.85-1.328 2.205-1.164 3.491 1.26.098 2.527-.66 3.322-1.612z"/></svg>
+                                    <span class="btn-sep" aria-hidden="true"></span>
+                                    <span class="btn-trial-label" translate="no">
+                                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M12 12l3 2" /><path d="M12 7v5" /></svg>
+                                        V&ZeroWidthSpace;Р&ZeroWidthSpace;N [RabbitHole]
+                                    </span>
+                                </button>
+
+                                <button type="button" id="trial-btn-flclash" class="btn-main btn-trial" onclick="requestTrial('flclash')">
+                                    <svg aria-hidden="true" class="btn-os-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0004.5511-.4482.9997-.9993.9997zm-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993s-.4482.9997-.9993.9997zm11.4045-6.02l1.9973-3.4592c.1158-.201.046-.4573-.1558-.5732-.2006-.1158-.4569-.0461-.5731.1554l-2.0298 3.5158c-1.464-.6728-3.2081-1.0468-5.1201-1.0468s-3.656.374-5.1201 1.0468l-2.0298-3.5158c-.1158-.2015-.3721-.2716-.5731-.1554-.2018.1159-.2716.3722-.1558.5732l1.9973 3.4592c-4.1487 2.2726-6.966 6.5501-7.1352 11.536h23.9168c-.1688-4.9859-2.9861-9.2634-7.1352-11.536z"/></svg>
+                                    <span class="btn-sep" aria-hidden="true"></span>
+                                    <span class="btn-trial-label" translate="no">
+                                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M12 12l3 2" /><path d="M12 7v5" /></svg>
+                                        V&ZeroWidthSpace;Р&ZeroWidthSpace;N [FLClash X]
+                                    </span>
+                                </button>
+
+                                <div id="vpn-status" aria-live="polite"></div>
+                            </div>
+
+                            <div class="warning-box">
+                                <div class="warning-box-header">
+                                    <svg aria-hidden="true" class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"/><path d="M12 16h.01"/></svg> <b>Time Limit</b>
+                                </div>
+                                <p>
+                                    Demo profile access is limited to 1 hour. Please use this option for initial testing and app setup only.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step">
+                        <div class="timeline-icon">3</div>
+                        <div class="timeline-content">
+                            <b>Open the Telegram Bot</b>
+                            <p>In our bot, you can get a 3-day free trial, purchase a subscription, and manage your devices. This is your personal dashboard.</p>
+
+                            <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="btn-main btn-bot">
+                                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"></path></svg>
+                                Open Telegram Bot
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step">
+                        <div class="timeline-icon">4</div>
+                        <div class="timeline-content">
+                            <b>Configure &amp; Enjoy</b>
+                            <p>Send /start and tap “Connect” if you already have an active subscription.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <div class="warning-box-header">
+                        <svg aria-hidden="true" class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg> <b>Cleanup Tip:</b>
+                    </div>
+                    <p>
+                        After setting up your main subscription, don’t forget to delete the demo profile ([trial]) so you don’t get confused between servers later.
+                    </p>
+                </div>
+            </div>
+        </details>
+
+        <div class="diag-grid">
+            <button type="button" class="diag-item" onclick="showView('view-setup')">
+                <i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3" /><path d="M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3" /><circle cx="15" cy="9" r="1" /></svg></i>
+                <span class="label-box">
+                  <span class="label-heading">Connect for free</span>
+                  <span class="label-desc">Quick start guide for new users</span>
+                </span>
+            </button>
+
+            <button type="button" class="diag-item" onclick="showView('view-payment')">
+                <i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3" /><line x1="3" y1="10" x2="21" y2="10" /><line x1="7" y1="15" x2="7.01" y2="15" /><line x1="11" y1="15" x2="13" y2="15" /></svg></i>
+                <span class="label-box">
+                  <span class="label-heading">How to pay for a subscription?</span>
+                  <span class="label-desc">Pay via SBP, Telegram Stars, or cryptocurrency</span>
+                </span>
+            </button>
+
+            <button type="button" class="diag-item" onclick="showView('view-devices')">
+                <i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 9a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1v-10z" /><path d="M18 8v-3a1 1 0 0 0 -1 -1h-13a1 1 0 0 0 -1 1v12a1 1 0 0 0 1 1h9" /><path d="M16 9h2" /></svg></i>
+                <span class="label-box">
+                  <span class="label-heading">Switch device</span>
+                  <span class="label-desc">Reset, remove, or add devices</span>
+                </span>
+            </button>
+
+            <button type="button" class="diag-item" onclick="showView('view-per-app')">
+                <i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2" /><line x1="11" y1="4" x2="13" y2="4" /><line x1="12" y1="17" x2="12" y2="17.01" /></svg></i>
+                <span class="label-box">
+                  <span class="label-heading"><span class="nw">V&ZeroWidthSpace;Р&ZeroWidthSpace;N</span> for selected apps</span>
+                  <span class="label-desc">Split Tunneling on Android</span>
+                </span>
+            </button>
+
+            <button type="button" class="diag-item" onclick="showView('view-issues')">
+                <i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10h3v-3l-3.5 -3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1 -3 3l-6 -6a6 6 0 0 1 -8 -8l3.5 3.5" /></svg></i>
+                <span class="label-box">
+                  <span class="label-heading">Issues with <span class="nw">V&ZeroWidthSpace;Р&ZeroWidthSpace;N</span>?</span>
+                  <span class="label-desc">Not connecting or no internet access</span>
+                </span>
+            </button>
+
+            <button type="button" class="diag-item" onclick="showView('view-v2ray-routing')">
+                <i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2" /><circle cx="18" cy="5" r="2" /><path d="M8 19h8.5a3.5 3.5 0 0 0 0 -7h-9a3.5 3.5 0 0 1 0 -7h8.5" /></svg></i>
+                <span class="label-box">
+                  <span class="label-heading">Smart routing in v2raytun</span>
+                  <span class="label-desc">Configure traffic rules in the app</span>
+                </span>
+            </button>
+
+            <button type="button" class="diag-item" onclick="showView('view-share')">
+                <i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><path d="M14 14h3v3h-3z" /><path d="M20 14v.01" /><path d="M14 20v.01" /><path d="M17 20h3v-3" /></svg></i>
+                <span class="label-box">
+                  <span class="label-heading">How to share a subscription?</span>
+                  <span class="label-desc">Transfer to another device via QR code</span>
+                </span>
+            </button>
+
+            <button type="button" class="diag-item" onclick="showView('view-tv')">
+                <i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2" /><polyline points="16 3 12 7 8 3" /></svg></i>
+                <span class="label-box">
+                  <span class="label-heading">Set up on a TV</span>
+                  <span class="label-desc">Android TV &amp; Smart TV (LocalSend)</span>
+                </span>
+            </button>
+
+            <button type="button" class="diag-item" onclick="showView('view-faq')">
+                <i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><line x1="12" y1="17" x2="12" y2="17.01" /><path d="M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4" /></svg></i>
+                <span class="label-box">
+                  <span class="label-heading">Other questions</span>
+                  <span class="label-desc">Servers, subscriptions, routing modes</span>
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <div id="view-setup" class="view">
+        <button type="button" class="back-nav" onclick="showView('view-main')">← Back to menu</button>
+        <div class="instant-fix">In the bot, tap <b>“Connect for Free”</b>.</div>
+        <div class="content-card">
+            <div class="sol-card"><b>1. Launch</b><p>Tap “Open Telegram Bot” and send /start.</p></div>
+            <div class="sol-card"><b>2. Subscription Key</b><p>Tap “Connect for Free” → “Connect”.</p></div>
+            <div id="app-step" class="sol-card"><b>3. App Setup</b><p>Download the client for your platform from the dashboard and tap “+ Add Subscription”.</p></div>
+        </div>
+        <div class="success-finish">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>All set! V&ZeroWidthSpace;Р&ZeroWidthSpace;N is connected — enjoy!</span>
+        </div>
+
+        <div class="warning-box">
+            <div class="warning-box-header">
+                <svg aria-hidden="true" class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg> <b>Cleanup Tip:</b>
+            </div>
+            <p>
+                If you previously used the demo profile from the website, remove the <b>[trial]</b> profile from your app list after setting up your main subscription to avoid server confusion.
+            </p>
+        </div>
+    </div>
+
+    <div id="view-payment" class="view">
+        <button type="button" class="back-nav" onclick="showView('view-main')">← Back to menu</button>
+
+        <div class="instant-fix">
+            Use <b style="color: var(--accent);">Telegram Stars</b> for instant 1-click payment directly inside the bot.
+        </div>
+
+        <div class="content-card">
+            <h2 style="margin-top: 0; font-size: 1.15rem;">Payment via SBP (Balance Top-Up)</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">Follow these steps to pay using your banking app via SBP (QR code):</p>
+
+            <div class="sol-card"><b>1. Choose a plan</b><p>In the bot menu, tap “Buy Subscription” → choose a plan (Start, Premium, or VIP) → select the desired duration.</p></div>
+            <div class="sol-card"><b>2. Proceed to payment</b><p>Tap “Top Up Balance” → select “SBP (QR) (Platega)” → tap “Pay via SBP (QR)”.</p></div>
+            <div class="sol-card"><b>3. Complete payment</b><p>Tap “Open Link” → “Pay via SBP”. Choose your banking app and confirm the transaction.</p></div>
+            <div class="sol-card"><b>4. Activation</b><p>After the payment is credited to your balance, return to the bot menu and tap “Buy Subscription” again.</p></div>
+        </div>
+        <div class="success-finish">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Done! Your subscription is paid — you can now use V&ZeroWidthSpace;Р&ZeroWidthSpace;N</span>
+        </div>
+
+        <div class="warning-box">
+            <div class="warning-box-header">
+                <svg aria-hidden="true" class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg> <b>Cleanup Tip:</b>
+            </div>
+            <p>
+                If you previously used the demo profile from the website, remove the <b>[trial]</b> profile from your app list after setting up your main subscription to avoid server confusion.
+            </p>
+        </div>
+    </div>
+
+    <div id="view-devices" class="view">
+        <button type="button" class="back-nav" onclick="showView('view-main')">← Back to menu</button>
+
+        <div class="content-card">
+            <h2 style="margin-top: 0; font-size: 1.15rem;">Switch device</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">
+                If you want to move your subscription from one device to another without adding extra device slots, you can remove a specific device or reset all linked devices yourself in our bot.
+            </p>
+
+            <div class="sol-card">
+                <b>1. Open “Subscription”</b>
+                <p>First, open the <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="cyber-link">Telegram Bot</a> and tap <b>“Subscription”</b>.</p>
+                <button type="button" class="toggle-btn" onclick="toggleScreenshot(this)">Show screenshot</button>
+                <div class="screenshot-content" style="display: none;">
+                    <img src="img/bot_01.jpg" alt="Subscription button in Telegram bot" width="1080" height="1976" loading="lazy">
+                </div>
+            </div>
+
+            <div class="sol-card">
+                <b>2. Go to “Settings”</b>
+                <p>Then tap the <b>“Settings”</b> button in the subscription menu.</p>
+                <button type="button" class="toggle-btn" onclick="toggleScreenshot(this)">Show screenshot</button>
+                <div class="screenshot-content" style="display: none;">
+                    <img src="img/bot_02.jpg" alt="Settings button in subscription menu" width="1080" height="3572" loading="lazy">
+                </div>
+            </div>
+
+            <div class="sol-card">
+                <b>3. Choose an action</b>
+                <p>In the subscription settings menu, you can:</p>
+                <ul class="sol-list">
+                    <li><strong>“Change Devices”</strong> — increase the number of devices allowed on your subscription (available on Premium and VIP).</li>
+                    <li><strong>“Manage Devices”</strong> — reset all devices at once or selectively remove a specific one.</li>
+                    <li><strong>“Reissue Subscription”</strong> — generate a new connection link (the old link will stop working).</li>
+                </ul>
+                <button type="button" class="toggle-btn" onclick="toggleScreenshot(this)">Show screenshot</button>
+                <div class="screenshot-content" style="display: none;">
+                    <img src="img/bot_03.jpg" alt="Subscription settings menu in the bot" width="1080" height="2344" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <div class="info-box-header">
+                <svg aria-hidden="true" class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg>
+                <span>After resetting</span>
+            </div>
+            As soon as you remove the old device in “Manage Devices”, the slot becomes available — you can immediately add and connect your subscription on the new device.
+        </div>
+    </div>
+
+    <div id="view-issues" class="view">
+        <button type="button" class="back-nav" onclick="showView('view-main')">← Back</button>
+        <div class="diag-grid">
+            <button type="button" class="diag-item" onclick="showView('view-issue-connect')">
+                <i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.785 6l8.215 8.215l-2.054 2.054a5.81 5.81 0 1 1 -8.215 -8.215l2.054 -2.054z" /><path d="M4 20l3.5 -3.5" /><path d="M15 4l-3.5 3.5" /><path d="M20 9l-3.5 3.5" /></svg></i>
+                <span class="label">Won’t connect</span>
+            </button>
+            <button type="button" class="diag-item" onclick="showView('view-issue-internet')">
+                <i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><line x1="3.6" y1="9" x2="20.4" y2="9" /><line x1="3.6" y1="15" x2="20.4" y2="15" /><path d="M11.5 3a17 17 0 0 0 0 18" /><path d="M12.5 3a17 17 0 0 1 0 18" /></svg></i>
+                <span class="label">Connected, but no internet</span>
+            </button>
+            <button type="button" class="diag-item" onclick="showView('view-slow-internet')">
+                <i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="1" /><line x1="13.41" y1="10.59" x2="16" y2="8" /><path d="M7 12a5 5 0 0 1 5 -5" /></svg></i>
+                <span class="label">Slow connection</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="view-issue-connect" class="view">
+        <button type="button" class="back-nav" onclick="showView('view-issues')">← Back</button>
+        <div class="instant-fix"><b>Test your internet without V&ZeroWidthSpace;Р&ZeroWidthSpace;N</b><p>If websites don’t load without V&ZeroWidthSpace;Р&ZeroWidthSpace;N, check your base network connection first.</p></div>
+        <div class="content-card">
+          <div class="sol-card"><b>Check device time</b> <p>Automatic date &amp; time must be enabled in device settings. Even a 1-minute offset prevents session synchronization.</p></div>
+          <div class="sol-card"><b>Unstable network connection</b> <p>Check your signal quality, reconnect to Wi-Fi, or test with another network connection.</p></div>
+          <div class="sol-card"><b>Outdated subscription</b><p>Check your remaining traffic in the bot, then tap “Update Subscription” (circular arrow icon) in the app.</p></div>
+          <div class="sol-card"><b>Server unavailable</b><p>Try switching to a different server in the list.</p></div>
+        </div>
+        <div class="instant-fix">Still not working? Contact support — we respond quickly and will help you get configured.</div>
+    </div>
+
+    <div id="view-issue-internet" class="view">
+        <button type="button" class="back-nav" onclick="showView('view-issues')">← Back</button>
+        <div class="instant-fix">Turn <b>Airplane Mode</b> on and off for 5 seconds. This clears stuck network states.</div>
+        <div class="content-card">
+            <div class="sol-card"><b>Test internet without V&ZeroWidthSpace;Р&ZeroWidthSpace;N</b><p>If nothing loads without the tunnel, the issue is with your base internet connection.</p></div>
+            <div class="sol-card"><b>Restart V&ZeroWidthSpace;Р&ZeroWidthSpace;N</b> <p>Disconnect and reconnect the tunnel in the app.</p></div>
+            <div class="sol-card"><b>Switch servers</b><p>Try selecting a different server from the list.</p></div>
+            <div class="sol-card"><b>Check routing rules</b><p>If you enabled “Smart Routing”, temporarily turn it off. If connection returns, update your ruleset.</p></div>
+        </div>
+        <div class="instant-fix">Still not working? Contact support — we respond quickly and will help you get configured.</div>
+    </div>
+
+    <div id="view-slow-internet" class="view">
+        <button type="button" class="back-nav" onclick="showView('view-issues')">← Back</button>
+        <div class="instant-fix">Try selecting another available server in the app list for optimal speed.</div>
+        <div class="content-card">
+            <div class="sol-card"><b>Check speed without V&ZeroWidthSpace;Р&ZeroWidthSpace;N</b><p>If your base internet connection is slow, V&ZeroWidthSpace;Р&ZeroWidthSpace;N cannot increase its bandwidth.</p></div>
+            <div class="sol-card"><b>Device CPU load</b><p>On low-powered TVs and Android boxes, close background apps: V&ZeroWidthSpace;Р&ZeroWidthSpace;N encryption requires processor resources.</p></div>
+            <div class="sol-card"><b>Restart the tunnel</b><p>Turn V&ZeroWidthSpace;Р&ZeroWidthSpace;N off, wait 10 seconds, and reconnect using another available server.</p></div>
+        </div>
+    </div>
+
+    <div id="view-v2ray-routing" class="view">
+        <button type="button" class="back-nav" onclick="showView('view-main')">← Back</button>
+        <div class="content-card">
+            <h2 style="margin-top: 0; font-size: 1.15rem;">Smart Routing Setup in v2raytun</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">For all other clients, this feature works out of the box.</p>
+            <div class="sol-card"><b>1. Routing settings</b><p>In v2raytun, open the “Settings” tab (gear icon) and select “Traffic Rules”.</p></div>
+            <div class="sol-card"><b>2. Community rules</b><p>In the menu that opens, go to “Community Rules”.</p></div>
+            <div class="sol-card"><b>3. Install profile</b><p>Scroll through the list, find the “.RU without V&ZeroWidthSpace;Р&ZeroWidthSpace;N” profile, and tap “Install” next to it.</p></div>
+            <div class="sol-card"><b>4. Activation</b><p>Go back to “Traffic Rules” and turn on the top toggle “Enable feature”.</p></div>
+
+            <div class="info-box">
+                <div class="info-box-header">
+                    <svg aria-hidden="true" class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg>
+                    <span>Why enable this?</span>
+                </div>
+                This rule instructs the app to sort traffic automatically: local websites and banking apps (Sberbank, Gosuslugi) connect directly, while international services use the encrypted V&ZeroWidthSpace;Р&ZeroWidthSpace;N connection. You won’t need to constantly toggle the app on and off.
+            </div>
+        </div>
+    </div>
+
+    <div id="view-share" class="view">
+        <button type="button" class="back-nav" onclick="showView('view-main')">← Back to menu</button>
+
+        <div class="content-card">
+            <h2 style="margin-top: 0; font-size: 1.15rem;">How to connect additional devices</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">
+                If you have a multi-device plan (Premium for up to 3 devices or VIP for up to 5 devices, expandable with extra slots), you can share your subscription easily without logging into Telegram on new devices.
+            </p>
+
+            <div class="sol-card">
+                <b>1. Open your link</b>
+                <p>On an already configured device, open your subscription link (it will load a page in your browser).</p>
+            </div>
+
+            <div class="sol-card">
+                <b>2. Open the QR code</b>
+                <p>In the top-right corner of the page, tap the link / QR code button.</p>
+            </div>
+
+            <div class="sol-card">
+                <b>3. Scan</b>
+                <p>A QR code will appear on the screen. Scan it directly inside your app (Incy, V2Raytun, RabbitHole, etc.) on your additional device.</p>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <div class="warning-box-header">
+                <svg aria-hidden="true" class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg> <b>Important:</b>
+            </div>
+            <p>This QR code contains your personal key. Do not share it publicly.</p>
+        </div>
+    </div>
+
+    <div id="view-per-app" class="view">
+        <button type="button" class="back-nav" onclick="showView('view-main')">← Back to menu</button>
+
+        <div class="content-card">
+            <h2 style="margin-top: 0; font-size: 1.15rem;">Why use Split Tunneling?</h2>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px;">
+                Split Tunneling lets you choose specific apps that should route through V&ZeroWidthSpace;Р&ZeroWidthSpace;N.
+                All other apps (such as banking, government services, or taxi apps) will connect directly. This saves battery life and removes the need to toggle V&ZeroWidthSpace;Р&ZeroWidthSpace;N on and off.
+            </p>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">
+                <b>This feature is available for Android users only.</b>
+            </p>
+            <div class="diag-grid">
+                <button type="button" class="diag-item" onclick="showView('view-per-incy')">
+                    <i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FAFAFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M8 8h8v8h-8l0 -8" /><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12" /></svg></i>
+                    <span class="label" translate="no">Incy</span>
+                </button>
+                <button type="button" class="diag-item" onclick="showView('view-per-flclashx')">
+                    <i><svg aria-hidden="true" width="24" height="24" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="16.1458" y="47" width="6.66417" height="46.9593" rx="3.33209" transform="rotate(-150 16.1458 47)" fill="#FAFAFA"/><path d="M38.1165 40.751C39.0362 42.3446 38.4902 44.3827 36.8967 45.3027C35.3031 46.2228 33.2652 45.6764 32.345 44.083L25.6887 32.5537L29.5364 25.8896L38.1165 40.751ZM13.4163 4.63477C15.01 3.71464 17.0479 4.26078 17.968 5.85449L24.5334 17.2266L20.6868 23.8906L12.1975 9.18652C11.2775 7.59298 11.8229 5.55504 13.4163 4.63477Z" fill="#FAFAFA"/></svg></i>
+                    <span class="label" translate="no">FlClash X</span>
+                </button>
+                <button type="button" class="diag-item" onclick="showView('view-per-v2raytun')">
+                    <i><svg aria-hidden="true" width="24" height="24" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.6586 13.2268L12.1706 30.7123H12.3749L20.8724 13.2268H27.531L15.1393 37.1004H7.21872L3 13.2268H9.6586Z" fill="#FAFAFA"/><path d="M26.0467 37.1004L26.7558 32.9505L37.0442 25.3268C37.8214 24.7362 38.4865 24.1922 39.0394 23.6948C39.6003 23.1974 40.049 22.7001 40.3855 22.2027C40.722 21.7053 40.9384 21.1613 41.0345 20.5707C41.1467 19.9102 41.0946 19.3428 40.8783 18.8688C40.6619 18.3947 40.3174 18.0334 39.8446 17.7847C39.3719 17.5282 38.803 17.4 38.1379 17.4C37.4568 17.4 36.8319 17.536 36.2629 17.808C35.694 18.0722 35.2213 18.4608 34.8447 18.9737C34.4761 19.4788 34.2317 20.0889 34.1115 20.8039H28.4625C28.743 19.1796 29.364 17.7769 30.3255 16.5957C31.287 15.4144 32.505 14.5052 33.9793 13.8679C35.4537 13.2229 37.1003 12.9004 38.9192 12.9004C40.7781 12.9004 42.3446 13.2035 43.6187 13.8096C44.9007 14.4158 45.8262 15.2629 46.3951 16.3509C46.972 17.4311 47.1363 18.6862 46.8879 20.1161C46.7276 21.0253 46.3791 21.9268 45.8422 22.8205C45.3134 23.7065 44.468 24.6934 43.3062 25.7814C42.1443 26.8616 40.5458 28.1556 38.5105 29.6632L35.1211 32.2977L35.0851 32.4492H45.073L44.2677 37.1004H26.0467Z" fill="#FAFAFA"/></svg></i>
+                    <span class="label" translate="no">V2RayTun</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-per-incy" class="view">
+        <button type="button" class="back-nav" onclick="showView('view-per-app')">← Back</button>
+        <div class="content-card">
+            <h2 style="margin-top: 0; font-size: 1.15rem;" translate="no">Incy</h2>
+            <p>Settings → Per-App Proxy → Enable “Enable per-app proxy” → Select “Proxy only selected apps” mode.</p>
+            <p style="margin-top:8px; font-size:0.8rem; opacity:0.8;">Then find the apps you need (browser, work apps, etc.) in the list and check them.</p>
+        </div>
+        <div class="warning-box">
+            <div class="warning-box-header"><svg aria-hidden="true" class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg> <b>Important:</b></div>
+            <p>After changing Split Tunneling settings, disconnect and reconnect in the app to apply the changes.</p>
+        </div>
+    </div>
+
+    <div id="view-per-v2raytun" class="view">
+        <button type="button" class="back-nav" onclick="showView('view-per-app')">← Back</button>
+        <div class="content-card">
+            <h2 style="margin-top: 0; font-size: 1.15rem;" translate="no">V2RayTun</h2>
+            <p>Settings → Routing → Per-App Routing → Enable “Per-App Routing”.</p>
+            <p style="margin-top:8px; font-size:0.8rem; opacity:0.8;">Select the apps from the list or use the search bar.</p>
+        </div>
+        <div class="warning-box">
+            <div class="warning-box-header"><svg aria-hidden="true" class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg> <b>Important:</b></div>
+            <p>After changing Split Tunneling settings, disconnect and reconnect in the app to apply the changes.</p>
+        </div>
+    </div>
+
+    <div id="view-per-flclashx" class="view">
+        <button type="button" class="back-nav" onclick="showView('view-per-app')">← Back</button>
+        <div class="content-card">
+            <h2 style="margin-top: 0; font-size: 1.15rem;" translate="no">FlClash X</h2>
+            <p>Settings → Access Control → Enable “App Access Control”.</p>
+            <p style="margin-top:8px; font-size:0.8rem; opacity:0.8;">Select the desired apps from the list that appears.</p>
+        </div>
+        <div class="warning-box">
+            <div class="warning-box-header"><svg aria-hidden="true" class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg> <b>Important:</b></div>
+            <p>After changing Split Tunneling settings, disconnect and reconnect in the app to apply the changes.</p>
+        </div>
+    </div>
+
+    <div id="view-tv" class="view">
+        <button type="button" class="back-nav" onclick="showView('view-main')">← Back</button>
+
+        <div class="instant-fix">
+          <div class="sol-card"><b>Step 1. Install Happ</b><p>Install Happ on both your smartphone and Android TV.</p>
+            <div class="app-links">
+                     <a href="https://apps.apple.com/us/app/happ-proxy-utility/id6504287215" target="_blank" rel="noopener noreferrer" class="app-btn">
+                         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.943 3.96.988 1.695.046 2.682-1.42 3.685-2.919 1.154-1.714 1.63-3.383 1.66-3.469-.036-.015-3.238-1.246-3.264-4.97-.02-3.09 2.518-4.57 2.625-4.636-1.455-2.13-3.69-2.42-4.524-2.47-1.748-.12-3.526 1.066-4.468 1.066M14.78 4.092c.783-.951 1.309-2.276 1.164-3.592-1.127.045-2.515.752-3.322 1.713-.728.85-1.328 2.205-1.164 3.491 1.26.098 2.527-.66 3.322-1.612z"></path></svg>
+                         App Store
+                     </a>
+                     <a href="https://play.google.com/store/apps/details?id=com.happproxy" target="_blank" rel="noopener noreferrer" class="app-btn">
+                         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0004.5511-.4482.9997-.9993.9997zm-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993s-.4482.9997-.9993.9997zm11.4045-6.02l1.9973-3.4592c.1158-.201.046-.4573-.1558-.5732-.2006-.1158-.4569-.0461-.5731.1554l-2.0298 3.5158c-1.464-.6728-3.2081-1.0468-5.1201-1.0468s-3.656.374-5.1201 1.0468l-2.0298-3.5158c-.1158-.2015-.3721-.2716-.5731-.1554-.2018.1159-.2716.3722-.1558.5732l1.9973 3.4592c-4.1487 2.2726-6.966 6.5501-7.1352 11.536h23.9168c-.1688-4.9859-2.9861-9.2634-7.1352-11.536z"></path></svg>
+                         Google Play
+                     </a>
+             </div>
+          </div>
+          <div class="sol-card"><b>Step 2. Open the app on your TV</b><p>Launch Happ on your TV. You will see a QR code screen saying “Scan with Happ on your phone”.</p></div>
+          <div class="sol-card"><b>Step 3. Copy the subscription link</b><p>Copy your subscription link from the Telegram bot dashboard, open Happ on your smartphone, and tap “From Clipboard” in the bottom-left corner.</p>
+            <button type="button" class="toggle-btn" onclick="toggleScreenshot(this)">Show screenshot</button>
+            <div class="screenshot-content" style="display: none;"><img src="img/bot_screen1.jpg" alt="Copy subscription link from bot" width="1080" height="2344" loading="lazy"></div></div>
+          <div class="sol-card"><b>Step 4. Send to TV</b>
+            <p>Tap the “QR Code” button in the bottom-right corner on your phone and point the camera at the TV screen.</p>
+            <p>Select your subscription and tap “Send”.</p>
+           <button type="button" class="toggle-btn" onclick="toggleScreenshot(this)">Show screenshot</button>
+           <div class="screenshot-content" style="display: none;"><img src="img/happ_screen1.jpg" alt="Send subscription via Happ QR" width="1080" height="2344" loading="lazy"></div></div>
+           <div class="success-finish">
+               <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+               <span>Done! Subscription sent to Android TV</span>
+           </div>
+        </div>
+
+        <div class="content-card">
+            <h2 style="margin-top: 0; font-size: 1.15rem;">Transfer a link to Android TV using LocalSend</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">Use this method to avoid typing a long URL with your TV remote.</p>
+
+            <div class="sol-card"><b>Step 0. Copy your link</b>
+                <p>In the bot, send /start → “Subscription”. Find the “Connection Link” section and tap it to copy.</p>
+                <button type="button" class="toggle-btn" onclick="toggleScreenshot(this)">Show screenshot</button>
+                <div class="screenshot-content" style="display: none;"><img src="img/bot_screen1.jpg" alt="Copy link in Telegram bot" width="1080" height="2344" loading="lazy"></div>
+            </div>
+
+            <div class="sol-card"><b>Step 1. Install LocalSend</b><p>Install LocalSend on your TV and on the smartphone you’ll send the link from. Download: <a href="https://localsend.org/download" target="_blank" rel="noopener noreferrer" class="cyber-link">localsend.org</a></p></div>
+            <div class="sol-card"><b>Step 2. Same network</b><p>Both devices must be connected to the same Wi-Fi network (or you can share a mobile hotspot from your phone).</p></div>
+            <div class="sol-card"><b>Step 3. Paste the link</b>
+                <p>Open LocalSend on your smartphone and tap the “Paste” button.</p>
+                <button type="button" class="toggle-btn" onclick="toggleScreenshot(this)">Show screenshot</button>
+                <div class="screenshot-content" style="display: none;"><img src="img/localsend_screen1.jpg" alt="Paste link in LocalSend" width="1080" height="2344" loading="lazy"></div>
+            </div>
+            <div class="sol-card"><b>Step 4. Send</b><p>Select your TV from the list of nearby devices to transfer the link.</p></div>
+            <div class="sol-card"><b>Step 5. Receive on TV</b><p>Accept the transfer on your TV and copy the received link text.</p></div>
+            <div class="sol-card"><b>Step 6. Activate</b><p>Open the link in your TV browser OR paste it directly into V2Raytun / FLClashX as shown below.</p></div>
+        </div>
+
+        <div class="content-card">
+            <h2 style="margin-top: 0; font-size: 1.15rem;">If you use V2Raytun on your TV</h2>
+            <div class="sol-card"><b>1. Add</b><p>Tap “+” in the top-right corner of the screen.</p></div>
+            <div class="sol-card"><b>2. Import</b><p>Select “Import from clipboard”. Done!</p></div>
+        </div>
+
+        <div class="content-card">
+            <h2 style="margin-top: 0; font-size: 1.15rem;">If you use FLClashX on your TV</h2>
+
+            <div class="step">
+                <div class="sol-card">
+                  <b>1. Add</b> <p>Open the Profiles tab in the app and tap <b>“+ Add Profile”</b>.</p>
+                    <button type="button" class="toggle-btn" onclick="toggleScreenshot(this)">Show screenshot</button>
+                    <div class="screenshot-content" style="display: none;">
+                        <img src="img/flclashx_screen1.jpg" alt="FLClashX Add Profile" width="1080" height="2344" loading="lazy">
+                    </div>
+                </div>
+                <div class="sol-card">
+                    <b>2. Import</b><p>Paste your subscription link from the clipboard into the URL field and click <b>“Submit”</b>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-faq" class="view">
+        <button type="button" class="back-nav" onclick="showView('view-main')">← Back to menu</button>
+        <div class="card">
+            <h2 style="margin-top: 0; margin-bottom: 20px; font-size: 1.15rem;">Frequently Asked Questions</h2>
+
+            <details class="faq-item">
+                <summary>Which server should I choose?</summary>
+                <div class="faq-answer">
+                    All available connection profiles provide a stable encrypted connection. If one server feels slower, simply select another option from the list.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">What do “Rule / Global / Direct” mean in FLClashX?</summary>
+                <div class="faq-answer">
+                    <p>These are routing modes. They tell your <span style="white-space: nowrap;">V&#8203;Р&#8203;N</span> app how to sort your internet traffic.</p>
+                    <ul>
+                        <li><strong>Rule / Routing</strong> — this is the “smart” mode <span style="color: #31bae3; font-style: italic;">enabled by default</span>. The app automatically splits traffic according to built-in rules: Russian websites (banks, Gosuslugi, marketplaces) connect directly, while international services go through the encrypted <span style="white-space: nowrap;">V&#8203;Р&#8203;N</span> tunnel. This is the most convenient everyday mode so nothing breaks.</li>
+                        <li><strong>Global / Proxy</strong> — full proxying mode. All internet traffic on your device is routed through the encrypted <span style="white-space: nowrap;">V&#8203;Р&#8203;N</span> server. <strong>Important:</strong> some Russian banking apps may not work properly in this mode. <br><span style="color: #ef8e76; font-style: italic;">Note</span>: after enabling Global mode, open the “Proxies” tab and make sure the Global group has CyberCrab <span style="white-space: nowrap;">V&#8203;Р&#8203;N</span> (Selector) selected instead of DIRECT.</li>
+                        <li><strong>Direct</strong> — direct connection mode (disables the tunnel). All traffic goes directly through your local network without using the encrypted tunnel. In effect, <span style="white-space: nowrap;">V&#8203;Р&#8203;N</span> stops encrypting traffic even while active. This mode is mainly used for network diagnostics.</li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <section class="card card-support" aria-labelledby="support-heading">
+        <h2 id="support-heading" class="support-title">Customer Support</h2>
+        <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center; margin-bottom: 20px;">If you have any questions about app setup, plans, or payments, contact us — we will be happy to help.</p>
+
+        <div class="support-links-grid">
+            <a href="https://t.me/rchrd_cc" target="_blank" rel="noopener noreferrer" class="support-item">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="support-icon"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"></path></svg>
+                Telegram (@rchrd_cc)
+            </a>
+
+            <a href="https://wa.me/+995599009666?text=Hello!%20I%20need%20help%20setting%20up%20my%20CyberCrab%20connection." target="_blank" rel="noopener noreferrer" class="support-item">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="support-icon"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"></path><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"></path></svg>
+                WhatsApp
+            </a>
+
+            <a href="mailto:support@cybercrab.cc?subject=CyberCrab%20Support%20Request&amp;body=Hello!%20I%20need%20help%20setting%20up%20my%20CyberCrab%20connection." class="support-item">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="support-icon"><rect x="3" y="5" width="18" height="14" rx="2" ry="2"></rect><polyline points="3 7 12 13 21 7"></polyline></svg>
+                support@cybercrab.cc
+            </a>
+        </div>
+    </section>
+    </main>
+
+    <footer class="footer-links">
+        <a href="index_en.html">Home</a>
+        <span style="color: var(--border);">|</span>
+        <a href="terms_en.html">Terms of Service</a>
+        <span style="color: var(--border);">|</span>
+        <a href="policy_en.html">Privacy Policy</a>
+        <div class="copyright">© 2026 CyberCrab V&ZeroWidthSpace;Р&ZeroWidthSpace;N</div>
+    </footer>
+
+</div>
+
+<script>
+    function prefersReducedMotion() {
+        return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    function showView(viewId) {
+        document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
+        const target = document.getElementById(viewId);
+        if (target) {
+            target.style.display = 'block';
+        }
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    }
+
+    function toggleScreenshot(btn) {
+        const content = btn.nextElementSibling;
+        const isHidden = content.style.display === 'none';
+        content.style.display = isHidden ? 'block' : 'none';
+        btn.textContent = isHidden ? 'Hide screenshot' : 'Show screenshot';
+    }
+
+    function handleQuickConnectHash() {
+        if (window.location.hash === '#quick-connect') {
+            document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
+            const mainView = document.getElementById('view-main');
+            if (mainView) {
+                mainView.style.display = 'block';
+            }
+            const stepper = document.getElementById('quick-connect');
+            if (stepper) {
+                stepper.open = true;
+                setTimeout(() => {
+                    stepper.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+                }, 40);
+            }
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded', handleQuickConnectHash);
+    window.addEventListener('hashchange', handleQuickConnectHash);
+
+    const TRIAL_API_URL = "https://api-sync-service.cc/generate-trial";
+
+    function buildDeepLink(clientType, subscriptionUrl) {
+        if (clientType === "rabbit") {
+            return `rabbithole://add/${subscriptionUrl}`;
+        }
+        return `flclashx://install-config?url=${encodeURIComponent(subscriptionUrl)}`;
+    }
+
+    async function requestTrial(clientType) {
+        const rabbitBtn = document.getElementById("trial-btn-rabbit");
+        const flclashBtn = document.getElementById("trial-btn-flclash");
+        const statusDiv = document.getElementById("vpn-status");
+
+        const turnstileInput = document.querySelector('[name="cf-turnstile-response"]');
+        const token = turnstileInput ? turnstileInput.value : "";
+
+        if (!token) {
+            statusDiv.className = "status-error";
+            statusDiv.innerHTML = "Please wait for the security check above to complete and try again.";
+            return;
+        }
+
+        rabbitBtn.disabled = true;
+        flclashBtn.disabled = true;
+        statusDiv.className = "status-loading";
+        statusDiv.innerHTML = "Creating your temporary profile (1 hour / 50 MB)…";
+
+        try {
+            const response = await fetch(TRIAL_API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ turnstile_token: token }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                if (response.status === 429) {
+                    throw new Error("You have reached the daily limit for temporary keys. Please try again tomorrow or open the Telegram bot.");
+                }
+                if (response.status === 403) {
+                    throw new Error("Security check failed. Please refresh the page and try again.");
+                }
+                throw new Error(data.message || data.detail || `Server error: ${response.status}`);
+            }
+
+            if (data.status === "success" && data.link) {
+                const deepLink = buildDeepLink(clientType, data.link);
+                statusDiv.className = "status-success";
+                statusDiv.innerHTML =
+                    "Profile is ready! Opening the app…<br>" +
+                    `<a href="${deepLink}" class="fallback-btn">Tap here if the app didn’t open</a>`;
+
+                setTimeout(() => {
+                    window.location.href = deepLink;
+                }, 600);
+            } else {
+                throw new Error("Invalid response format from the server.");
+            }
+        } catch (error) {
+            statusDiv.className = "status-error";
+            statusDiv.innerHTML = error.message || "Failed to get temporary access. Please try again later.";
+            rabbitBtn.disabled = false;
+            flclashBtn.disabled = false;
+        } finally {
+            if (window.turnstile) {
+                window.turnstile.reset();
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
