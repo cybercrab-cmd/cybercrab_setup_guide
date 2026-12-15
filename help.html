@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#0f172a">
     <meta http-equiv="content-language" content="ru">
     <title>Инструкция по настройке V&ZeroWidthSpace;Р&ZeroWidthSpace;N и центр помощи | CyberCrab</title>
-    <meta name="description" content="Пошаговая настройка CyberCrab V&#8203;Р&#8203;N на iOS, Android, Windows, macOS и Android TV. Демо-профиль на 1 час без регистрации, умная маршрутизация и помощь.">
+    <meta name="description" content="Пошаговая настройка CyberCrab V&#8203;Р&#8203;N на iOS, Android, Windows, macOS, Linux и Smart TV. Демо-профиль на 1 час без регистрации, умная маршрутизация.">
     <link rel="icon" href="favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" href="favicon-48x48.png" sizes="48x48">
     <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96">
@@ -177,7 +177,7 @@
         .sol-card { background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 12px; border-radius: 12px; margin-bottom: 10px; }
         .sol-card b { color: var(--accent); font-size: 0.95rem; display: block; }
         .sol-card p { margin: 4px 0 0; font-size: 0.85rem; color: var(--text-muted); }
-        .sol-card p b { display: inline; color: var(--text-main); font-size: inherit; }
+        .sol-card p b, .sol-card li b { display: inline; color: var(--text-main); font-size: inherit; }
         .sol-list { margin: 8px 0 0; padding-left: 18px; font-size: 0.85rem; color: var(--text-muted); }
         .sol-list li { margin-bottom: 6px; }
         .sol-list li:last-child { margin-bottom: 0; }
@@ -202,6 +202,35 @@
         .faq-item summary::after { content: '▼'; font-size: 0.7rem; transition: transform 0.25s ease; opacity: 0.6; flex-shrink: 0; }
         .faq-item[open] summary::after { transform: rotate(180deg); }
         .faq-answer { padding: 0 15px 15px 15px; color: var(--text-muted); font-size: 0.85rem; }
+
+        /* ================= Карточки приложений для ТВ ================= */
+        .tv-section-title { margin: 0 0 6px; font-size: 1.15rem; font-weight: 800; color: var(--text-main); }
+        .tv-section-desc { margin: 0 0 16px; font-size: 0.85rem; color: var(--text-muted); }
+        .tv-section-divider { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin: 18px 0 10px 4px; opacity: 0.85; }
+        .tv-app-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; margin-bottom: 12px; overflow: hidden; transition: border-color 0.2s ease, box-shadow 0.2s ease; scroll-margin-top: 20px; }
+        .tv-app-card:hover { border-color: rgba(56, 189, 248, 0.55); box-shadow: 0 6px 22px rgba(15, 23, 42, 0.45); }
+        .tv-app-card[open] { border-color: rgba(56, 189, 248, 0.65); box-shadow: 0 8px 28px rgba(14, 165, 233, 0.14); }
+        .tv-app-summary { padding: 15px 18px; cursor: pointer; list-style: none; display: flex; align-items: center; gap: 14px; user-select: none; transition: background-color 0.2s ease; }
+        .tv-app-summary::-webkit-details-marker { display: none; }
+        .tv-app-summary:hover { background: rgba(255, 255, 255, 0.03); }
+        .tv-app-logo { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+        .tv-app-logo svg { width: 24px; height: 24px; }
+        .tv-app-logo--happ { background: linear-gradient(135deg, #2b2944 0%, #171626 100%); }
+        .tv-app-logo--incy { background: linear-gradient(180deg, #074422 0%, #05180c 100%); border-color: rgba(74, 222, 128, 0.72); }
+        .tv-app-logo--incy svg { width: 36px; height: 36px; }
+        .tv-app-logo--localsend { background: #f8fafc; border-color: rgba(13, 148, 136, 0.35); }
+        .tv-app-logo--localsend svg { width: 28px; height: 28px; }
+        .tv-app-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+        .tv-app-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .tv-app-name { font-weight: 700; font-size: 1.05rem; color: #fff; line-height: 1.25; }
+        .tv-app-badge { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.32); white-space: nowrap; }
+        .tv-app-badge--muted { background: rgba(148, 163, 184, 0.12); color: var(--text-muted); border-color: rgba(148, 163, 184, 0.25); }
+        .tv-app-sub { font-size: 0.82rem; color: var(--text-muted); line-height: 1.35; }
+        .tv-app-chevron { width: 20px; height: 20px; color: var(--text-muted); flex-shrink: 0; transition: transform 0.25s ease, color 0.2s ease; }
+        .tv-app-card:hover .tv-app-chevron, .tv-app-card[open] .tv-app-chevron { color: var(--accent); }
+        .tv-app-card[open] .tv-app-chevron { transform: rotate(180deg); }
+        .tv-app-body { padding: 16px 18px 18px; border-top: 1px solid var(--border); background: rgba(15, 23, 42, 0.35); }
+        .tv-app-intro { font-size: 0.85rem; color: var(--text-muted); margin: 0 0 14px; }
 
         /* ================= Поддержка ================= */
         .support-title { color: var(--warning); font-size: 1.2rem; font-weight: bold; margin-bottom: 10px; text-align: center; }
@@ -287,7 +316,7 @@
                         <div class="timeline-icon">1</div>
                         <div class="timeline-content">
                             <b>Установите приложение</b>
-                            <p>Для начала работы скачайте бесплатное приложение на своё устройство:</p>
+                            <p>Для начала работы скачайте бесплатное приложение на своё устройство (также поддерживаются <b>Happ</b>, <b>Incy</b>, <b>Koala Clash</b>, <b>Shadowrocket</b> и <b>v2RayTun</b>):</p>
                             <div class="app-links">
                                 <a href="https://apps.apple.com/ru/app/rabbithole-vpn-client/id6683309629" target="_blank" rel="noopener noreferrer" class="app-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.943 3.96.988 1.695.046 2.682-1.42 3.685-2.919 1.154-1.714 1.63-3.383 1.66-3.469-.036-.015-3.238-1.246-3.264-4.97-.02-3.09 2.518-4.57 2.625-4.636-1.455-2.13-3.69-2.42-4.524-2.47-1.748-.12-3.526 1.066-4.468 1.066M14.78 4.092c.783-.951 1.309-2.276 1.164-3.592-1.127.045-2.515.752-3.322 1.713-.728.85-1.328 2.205-1.164 3.491 1.26.098 2.527-.66 3.322-1.612z"></path></svg> App Store</a>
                                 <a href="https://github.com/pluralplay/FlClashX/releases/download/v0.5.8/FlClashX-android-universal.apk" target="_blank" rel="noopener noreferrer" class="app-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0004.5511-.4482.9997-.9993.9997zm-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993s-.4482.9997-.9993.9997zm11.4045-6.02l1.9973-3.4592c.1158-.201.046-.4573-.1558-.5732-.2006-.1158-.4569-.0461-.5731.1554l-2.0298 3.5158c-1.464-.6728-3.2081-1.0468-5.1201-1.0468s-3.656.374-5.1201 1.0468l-2.0298-3.5158c-.1158-.2015-.3721-.2716-.5731-.1554-.2018.1159-.2716.3722-.1558.5732l1.9973 3.4592c-4.1487 2.2726-6.966 6.5501-7.1352 11.536h23.9168c-.1688-4.9859-2.9861-9.2634-7.1352-11.536z"></path></svg> GitHub (Android)</a>
@@ -341,8 +370,8 @@
                     <div class="timeline-step">
                         <div class="timeline-icon">3</div>
                         <div class="timeline-content">
-                            <b>Перейдите в Telegram-бот</b>
-                            <p>В нашем боте вы сможете получить бесплатный пробный период на 3 дня, оформить подписку и управлять своими устройствами. Это ваш личный кабинет.</p>
+                            <b>Откройте личный кабинет в Telegram-боте</b>
+                            <p>В личном кабинете (Mini App) внутри бота <b>@CyberCrab_cc_vpn_bot</b> вы сможете активировать бесплатный пробный период на 3 дня, пополнить баланс, оформить подписку и управлять своими устройствами.</p>
 
                             <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="btn-main btn-bot">
                                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"></path></svg>
@@ -355,7 +384,9 @@
                         <div class="timeline-icon">4</div>
                         <div class="timeline-content">
                             <b>Настройте и пользуйтесь</b>
-                            <p>Введите /start и нажмите «Подключиться», если у вас уже была оформлена подписка.</p>
+                            <p>Откройте личный кабинет в Telegram-боте → раздел <b>«Подписка»</b> → <b>«Подключить устройство»</b>, выберите ваш клиент и нажмите <b>«+ Добавить подписку»</b> (или скопируйте ссылку / отсканируйте QR-код).</p>
+                            <button type="button" class="toggle-btn" data-show="Показать скриншот (Установка в кабинете)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (Установка в кабинете)</button>
+                            <div class="screenshot-content" style="display: none;"><img src="img/cabinet_install_flclashx.jpg" alt="Раздел Установка в личном кабинете CyberCrab с кнопкой Добавить подписку" width="1080" height="2344" loading="lazy"></div>
                         </div>
                     </div>
                 </div>
@@ -377,7 +408,7 @@
             </span>
             <span class="bot-cta-text">
                 <span class="bot-cta-title">Перейти в Telegram-бота</span>
-                <span class="bot-cta-sub">Подписка, тарифы и 3 дня бесплатно</span>
+                <span class="bot-cta-sub">Личный кабинет, тарифы и 3 дня бесплатно</span>
             </span>
             <svg aria-hidden="true" class="bot-cta-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
@@ -395,7 +426,7 @@
                 <i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3" /><line x1="3" y1="10" x2="21" y2="10" /><line x1="7" y1="15" x2="7.01" y2="15" /><line x1="11" y1="15" x2="13" y2="15" /></svg></i>
                 <span class="label-box">
                   <span class="label-heading">Как оплатить подписку?</span>
-                  <span class="label-desc">Оплата через СБП, Telegram Stars и криптовалюту</span>
+                  <span class="label-desc">СБП, карта РФ, Telegram Stars и криптовалюта</span>
                 </span>
             </button>
 
@@ -403,7 +434,7 @@
                 <i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 9a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1v-10z" /><path d="M18 8v-3a1 1 0 0 0 -1 -1h-13a1 1 0 0 0 -1 1v12a1 1 0 0 0 1 1h9" /><path d="M16 9h2" /></svg></i>
                 <span class="label-box">
                   <span class="label-heading">Смена устройства</span>
-                  <span class="label-desc">Сброс, удаление или добавление устройств</span>
+                  <span class="label-desc">Управление, сброс и добавление устройств в Mini App</span>
                 </span>
             </button>
 
@@ -435,7 +466,7 @@
                 <i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><path d="M14 14h3v3h-3z" /><path d="M20 14v.01" /><path d="M14 20v.01" /><path d="M17 20h3v-3" /></svg></i>
                 <span class="label-box">
                   <span class="label-heading">Как поделиться подпиской?</span>
-                  <span class="label-desc">Перенос на другое устройство по QR</span>
+                  <span class="label-desc">Перенос по QR-коду или ссылке подписки</span>
                 </span>
             </button>
 
@@ -443,7 +474,7 @@
                 <i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2" /><polyline points="16 3 12 7 8 3" /></svg></i>
                 <span class="label-box">
                   <span class="label-heading">Настроить на Телевизоре</span>
-                  <span class="label-desc">Android TV и Smart TV (LocalSend)</span>
+                  <span class="label-desc">Android TV и Apple TV (Happ, Incy, LocalSend)</span>
                 </span>
             </button>
 
@@ -459,11 +490,21 @@
 
     <div id="view-setup" class="view">
         <button type="button" class="back-nav" onclick="showView('view-main')">← Назад к выбору</button>
-        <div class="instant-fix">В боте нажмите <b>«Подключиться бесплатно»</b>.</div>
+        <div class="instant-fix">В личном кабинете Telegram-бота <b>@CyberCrab_cc_vpn_bot</b> активируйте бесплатный пробный период <b>3 дня</b>.</div>
         <div class="content-card">
-            <div class="sol-card"><b>1. Запуск</b><p>Нажмите «Открыть Telegram-бота» и введите /start.</p></div>
-            <div class="sol-card"><b>2. Ключ</b><p>Кнопка «Подключиться бесплатно» → «Подключиться».</p></div>
-            <div id="app-step" class="sol-card"><b>3. Приложение</b><p>В кабинете скачайте клиент под свою систему и нажмите «+ Добавить подписку».</p></div>
+            <div class="sol-card">
+                <b>1. Запуск личного кабинета</b>
+                <p>Откройте <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="cyber-link">Telegram-бота @CyberCrab_cc_vpn_bot</a>, отправьте /start и нажмите <b>«Личный кабинет»</b>.</p>
+                <button type="button" class="toggle-btn" data-show="Показать скриншот (меню бота)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (меню бота)</button>
+                <div class="screenshot-content" style="display: none;"><img src="img/bot_menu.jpg" alt="Обновлённое меню Telegram-бота CyberCrab с кнопкой Личный кабинет" width="1080" height="1956" loading="lazy"></div>
+            </div>
+            <div class="sol-card"><b>2. Активация пробного периода</b><p>В разделе <b>«Подписка»</b> / <b>«Тарифы»</b> активируйте бесплатный пробный доступ на 3 дня и нажмите <b>«Подключить устройство»</b>.</p></div>
+            <div id="app-step" class="sol-card">
+                <b>3. Установка и импорт подписки</b>
+                <p>Выберите вашу ОС и клиент — <b>iOS</b> (RabbitHole, Happ, Incy, Shadowrocket, v2RayTun), <b>Android</b> (FlClashX, Happ, Incy, v2RayTun), <b>Windows / macOS / Linux</b> (FlClashX, Koala Clash, Happ, Incy) или <b>Android TV / Apple TV</b> (Happ, Incy) — установите приложение и нажмите <b>«+ Добавить подписку»</b>.</p>
+                <button type="button" class="toggle-btn" data-show="Показать скриншот (Установка в кабинете)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (Установка в кабинете)</button>
+                <div class="screenshot-content" style="display: none;"><img src="img/cabinet_install_flclashx.jpg" alt="Выбор клиента и кнопка Добавить подписку в личном кабинете CyberCrab" width="1080" height="2344" loading="lazy"></div>
+            </div>
         </div>
         <div class="success-finish">
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
@@ -484,21 +525,28 @@
         <button type="button" class="back-nav" onclick="showView('view-main')">← Назад к выбору</button>
 
         <div class="instant-fix">
-            Используйте <b style="color: var(--accent);">Telegram Stars</b> для моментальной оплаты в 1 клик прямо внутри бота.
+            Пополните баланс в личном кабинете Telegram-бота (Mini App) через <b style="color: var(--accent);">СБП (QR-код)</b>, <b style="color: var(--accent);">карту РФ</b>, <b style="color: var(--accent);">Telegram Stars</b> или <b style="color: var(--accent);">криптовалюту</b> — средства зачисляются автоматически.
         </div>
 
         <div class="content-card">
-            <h2 style="margin-top: 0; font-size: 1.15rem;">Оплата через СБП (Пополнение баланса)</h2>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">Следуйте этой инструкции для оплаты через банковское приложение по СБП (QR-коду):</p>
+            <h2 style="margin-top: 0; font-size: 1.15rem;">Пополнение баланса и оформление подписки</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">Оплата проходит через личный кабинет (Mini App) в <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="cyber-link">Telegram-боте @CyberCrab_cc_vpn_bot</a>:</p>
 
-            <div class="sol-card"><b>1. Выбор тарифа</b><p>В меню бота нажмите «Купить подписку» → выберите тариф (Start, Premium или VIP) → выберите желаемый срок.</p></div>
-            <div class="sol-card"><b>2. Переход к оплате</b><p>Нажмите «Пополнить баланс» → выберите «СБП (QR) (Platega)» → нажмите «Оплатить через СБП (QR)».</p></div>
-            <div class="sol-card"><b>3. Оплата</b><p>Нажмите «Открыть ссылку» → «Оплатить СБП». Выберите ваше банковское приложение и подтвердите оплату.</p></div>
-            <div class="sol-card"><b>4. Активация</b><p>После успешной оплаты (пополнения баланса) вернитесь в меню бота и повторно нажмите «Купить подписку».</p></div>
+            <div class="sol-card">
+                <b>1. Пополнение баланса в разделе «Баланс»</b>
+                <p>Откройте личный кабинет (Mini App) в <b>@CyberCrab_cc_vpn_bot</b> → перейдите в раздел <b>«Баланс»</b> и выберите удобный способ оплаты: <b>СБП (QR-код)</b>, <b>банковская карта РФ</b>, <b>Telegram Stars</b> или <b>криптовалюта</b>.</p>
+                <p>При оплате через банковское приложение после подтверждения перевода вернитесь в Telegram-бот — баланс зачислится автоматически.</p>
+                <button type="button" class="toggle-btn" data-show="Показать скриншот (меню бота)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (меню бота)</button>
+                <div class="screenshot-content" style="display: none;"><img src="img/bot_menu.jpg" alt="Кнопка Баланс и Личный кабинет в Telegram-боте CyberCrab" width="1080" height="1956" loading="lazy"></div>
+            </div>
+            <div class="sol-card">
+                <b>2. Оформление подписки в разделе «Подписка» / «Тарифы»</b>
+                <p>Перейдите в раздел <b>«Подписка»</b> или <b>«Тарифы»</b>, выберите подходящий тариф (<b>Start</b>, <b>Premium</b> или <b>VIP</b>) и срок действия (<b>1, 3, 6 или 12 месяцев</b> со скидкой) и подтвердите оплату с баланса.</p>
+            </div>
         </div>
         <div class="success-finish">
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-            <span>Готово! Подписка оплачена — можно пользоваться V&ZeroWidthSpace;Р&ZeroWidthSpace;N</span>
+            <span>Готово! Подписка активирована — можно пользоваться V&ZeroWidthSpace;Р&ZeroWidthSpace;N</span>
         </div>
 
         <div class="warning-box">
@@ -517,39 +565,32 @@
         <div class="content-card">
             <h2 style="margin-top: 0; font-size: 1.15rem;">Смена устройства</h2>
             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">
-                Если вы хотите перенести подписку с одного устройства на другое без добавления новых слотов, вы можете самостоятельно удалить конкретное устройство или сбросить все привязки в нашем боте.
+                Если вы хотите перенести подписку с одного устройства на другое без добавления новых слотов или расширить лимит, управляйте привязками самостоятельно в личном кабинете (Mini App) Telegram-бота.
             </p>
 
             <div class="sol-card">
-                <b>1. Откройте раздел «Подписка»</b>
-                <p>Для начала откройте <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="cyber-link">Telegram-бота</a> и нажмите <b>«Подписка»</b>.</p>
-                <button type="button" class="toggle-btn" onclick="toggleScreenshot(this)">Показать скриншот</button>
-                <div class="screenshot-content" style="display: none;">
-                    <img src="img/bot_01.jpg" alt="Кнопка Подписка в Telegram-боте" width="1080" height="1976" loading="lazy">
-                </div>
+                <b>1. Откройте личный кабинет (Mini App)</b>
+                <p>Запустите <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="cyber-link">Telegram-бота @CyberCrab_cc_vpn_bot</a> и нажмите <b>«Личный кабинет»</b> (или сразу <b>«Подписка»</b>).</p>
+                <button type="button" class="toggle-btn" data-show="Показать скриншот (меню бота)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (меню бота)</button>
+                <div class="screenshot-content" style="display: none;"><img src="img/bot_menu.jpg" alt="Кнопки Личный кабинет и Подписка в меню Telegram-бота CyberCrab" width="1080" height="1956" loading="lazy"></div>
             </div>
 
             <div class="sol-card">
-                <b>2. Перейдите в «Настройки»</b>
-                <p>Затем в меню подписки нажмите кнопку <b>«Настройки»</b>.</p>
-                <button type="button" class="toggle-btn" onclick="toggleScreenshot(this)">Показать скриншот</button>
-                <div class="screenshot-content" style="display: none;">
-                    <img src="img/bot_02.jpg" alt="Кнопка Настройки в меню подписки" width="1080" height="3572" loading="lazy">
-                </div>
+                <b>2. Перейдите в раздел «Подписка» → блок «Устройства»</b>
+                <p>В карточке вашей активной подписки откройте блок подключённых устройств — здесь показан список всех привязанных устройств и доступные слоты.</p>
+                <button type="button" class="toggle-btn" data-show="Показать скриншот (раздел «Подписка»)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (раздел «Подписка»)</button>
+                <div class="screenshot-content" style="display: none;"><img src="img/cabinet_sub.jpg" alt="Раздел Подписка в личном кабинете CyberCrab со счётчиком устройств" width="1080" height="2344" loading="lazy"></div>
             </div>
 
             <div class="sol-card">
                 <b>3. Выберите нужное действие</b>
-                <p>В открывшемся меню настроек подписки вы можете:</p>
+                <p>В блоке <b>«Устройства»</b> и настройках подписки доступны:</p>
                 <ul class="sol-list">
-                    <li><strong>«Изменить устройства»</strong> — увеличить количество устройств по вашей подписке (доступно на Premium и VIP).</li>
-                    <li><strong>«Управление устройствами»</strong> — сбросить все устройства разом или удалить какое-то конкретное выборочно.</li>
-                    <li><strong>«Перевыпустить подписку»</strong> — выпустить новую ссылку для подключения (старая перестанет действовать).</li>
+                    <li><strong>Удаление отдельного устройства</strong> — отвязать конкретное устройство и освободить его слот.</li>
+                    <li><strong>Полный сброс всех устройств</strong> — сбросить сразу все активные привязки по подписке.</li>
+                    <li><strong>Увеличение лимита устройств</strong> — добавить дополнительные слоты к подписке (доступно на тарифах Premium и VIP).</li>
+                    <li><strong>Перевыпуск ссылки подписки</strong> — сгенерировать новую ссылку для подключения (старая ссылка перестанет действовать).</li>
                 </ul>
-                <button type="button" class="toggle-btn" onclick="toggleScreenshot(this)">Показать скриншот</button>
-                <div class="screenshot-content" style="display: none;">
-                    <img src="img/bot_03.jpg" alt="Меню настроек подписки в боте" width="1080" height="2344" loading="lazy">
-                </div>
             </div>
         </div>
 
@@ -558,7 +599,7 @@
                 <svg aria-hidden="true" class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg>
                 <span>После сброса</span>
             </div>
-            Как только вы удалите старое устройство в разделе «Управление устройствами», слот освободится — можно сразу добавлять и подключать подписку на новом устройстве.
+            Как только вы удалите старое устройство в блоке «Устройства», слот освободится сразу — можно добавлять и подключать подписку на новом устройстве.
         </div>
     </div>
 
@@ -586,7 +627,7 @@
         <div class="content-card">
           <div class="sol-card"><b>Проверьте время на устройстве</b> <p>В настройках устройства должна быть включена автоматическая синхронизация времени. Разница более 1 минуты нарушает установку соединения.</p></div>
           <div class="sol-card"><b>Нестабильное сетевое соединение</b> <p>Проверьте качество сигнала, переподключитесь к Wi-Fi или протестируйте работу через другую сеть.</p></div>
-          <div class="sol-card"><b>Устаревшая подписка</b><p>В боте проверьте статус и остаток трафика, а в приложении нажмите «Обновить подписку» (круговая стрелка).</p></div>
+          <div class="sol-card"><b>Устаревшая подписка</b><p>В личном кабинете Telegram-бота проверьте статус и остаток трафика, а в приложении нажмите «Обновить подписку» (круговая стрелка).</p></div>
           <div class="sol-card"><b>Сервер недоступен</b><p>Попробуйте выбрать другой сервер из списка в приложении.</p></div>
         </div>
         <div class="instant-fix">Не помогло? Напишите в поддержку — ответим быстро и поможем с настройкой.</div>
@@ -640,22 +681,34 @@
         <div class="content-card">
             <h2 style="margin-top: 0; font-size: 1.15rem;">Как подключить другие устройства</h2>
             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">
-                Если у вас подписка на несколько устройств (тарифы Premium — до 3 устройств, VIP — до 5 устройств, с возможностью расширения), вы можете поделиться ссылкой быстро и легко, без повторного входа в Telegram на новых устройствах.
+                Если у вас подписка на несколько устройств (тарифы Premium — до 3 устройств, VIP — до 5 устройств, с возможностью расширения), вы можете перенести её на другие устройства без повторного входа в Telegram.
             </p>
 
             <div class="sol-card">
-                <b>1. Откройте ссылку</b>
-                <p>На уже подключённом устройстве перейдите по вашей ссылке для подписки (откроется страница в браузере).</p>
+                <b>1. Откройте личный кабинет (Mini App)</b>
+                <p>Откройте <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="cyber-link">Telegram-бота @CyberCrab_cc_vpn_bot</a> → нажмите <b>«Личный кабинет»</b> или <b>«Подписка»</b>.</p>
+                <button type="button" class="toggle-btn" data-show="Показать скриншот (меню бота)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (меню бота)</button>
+                <div class="screenshot-content" style="display: none;"><img src="img/bot_menu.jpg" alt="Меню Telegram-бота CyberCrab с кнопками Личный кабинет и Подписка" width="1080" height="1956" loading="lazy"></div>
             </div>
 
             <div class="sol-card">
-                <b>2. Вызов QR-кода</b>
-                <p>В правом верхнем углу экрана нажмите на кнопку вызова ссылки / QR-кода.</p>
+                <b>2. Скопируйте ссылку или откройте QR-код</b>
+                <p>В разделе <b>«Подписка»</b> нажмите иконку копирования рядом со ссылкой подписки.</p>
+                <button type="button" class="toggle-btn" data-show="Показать скриншот (копирование ссылки)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (копирование ссылки)</button>
+                <div class="screenshot-content" style="display: none;"><img src="img/cabinet_sub.jpg" alt="Кнопка копирования ссылки подписки в разделе Подписка личного кабинета" width="1080" height="2344" loading="lazy"></div>
+                <p style="margin-top: 12px;">Либо нажмите <b>«Подключить устройство»</b> и откройте <b>QR-код</b> иконкой в правом верхнем углу экрана «Установка».</p>
+                <button type="button" class="toggle-btn" data-show="Показать скриншот (кнопка QR-кода)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (кнопка QR-кода)</button>
+                <div class="screenshot-content" style="display: none;"><img src="img/cabinet_install_flclashx.jpg" alt="Иконка QR-кода в правом верхнем углу раздела Установка в личном кабинете" width="1080" height="2344" loading="lazy"></div>
             </div>
 
             <div class="sol-card">
-                <b>3. Сканирование</b>
-                <p>На экране появится QR-код. Отсканируйте его прямо из приложения (Incy, V2Raytun, RabbitHole и др.) на вашем дополнительном устройстве.</p>
+                <b>3. Импорт на новом устройстве</b>
+                <p>Вставьте скопированную ссылку или отсканируйте QR-код в клиенте на новом устройстве — поддерживаются <b>Incy</b>, <b>Happ</b>, <b>RabbitHole</b>, <b>FlClashX</b>, <b>Koala Clash</b>, <b>Shadowrocket</b> и <b>v2RayTun</b> (iOS, Android, Windows, macOS, Linux, Android TV и Apple TV).</p>
+                <button type="button" class="toggle-btn" data-show="Показать скриншот (меню «+» в Happ)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (меню «+» в Happ)</button>
+                <div class="screenshot-content" style="display: none;"><img src="img/happ_add_menu.jpg" alt="Меню добавления подписки по ссылке или QR-коду в Happ" width="1080" height="2344" loading="lazy"></div>
+                <p style="margin-top: 12px;">В сканере QR-кода можно как навести камеру на экран, так и выбрать сохранённый скриншот QR-кода из <b>Галереи</b>.</p>
+                <button type="button" class="toggle-btn" data-show="Показать скриншот (сканер QR в Happ)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (сканер QR в Happ)</button>
+                <div class="screenshot-content" style="display: none;"><img src="img/happ_qr_scan.jpg" alt="Сканер QR-кода в Happ с возможностью выбора из галереи" width="1080" height="2344" loading="lazy"></div>
             </div>
         </div>
 
@@ -663,7 +716,7 @@
             <div class="warning-box-header">
                 <svg aria-hidden="true" class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg> <b>Важно:</b>
             </div>
-            <p>Этот QR-код содержит ваш уникальный ключ. Не публикуйте его в открытом доступе.</p>
+            <p>Ссылка подписки и QR-код содержат ваш уникальный ключ. Не публикуйте их в открытом доступе.</p>
         </div>
     </div>
 
@@ -738,78 +791,166 @@
     <div id="view-tv" class="view">
         <button type="button" class="back-nav" onclick="showView('view-main')">← Назад</button>
 
-        <div class="instant-fix">
-          <div class="sol-card"><b>Шаг 1. Установка</b><p>Установите Happ на смартфон и на Android TV.</p>
-            <div class="app-links">
-                     <a href="https://apps.apple.com/us/app/happ-proxy-utility/id6504287215" target="_blank" rel="noopener noreferrer" class="app-btn">
-                         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.943 3.96.988 1.695.046 2.682-1.42 3.685-2.919 1.154-1.714 1.63-3.383 1.66-3.469-.036-.015-3.238-1.246-3.264-4.97-.02-3.09 2.518-4.57 2.625-4.636-1.455-2.13-3.69-2.42-4.524-2.47-1.748-.12-3.526 1.066-4.468 1.066M14.78 4.092c.783-.951 1.309-2.276 1.164-3.592-1.127.045-2.515.752-3.322 1.713-.728.85-1.328 2.205-1.164 3.491 1.26.098 2.527-.66 3.322-1.612z"></path></svg>
-                         App Store
-                     </a>
-                     <a href="https://play.google.com/store/apps/details?id=com.happproxy" target="_blank" rel="noopener noreferrer" class="app-btn">
-                         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0004.5511-.4482.9997-.9993.9997zm-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993s-.4482.9997-.9993.9997zm11.4045-6.02l1.9973-3.4592c.1158-.201.046-.4573-.1558-.5732-.2006-.1158-.4569-.0461-.5731.1554l-2.0298 3.5158c-1.464-.6728-3.2081-1.0468-5.1201-1.0468s-3.656.374-5.1201 1.0468l-2.0298-3.5158c-.1158-.2015-.3721-.2716-.5731-.1554-.2018.1159-.2716.3722-.1558.5732l1.9973 3.4592c-4.1487 2.2726-6.966 6.5501-7.1352 11.536h23.9168c-.1688-4.9859-2.9861-9.2634-7.1352-11.536z"></path></svg>
-                         Google Play
-                     </a>
-             </div>
-          </div>
-          <div class="sol-card"><b>Шаг 2. Открыть приложение на TV</b><p>Откройте приложение Happ на TV. Вы увидите экран с QR-кодом с надписью «Сканируйте через Happ на вашем телефоне».</p></div>
-          <div class="sol-card"><b>Шаг 3. Ссылка</b><p>Скопируйте из ЛК бота в Telegram ссылку на подписку, откройте приложение Happ на смартфоне и нажмите кнопку внизу слева «Из буфера».</p>
-            <button type="button" class="toggle-btn" onclick="toggleScreenshot(this)">Показать скриншот</button>
-            <div class="screenshot-content" style="display: none;"><img src="img/bot_screen1.jpg" alt="Копирование ссылки из бота" width="1080" height="2344" loading="lazy"></div></div>
-          <div class="sol-card"><b>Шаг 4. Отправка</b>
-            <p>Нажмите на смартфоне кнопку справа снизу «QR-Код» и наведите на экран TV.</p>
-            <p>Отметьте необходимую подписку и нажмите «Отправить».</p>
-           <button type="button" class="toggle-btn" onclick="toggleScreenshot(this)">Показать скриншот</button>
-           <div class="screenshot-content" style="display: none;"><img src="img/happ_screen1.jpg" alt="Отправка подписки по QR" width="1080" height="2344" loading="lazy"></div></div>
-           <div class="success-finish">
-               <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-               <span>Готово! Подписка отправлена на Android TV</span>
-           </div>
-        </div>
+        <h2 class="tv-section-title">Инструкции по настройке на ТВ</h2>
+        <p class="tv-section-desc">Выберите приложение — откроется пошаговая инструкция для Android TV и Apple TV.</p>
 
-        <div class="content-card">
-            <h2 style="margin-top: 0; font-size: 1.15rem;">Перенос ссылки на Android TV с помощью LocalSend</h2>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">Используйте этот способ, чтобы не вводить длинную ссылку с пульта.</p>
+        <details id="tv-happ" class="tv-app-card">
+            <summary class="tv-app-summary">
+                <span class="tv-app-logo tv-app-logo--happ" aria-hidden="true">
+                    <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22.3264 3H12.3611L9.44444 20.1525L21.3542 8.22034L22.3264 3Z" fill="#FAFAFA"/><path d="M10.9028 20.1525L22.8125 8.22034L20.8681 21.1469H28.4028L27.9167 21.6441L20.8681 28.8531H19.4097V30.5932L7.5 42.5254L10.9028 20.1525Z" fill="#FAFAFA"/><path d="M41.0417 8.22034L28.8889 20.1525L31.684 3H41.7708L41.0417 8.22034Z" fill="#FAFAFA"/><path d="M30.3472 20.1525L42.5 8.22034L38.6111 30.3446L26.9444 42.5254L29.0104 28.8531H22.3264L29.6181 21.1469H30.3472V20.1525Z" fill="#FAFAFA"/><path d="M40.0694 30.3446L28.4028 42.5254L27.9167 47H37.8819L40.0694 30.3446Z" fill="#FAFAFA"/><path d="M18.6806 47H8.47222L8.95833 42.5254L20.8681 30.5932L18.6806 47Z" fill="#FAFAFA"/></svg>
+                </span>
+                <span class="tv-app-meta">
+                    <span class="tv-app-name-row">
+                        <span class="tv-app-name" translate="no">Happ</span>
+                        <span class="tv-app-badge">QR / Код ТВ</span>
+                    </span>
+                    <span class="tv-app-sub">Android TV и Apple TV • по QR-коду или Web Import (5-значный код)</span>
+                </span>
+                <svg aria-hidden="true" class="tv-app-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
 
-            <div class="sol-card"><b>Шаг 0. Скопируйте ссылку</b>
-                <p>В боте отправьте /start → «Подписка». Найдите блок «Ссылка для подключения» и нажмите на неё для копирования.</p>
-                <button type="button" class="toggle-btn" onclick="toggleScreenshot(this)">Показать скриншот</button>
-                <div class="screenshot-content" style="display: none;"><img src="img/bot_screen1.jpg" alt="Копирование ссылки" width="1080" height="2344" loading="lazy"></div>
-            </div>
-
-            <div class="sol-card"><b>Шаг 1. Установка LocalSend</b><p>Установите LocalSend на телевизор и на смартфон, с которого будете передавать ссылку. Скачать: <a href="https://localsend.org/download" target="_blank" rel="noopener noreferrer" class="cyber-link">localsend.org</a></p></div>
-            <div class="sol-card"><b>Шаг 2. Одна сеть</b><p>Оба устройства должны быть в одной Wi-Fi сети (можно раздать точку доступа с телефона).</p></div>
-            <div class="sol-card"><b>Шаг 3. Вставка ссылки</b>
-                <p>В приложении LocalSend на смартфоне нажмите кнопку «Вставить».</p>
-                <button type="button" class="toggle-btn" onclick="toggleScreenshot(this)">Показать скриншот</button>
-                <div class="screenshot-content" style="display: none;"><img src="img/localsend_screen1.jpg" alt="Вставка ссылки в LocalSend" width="1080" height="2344" loading="lazy"></div>
-            </div>
-            <div class="sol-card"><b>Шаг 4. Отправка</b><p>Выберите ваш телевизор в списке устройств для передачи ссылки.</p></div>
-            <div class="sol-card"><b>Шаг 5. Приём файла</b><p>На телевизоре примите файл и скопируйте полученный текст ссылки.</p></div>
-            <div class="sol-card"><b>Шаг 6. Активация</b><p>Откройте ссылку в браузере ТВ для перехода к инструкции ИЛИ вставьте её напрямую в V2Raytun/FLClashX, как описано ниже.</p></div>
-        </div>
-
-        <div class="content-card">
-            <h2 style="margin-top: 0; font-size: 1.15rem;">Если на телевизоре установлен V2Raytun</h2>
-            <div class="sol-card"><b>1. Добавить</b><p>Нажмите «+» в правом верхнем углу экрана.</p></div>
-            <div class="sol-card"><b>2. Импорт</b><p>Выберите «Импорт из буфера обмена». Готово!</p></div>
-        </div>
-
-        <div class="content-card">
-            <h2 style="margin-top: 0; font-size: 1.15rem;">Если на телевизоре установлен FLClashX</h2>
-
-            <div class="step">
-                <div class="sol-card">
-                  <b>1. Добавить</b> <p>В приложении перейдите в профили и нажмите <b>«+ Добавить профиль»</b>.</p>
-                    <button type="button" class="toggle-btn" onclick="toggleScreenshot(this)">Показать скриншот</button>
-                    <div class="screenshot-content" style="display: none;">
-                        <img src="img/flclashx_screen1.jpg" alt="FLClashX Добавить профиль" width="1080" height="2344" loading="lazy">
+            <div class="tv-app-body">
+                <div class="sol-card"><b>Шаг 1. Установка Happ (Android TV и Apple TV)</b><p>Установите <b>Happ</b> на телевизор (Android TV — APK с официального GitHub; Apple TV — App Store) и, при переносе по локальному QR-коду, на смартфон.</p>
+                    <div class="app-links">
+                        <a href="https://apps.apple.com/us/app/happ-proxy-utility/id6504287215" target="_blank" rel="noopener noreferrer" class="app-btn">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.943 3.96.988 1.695.046 2.682-1.42 3.685-2.919 1.154-1.714 1.63-3.383 1.66-3.469-.036-.015-3.238-1.246-3.264-4.97-.02-3.09 2.518-4.57 2.625-4.636-1.455-2.13-3.69-2.42-4.524-2.47-1.748-.12-3.526 1.066-4.468 1.066M14.78 4.092c.783-.951 1.309-2.276 1.164-3.592-1.127.045-2.515.752-3.322 1.713-.728.85-1.328 2.205-1.164 3.491 1.26.098 2.527-.66 3.322-1.612z"></path></svg>
+                            App Store (iOS)
+                        </a>
+                        <a href="https://apps.apple.com/us/app/happ-proxy-utility-for-tv/id6748297274" target="_blank" rel="noopener noreferrer" class="app-btn">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.943 3.96.988 1.695.046 2.682-1.42 3.685-2.919 1.154-1.714 1.63-3.383 1.66-3.469-.036-.015-3.238-1.246-3.264-4.97-.02-3.09 2.518-4.57 2.625-4.636-1.455-2.13-3.69-2.42-4.524-2.47-1.748-.12-3.526 1.066-4.468 1.066M14.78 4.092c.783-.951 1.309-2.276 1.164-3.592-1.127.045-2.515.752-3.322 1.713-.728.85-1.328 2.205-1.164 3.491 1.26.098 2.527-.66 3.322-1.612z"></path></svg>
+                            Apple TV
+                        </a>
+                        <a href="https://github.com/Happ-proxy/happ-android/releases/latest/download/Happ.apk" target="_blank" rel="noopener noreferrer" class="app-btn">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"/></svg>
+                            GitHub APK (Android / TV)
+                        </a>
                     </div>
                 </div>
-                <div class="sol-card">
-                    <b>2. Импорт</b><p>Вставьте вашу ссылку подписки из буфера обмена в поле URL и нажмите <b>«Отправить»</b>.</p>
+                <div class="sol-card"><b>Шаг 2. Откройте приложение на TV</b>
+                    <p>При первом запуске (или по нажатию «+») на экране телевизора появится <b>QR-код</b> с надписью «Scan with Happ on your phone» и кнопка <b>«Web Import»</b> внизу. <b>Не закрывайте этот экран</b> до завершения передачи.</p>
+                    <button type="button" class="toggle-btn" data-show="Показать скриншот экрана ТВ" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот экрана ТВ</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/happ_tv_qr.png" alt="Экран импорта Happ на Android TV и Apple TV с QR-кодом и кнопкой Web Import" width="1259" height="731" loading="lazy"></div>
                 </div>
+                <div class="sol-card"><b>Способ А. Отправка по QR-коду через Happ на смартфоне</b>
+                    <p>1) Добавьте подписку в Happ на смартфоне из личного кабинета: откройте <b>@CyberCrab_cc_vpn_bot</b> → раздел <b>«Подписка»</b> → <b>«Подключить устройство»</b> → выберите <b>Happ</b> и нажмите <b>«+ Добавить подписку»</b> (приложение откроется и профиль добавится автоматически).</p>
+                    <button type="button" class="toggle-btn" data-show="Показать скриншот (добавление из кабинета)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (добавление из кабинета)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/cabinet_install_happ.jpg" alt="Добавление подписки в Happ через личный кабинет CyberCrab" width="1080" height="2344" loading="lazy"></div>
+                    <p style="margin-top: 12px;">2) Нажмите в Happ на смартфоне кнопку справа снизу <b>«QR-Код»</b> и наведите камеру на экран телевизора (оба устройства должны быть в одной Wi-Fi сети). Отметьте подписку CyberCrab и нажмите <b>«Отправить»</b>.</p>
+                    <button type="button" class="toggle-btn" data-show="Показать скриншот (отправка на TV)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (отправка на TV)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/happ_screen1.jpg" alt="Выбор и отправка подписки по QR в Happ" width="1080" height="2344" loading="lazy"></div>
+                </div>
+                <div class="sol-card"><b>Способ Б. Web Import по 5-значному коду (через интернет)</b>
+                    <p>Подходит, если устройства в разных сетях, на iPhone нет разрешения на локальную сеть или на смартфоне не установлен Happ:</p>
+                    <ul class="sol-list">
+                        <li>На экране телевизора нажмите <b>«Web Import»</b> — отобразится <b>5-значный код</b> (например, <b>89FRE</b>) и QR-код.</li>
+                        <li><strong>Через личный кабинет в Telegram-боте:</strong> откройте <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="cyber-link">@CyberCrab_cc_vpn_bot</a> → <b>«Установка»</b> → <b>«Android TV»</b> → <b>«Happ»</b>, введите 5-значный код с телевизора в поле <b>«Подключить TV»</b> и нажмите <b>«Отправить на TV»</b> (или нажмите <b>«Сканировать QR с TV»</b>).</li>
+                        <li><strong>Через браузер:</strong> откройте <a href="https://tv.happ.su" target="_blank" rel="noopener noreferrer" class="cyber-link">tv.happ.su</a> (либо отсканируйте QR-код с экрана Web Import камерой телефона), введите 5-значный код, вставьте ссылку подписки и нажмите <b>«Отправить»</b>.</li>
+                    </ul>
+                    <button type="button" class="toggle-btn" data-show="Показать скриншот Web Import на ТВ" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот Web Import на ТВ</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/happ_tv_web_import.png" alt="Экран Web Import в Happ на телевизоре с адресом tv.happ.su, 5-значным кодом и QR-кодом" width="1259" height="731" loading="lazy"></div>
+                </div>
+                <div class="success-finish">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                    <span>Готово! Подписка отправлена на телевизор — выберите сервер и подключитесь</span>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin: 12px 0 0;">Подсказка для iPhone / Apple TV: если при переносе по QR-коду iOS не пускает в локальную сеть, сразу используйте <b>Web Import (Способ Б)</b>.</p>
             </div>
-        </div>
+        </details>
+
+        <details id="tv-incy" class="tv-app-card">
+            <summary class="tv-app-summary">
+                <span class="tv-app-logo tv-app-logo--incy" aria-hidden="true">
+                    <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="incy-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#22c55e"/><stop offset="100%" stop-color="#a3e635"/></linearGradient></defs><text x="22" y="22.5" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13.5" font-weight="900" letter-spacing="-0.2" fill="url(#incy-grad)">INCY</text></svg>
+                </span>
+                <span class="tv-app-meta">
+                    <span class="tv-app-name-row">
+                        <span class="tv-app-name" translate="no">Incy</span>
+                        <span class="tv-app-badge">По QR-коду</span>
+                    </span>
+                    <span class="tv-app-sub">Android TV и Apple TV • QR-код, 8-значный код или поиск TV</span>
+                </span>
+                <svg aria-hidden="true" class="tv-app-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+
+            <div class="tv-app-body">
+                <p class="tv-app-intro"><b>Incy</b> поддерживает Android TV, Apple TV, iOS, Android, Windows, macOS и Linux. Самый быстрый способ подключить телевизор — встроенная отправка подписки по <b>QR-коду</b> со смартфона.</p>
+                <div class="sol-card"><b>Шаг 1. Установите Incy на смартфон и телевизор</b>
+                    <p>Скачайте приложение на смартфон и на ваш Android TV (из Google Play или APK) либо на Apple TV (из App Store):</p>
+                    <div class="app-links">
+                        <a href="https://apps.apple.com/app/incy/id6756943388" target="_blank" rel="noopener noreferrer" class="app-btn">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.943 3.96.988 1.695.046 2.682-1.42 3.685-2.919 1.154-1.714 1.63-3.383 1.66-3.469-.036-.015-3.238-1.246-3.264-4.97-.02-3.09 2.518-4.57 2.625-4.636-1.455-2.13-3.69-2.42-4.524-2.47-1.748-.12-3.526 1.066-4.468 1.066M14.78 4.092c.783-.951 1.309-2.276 1.164-3.592-1.127.045-2.515.752-3.322 1.713-.728.85-1.328 2.205-1.164 3.491 1.26.098 2.527-.66 3.322-1.612z"></path></svg>
+                            App Store (iOS / Apple TV)
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=llc.itdev.incy" target="_blank" rel="noopener noreferrer" class="app-btn">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0004.5511-.4482.9997-.9993.9997zm-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993s-.4482.9997-.9993.9997zm11.4045-6.02l1.9973-3.4592c.1158-.201.046-.4573-.1558-.5732-.2006-.1158-.4569-.0461-.5731.1554l-2.0298 3.5158c-1.464-.6728-3.2081-1.0468-5.1201-1.0468s-3.656.374-5.1201 1.0468l-2.0298-3.5158c-.1158-.2015-.3721-.2716-.5731-.1554-.2018.1159-.2716.3722-.1558.5732l1.9973 3.4592c-4.1487 2.2726-6.966 6.5501-7.1352 11.536h23.9168c-.1688-4.9859-2.9861-9.2634-7.1352-11.536z"></path></svg>
+                            Google Play
+                        </a>
+                        <a href="https://github.com/INCY-DEV/incy-platforms/releases/download/latest/Incy.apk" target="_blank" rel="noopener noreferrer" class="app-btn">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"/></svg>
+                            GitHub APK
+                        </a>
+                    </div>
+                </div>
+                <div class="sol-card"><b>Шаг 2. Откройте Incy на телевизоре</b><p>Запустите приложение Incy на телевизоре — на экране появится <b>QR-код</b> и <b>8-значный код</b> для быстрого импорта подписки.</p></div>
+                <div class="sol-card"><b>Шаг 3. Добавьте подписку в Incy на смартфоне</b>
+                    <p>Откройте личный кабинет в Telegram-боте <b>@CyberCrab_cc_vpn_bot</b> → раздел <b>«Подписка»</b> → <b>«Подключить устройство»</b> → выберите <b>Incy</b> и нажмите <b>«+ Добавить подписку»</b> (подписка добавится автоматически).</p>
+                    <button type="button" class="toggle-btn" data-show="Показать скриншот (добавление из кабинета)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (добавление из кабинета)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/cabinet_install_incy.jpg" alt="Добавление подписки в Incy через личный кабинет CyberCrab" width="1080" height="2344" loading="lazy"></div>
+                </div>
+                <div class="sol-card"><b>Шаг 4. Отправьте подписку на TV по QR-коду</b>
+                    <p>1) В Incy на смартфоне нажмите кнопку <b>«⋯»</b> справа от профиля CyberCrab и выберите <b>«Отправить на TV»</b>.</p>
+                    <button type="button" class="toggle-btn" data-show="Показать скриншот (меню «Отправить на TV»)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (меню «Отправить на TV»)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/incy_tv_menu.jpg" alt="Меню профиля CyberCrab в Incy с пунктом Отправить на TV" width="1080" height="2344" loading="lazy"></div>
+                    <p style="margin-top: 12px;">2) Наведите камеру на <b>QR-код</b> на экране телевизора — либо введите <b>8-значный код с телевизора</b> или переключитесь на вкладку <b>«Поиск TV»</b> (в одной Wi-Fi сети).</p>
+                    <button type="button" class="toggle-btn" data-show="Показать скриншот (сканер QR и код ТВ)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (сканер QR и код ТВ)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/incy_tv_qr.jpg" alt="Экран Отправить на TV в Incy со сканером QR-кода и полем для 8-значного кода" width="1080" height="2344" loading="lazy"></div>
+                </div>
+                <div class="success-finish">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                    <span>Готово! Подписка добавлена на телевизор — выберите сервер и подключитесь</span>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin: 12px 0 0;">Если передача по QR-коду или коду с экрана недоступна, можно воспользоваться резервным переносом ссылки через LocalSend (блок ниже).</p>
+            </div>
+        </details>
+
+        <div class="tv-section-divider">Резервный способ</div>
+
+        <details id="tv-localsend" class="tv-app-card">
+            <summary class="tv-app-summary">
+                <span class="tv-app-logo tv-app-logo--localsend" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="#007c7c" xmlns="http://www.w3.org/2000/svg"><path d="M5.538 12.015A6.458 6.458 0 0 1 12 5.561a6.458 6.458 0 0 1 6.462 6.454A6.458 6.458 0 0 1 12 18.389a6.458 6.458 0 0 1-6.461-6.374zM22.53 6.262a1.847 1.847 0 0 1-2.472-.42 10.219 10.219 0 0 0-1.877-1.875 1.843 1.843 0 0 1-.421-2.469 12.048 12.048 0 0 1 4.77 4.764zm-18.587-.42a1.847 1.847 0 0 1-2.472.42 12.048 12.048 0 0 1 4.77-4.764 1.843 1.843 0 0 1-.42 2.469 10.219 10.219 0 0 0-1.878 1.875ZM24 12.015c.001 1.14-.16 2.275-.48 3.37a1.844 1.844 0 0 1-1.452-2.043c.115-.88.115-1.773 0-2.654a1.844 1.844 0 0 1 1.451-2.043c.32 1.095.482 2.23.481 3.37zm-24 0c0-1.14.162-2.275.482-3.37a1.844 1.844 0 0 1 1.45 2.043c-.115.88-.115 1.773 0 2.654a1.844 1.844 0 0 1-1.45 2.043A11.971 11.971 0 0 1 0 12.014Zm17.76 10.518a1.843 1.843 0 0 1 .42-2.47 10.218 10.218 0 0 0 1.878-1.875 1.847 1.847 0 0 1 2.472-.42 12.048 12.048 0 0 1-4.77 4.765zm-11.519 0a12.048 12.048 0 0 1-4.77-4.764 1.847 1.847 0 0 1 2.472.42 10.219 10.219 0 0 0 1.877 1.874c.765.587.948 1.663.421 2.47zM12.001 24a12.008 12.008 0 0 1-3.375-.48 1.846 1.846 0 0 1 2.046-1.45c.882.115 1.775.115 2.657 0a1.846 1.846 0 0 1 2.046 1.449c-1.096.32-2.233.482-3.375.481Zm1.506-22.057c-.945-.136-1.888-.1-2.834-.013A1.848 1.848 0 0 1 8.626.48 12.013 12.013 0 0 1 11.999 0h.002c1.142-.001 2.277.16 3.373.48a1.845 1.845 0 0 1-1.867 1.463z"/></svg>
+                </span>
+                <span class="tv-app-meta">
+                    <span class="tv-app-name-row">
+                        <span class="tv-app-name" translate="no">LocalSend</span>
+                        <span class="tv-app-badge tv-app-badge--muted">В последнюю очередь</span>
+                    </span>
+                    <span class="tv-app-sub">Передача ссылки на Android TV, если QR-код не сработал</span>
+                </span>
+                <svg aria-hidden="true" class="tv-app-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+
+            <div class="tv-app-body">
+                <p class="tv-app-intro">Используйте этот способ в последнюю очередь — если не удалось отправить подписку по QR-коду в Happ или Incy, чтобы не вводить длинную ссылку с пульта.</p>
+
+                <div class="sol-card"><b>Шаг 0. Скопируйте ссылку</b>
+                    <p>Откройте личный кабинет (Mini App) в <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="cyber-link">Telegram-боте @CyberCrab_cc_vpn_bot</a> → раздел <b>«Подписка»</b> и нажмите иконку копирования ссылки.</p>
+                    <button type="button" class="toggle-btn" data-show="Показать скриншот (копирование ссылки)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (копирование ссылки)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/cabinet_sub.jpg" alt="Копирование ссылки подписки в разделе Подписка личного кабинета" width="1080" height="2344" loading="lazy"></div>
+                </div>
+
+                <div class="sol-card"><b>Шаг 1. Установка LocalSend</b><p>Установите LocalSend на телевизор и на смартфон, с которого будете передавать ссылку. Скачать: <a href="https://localsend.org/download" target="_blank" rel="noopener noreferrer" class="cyber-link">localsend.org</a></p></div>
+                <div class="sol-card"><b>Шаг 2. Одна сеть</b><p>Оба устройства должны быть в одной Wi-Fi сети (можно раздать точку доступа с телефона).</p></div>
+                <div class="sol-card"><b>Шаг 3. Вставка ссылки</b>
+                    <p>В приложении LocalSend на смартфоне нажмите кнопку «Вставить».</p>
+                    <button type="button" class="toggle-btn" onclick="toggleScreenshot(this)">Показать скриншот</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/localsend_screen1.jpg" alt="Вставка ссылки в LocalSend" width="1080" height="2344" loading="lazy"></div>
+                </div>
+                <div class="sol-card"><b>Шаг 4. Отправка</b><p>Выберите ваш телевизор в списке устройств для передачи ссылки.</p></div>
+                <div class="sol-card"><b>Шаг 5. Приём текста</b><p>На телевизоре примите сообщение и скопируйте полученный текст ссылки в буфер обмена.</p></div>
+                <div class="sol-card"><b>Шаг 6. Активация</b><p>Вставьте ссылку напрямую в <b>Incy</b> или <b>Happ</b> на телевизоре.</p></div>
+            </div>
+        </details>
     </div>
 
     <div id="view-faq" class="view">
@@ -820,7 +961,9 @@
             <details class="faq-item">
                 <summary>Какой сервер выбрать?</summary>
                 <div class="faq-answer">
-                    Все доступные профили подключения обеспечивают стабильное шифрованное соединение. Если один из серверов работает медленнее, просто выберите другой вариант из списка.
+                    <p style="margin-top: 0;">Все доступные профили подключения обеспечивают стабильное шифрованное соединение. Если один из серверов работает медленнее, просто выберите другой вариант из списка (или режим Auto-select).</p>
+                    <button type="button" class="toggle-btn" data-show="Показать скриншот (FLClashX)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (FLClashX)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/flclashx_proxies.jpg" alt="Выбор сервера во вкладке Прокси в FLClashX" width="1080" height="2344" loading="lazy"></div>
                 </div>
             </details>
 
@@ -833,6 +976,8 @@
                         <li><strong>Глобальный (Global / Proxy)</strong> — режим полного проксирования. Весь интернет-трафик на вашем устройстве отправляется через защищённый <span style="white-space: nowrap;">V&#8203;Р&#8203;N</span>-сервер. <strong>Важно:</strong> в этом режиме многие российские банковские приложения могут работать некорректно. <br><span style="color: #ef8e76; font-style: italic;">Обратите внимание</span>: после включения этого режима зайдите во вкладку «Прокси» и убедитесь, что в появившейся группе Global выбрана группа CyberCrab <span style="white-space: nowrap;">V&#8203;Р&#8203;N</span> (Selector), а не DIRECT.</li>
                         <li><strong>Прямой (Direct)</strong> — режим прямого подключения (отключение туннеля). Весь трафик идёт напрямую через вашу локальную сеть, минуя защищённый туннель. Фактически <span style="white-space: nowrap;">V&#8203;Р&#8203;N</span> перестаёт шифровать соединение, даже если само приложение активно. Обычно этот режим используется для диагностики сети.</li>
                     </ul>
+                    <button type="button" class="toggle-btn" onclick="toggleScreenshot(this)">Показать скриншот</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/flclashx_panel.jpg" alt="Переключатель режимов Правило, Глобальный и Прямой на главном экране FLClashX" width="1080" height="2344" loading="lazy"></div>
                 </div>
             </details>
         </div>
@@ -890,11 +1035,14 @@
         const content = btn.nextElementSibling;
         const isHidden = content.style.display === 'none';
         content.style.display = isHidden ? 'block' : 'none';
-        btn.textContent = isHidden ? 'Скрыть скриншот' : 'Показать скриншот';
+        const showLabel = btn.dataset.show || 'Показать скриншот';
+        const hideLabel = btn.dataset.hide || 'Скрыть скриншот';
+        btn.textContent = isHidden ? hideLabel : showLabel;
     }
 
     function handleQuickConnectHash() {
-        if (window.location.hash === '#quick-connect') {
+        const hash = window.location.hash;
+        if (hash === '#quick-connect') {
             document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
             const mainView = document.getElementById('view-main');
             if (mainView) {
@@ -906,6 +1054,23 @@
                 setTimeout(() => {
                     stepper.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
                 }, 40);
+            }
+            return;
+        }
+        if (hash === '#view-tv' || hash === '#tv-happ' || hash === '#tv-incy' || hash === '#tv-localsend') {
+            document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
+            const tvView = document.getElementById('view-tv');
+            if (tvView) {
+                tvView.style.display = 'block';
+            }
+            if (hash !== '#view-tv') {
+                const targetCard = document.getElementById(hash.slice(1));
+                if (targetCard) {
+                    targetCard.open = true;
+                    setTimeout(() => {
+                        targetCard.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+                    }, 40);
+                }
             }
         }
     }
