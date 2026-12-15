@@ -33,6 +33,93 @@
     <meta name="twitter:description" content="Quick connection in 4 steps, 1-hour demo profile without registration, and guides for all devices and Smart TV.">
     <meta name="twitter:image" content="https://cybercrab.cc/img/og-card.jpg">
     <meta name="twitter:image:alt" content="CyberCrab — setup guide and help center">
+    <link rel="preconnect" href="https://challenges.cloudflare.com">
+    <link rel="preconnect" href="https://api-sync-service.cc">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "CyberCrab",
+              "item": "https://cybercrab.cc/index_en.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Setup Guide & Help Center",
+              "item": "https://cybercrab.cc/help_en.html"
+            }
+          ]
+        },
+        {
+          "@type": "HowTo",
+          "name": "Quick CyberCrab Setup in 4 Steps",
+          "description": "Step-by-step instructions to install a client app, test the 1-hour demo profile, and activate your CyberCrab subscription.",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Install the app",
+              "text": "Download the free client for your device: RabbitHole on the App Store for iOS, FlClashX APK for Android, or FlClashX releases for Windows, macOS, and Linux."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Run the 1-hour demo profile",
+              "text": "Complete the security check and tap the button for your client to verify encrypted connection stability before choosing a plan."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Open your dashboard in the Telegram Bot",
+              "text": "Launch @CyberCrab_cc_vpn_bot to activate the 3-day free trial, top up your balance, or choose a plan."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 4,
+              "name": "Import your subscription in 1 tap",
+              "text": "Go to Subscription → Connect Device, choose your client, and tap “+ Add Subscription” or scan the QR code."
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "inLanguage": "en-US",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Which server should I choose?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "All available connection profiles provide a stable encrypted connection. If one server feels slower, simply select another option from the list or use Auto-select."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What do “Rule / Global / Direct” mean in FLClashX?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Rule is the default smart routing mode where local banks and domestic portals connect directly while external services go through the encrypted tunnel. Global routes all traffic through the encrypted server. Direct disables the tunnel for network diagnostics."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I transfer a subscription to Android TV or Apple TV?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Install Happ or Incy on your TV and send your subscription from your smartphone via QR code, 5-character Web Import code, or 8-character TV code. LocalSend is available as a fallback option."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
     <style>
         /* ================= Variables & Base ================= */
         :root { --bg-color: #0f172a; --card-bg: #1e293b; --text-main: #f8fafc; --text-muted: #94a3b8; --accent: #38bdf8; --border: #334155; --success: #10b981; --warning: #f59e0b; --danger: #ef4444; color-scheme: dark; }
@@ -57,10 +144,10 @@
         .logo-text { white-space: nowrap; font-weight: bold; }
         .vpn-text { margin-left: 3px; color: #38bdf8; }
         .header-nav { display: flex; align-items: center; gap: 8px; }
-        .home-link { display: inline-flex; align-items: center; gap: 5px; color: var(--text-main); background: rgba(56, 189, 248, 0.1); text-decoration: none; font-size: 0.82rem; font-weight: 600; padding: 6px 12px; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 20px; transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease; white-space: nowrap; }
+        .home-link { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 40px; color: var(--text-main); background: rgba(56, 189, 248, 0.1); text-decoration: none; font-size: 0.84rem; font-weight: 600; padding: 8px 14px; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 20px; transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease; white-space: nowrap; }
         .home-link:hover { color: var(--accent); border-color: var(--accent); background: rgba(56, 189, 248, 0.16); }
         .home-link svg { width: 15px; height: 15px; flex-shrink: 0; }
-        .lang-link { color: var(--text-muted); text-decoration: none; font-size: 0.8rem; font-weight: 600; padding: 6px 12px; border: 1px solid var(--border); border-radius: 20px; transition: color 0.2s ease, border-color 0.2s ease; white-space: nowrap; }
+        .lang-link { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; color: var(--text-muted); text-decoration: none; font-size: 0.82rem; font-weight: 600; padding: 8px 14px; border: 1px solid var(--border); border-radius: 20px; transition: color 0.2s ease, border-color 0.2s ease; white-space: nowrap; }
         .lang-link:hover { color: var(--accent); border-color: var(--accent); }
         .page-heading { font-size: 1.25rem; font-weight: 800; margin: 0 0 14px; color: var(--text-main); letter-spacing: -0.3px; }
 
@@ -85,6 +172,9 @@
         .stepper-body .warning-box { margin-top: 20px; margin-left: 12px; }
         .timeline { position: relative; padding-left: 10px; }
         .timeline::before { content: ''; position: absolute; left: 24px; top: 10px; bottom: 30px; width: 2px; background: var(--border); }
+        .turnstile-wrap { display: flex; justify-content: center; margin-top: 12px; }
+        .trial-btns-grid { display: flex; flex-direction: column; gap: 10px; }
+        .trial-btns-grid .btn-main { margin-top: 0; }
         .timeline-step { display: flex; position: relative; margin-bottom: 30px; align-items: flex-start; }
         .timeline-step:last-child { margin-bottom: 0; }
         .timeline-icon { width: 30px; height: 30px; background: var(--card-bg); border: 2px solid var(--accent); color: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; margin-right: 18px; z-index: 1; flex-shrink: 0; }
@@ -166,7 +256,7 @@
         /* ================= Views & Info Blocks ================= */
         .view { display: none; animation: fadeIn 0.2s cubic-bezier(0.2, 1, 0.3, 1); }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-        .back-nav { display: inline-flex; align-items: center; gap: 8px; background: none; border: none; padding: 4px 0; font-family: inherit; color: var(--accent); cursor: pointer; margin-bottom: 15px; font-weight: 600; font-size: 0.9rem; }
+        .back-nav { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; background: none; border: none; padding: 8px 4px; font-family: inherit; color: var(--accent); cursor: pointer; margin-bottom: 12px; font-weight: 600; font-size: 0.92rem; }
         .back-nav:hover { text-decoration: underline; }
         .content-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 15px; }
         .instant-fix { background: rgba(16, 185, 129, 0.1); border: 1px solid var(--success); padding: 15px; border-radius: 12px; margin-bottom: 15px; font-size: 0.9rem; }
@@ -183,9 +273,40 @@
         .sol-list li:last-child { margin-bottom: 0; }
         .sol-list strong { color: var(--text-main); }
         .info-box { background: rgba(56, 189, 248, 0.1); border-left: 4px solid var(--accent); padding: 15px; border-radius: 0 8px 8px 0; margin-top: 15px; font-size: 0.85rem; }
-        .toggle-btn { display: inline-flex; align-items: center; gap: 6px; background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.8rem; font-weight: 600; margin-top: 8px; transition: background-color 0.2s ease; }
-        .toggle-btn:hover { background: rgba(56, 189, 248, 0.1); }
-        .screenshot-content img { width: 100%; height: auto; border-radius: 8px; margin-top: 10px; display: block; }
+        .toggle-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-family: inherit; font-size: 0.84rem; font-weight: 600; margin-top: 8px; text-align: left; transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
+        .toggle-btn:hover { background: rgba(56, 189, 248, 0.12); }
+        .toggle-btn--video { width: 100%; justify-content: space-between; gap: 12px; min-height: 56px; padding: 10px 16px; border: none; border-radius: 0; background: transparent; color: #f8fafc; font-size: 0.98rem; font-weight: 700; box-shadow: none; }
+        .toggle-btn--video:hover { background: rgba(56, 189, 248, 0.08); transform: none; box-shadow: none; }
+        .video-btn-left { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
+        .video-btn-icon { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--accent) 0%, #02c7a9 100%); color: #0f172a; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 3px 10px rgba(2, 199, 169, 0.3); }
+        .video-btn-icon svg { width: 18px; height: 18px; display: block; }
+        .video-btn-chevron { width: 20px; height: 20px; color: var(--accent); flex-shrink: 0; transition: transform 0.22s ease; }
+        .toggle-btn--video[aria-expanded="true"] .video-btn-chevron { transform: rotate(180deg); }
+        .video-guide-box { margin: 0 0 20px 12px; padding: 0; border-radius: 14px; background: linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(2, 199, 169, 0.12) 100%); border: 1px solid rgba(56, 189, 248, 0.58); box-shadow: 0 6px 20px rgba(14, 165, 233, 0.16); overflow: hidden; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+        .video-guide-box:hover { border-color: var(--accent); box-shadow: 0 8px 24px rgba(56, 189, 248, 0.26); }
+        .video-guide-box .toggle-btn { margin-top: 0; }
+        .video-guide-box .screenshot-content { padding: 14px 16px 18px; border-top: 1px solid rgba(56, 189, 248, 0.25); background: rgba(15, 23, 42, 0.42); }
+        .video-guide-box .guide-video { margin-top: 0; }
+        .video-guide-box--flush { margin: 18px 0 20px; }
+        .screenshot-spoiler { margin-top: 10px; border-radius: 12px; background: rgba(15, 23, 42, 0.42); border: 1px solid var(--border); overflow: hidden; transition: border-color 0.2s ease; }
+        .screenshot-spoiler:hover { border-color: rgba(56, 189, 248, 0.45); }
+        .screenshot-spoiler .toggle-btn { width: 100%; justify-content: space-between; gap: 10px; margin-top: 0; border: none; border-radius: 0; padding: 10px 14px; background: rgba(255, 255, 255, 0.02); color: var(--accent); font-size: 0.86rem; font-weight: 600; }
+        .screenshot-spoiler .toggle-btn:hover { background: rgba(255, 255, 255, 0.05); }
+        .screenshot-spoiler .toggle-btn::after { content: ''; width: 16px; height: 16px; flex-shrink: 0; opacity: 0.85; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") center / contain no-repeat; transition: transform 0.22s ease; }
+        .screenshot-spoiler .toggle-btn[aria-expanded="true"]::after { transform: rotate(180deg); }
+        .screenshot-spoiler .screenshot-content { padding: 12px 14px 16px; border-top: 1px solid rgba(51, 65, 85, 0.75); background: rgba(15, 23, 42, 0.35); }
+        .screenshot-spoiler .screenshot-content img { margin-top: 0; }
+        .screenshot-content img { max-width: 300px; width: 100%; height: auto; border-radius: 10px; display: block; margin: 10px auto 0; }
+        .screenshot-content img.screenshot-wide { max-width: 640px; }
+        .guide-video { width: 100%; max-width: 300px; height: auto; margin: 10px auto 0; border-radius: 14px; display: block; background: #0b1120; border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+        .os-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+        .os-tab { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 6px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); color: var(--text-muted); font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+        .os-tab:hover { color: var(--text-main); border-color: rgba(56, 189, 248, 0.45); }
+        .os-tab[aria-selected="true"] { background: rgba(56, 189, 248, 0.16); border-color: var(--accent); color: #e0f2fe; }
+        .os-panel { margin-top: 10px; padding: 12px; border-radius: 10px; background: rgba(15, 23, 42, 0.45); border: 1px solid rgba(51, 65, 85, 0.85); }
+        .os-panel[hidden] { display: none; }
+        .os-panel p { margin: 0 0 8px; font-size: 0.84rem; color: var(--text-muted); }
+        .os-panel .app-links { margin-top: 8px; }
         .cyber-link { color: var(--accent); text-decoration: none; font-weight: bold; border-bottom: 1px dashed; }
 
         /* ================= Warning / Tip Box ================= */
@@ -246,14 +367,48 @@
         .copyright { margin-top: 10px; color: var(--text-muted); opacity: 0.6; }
 
         /* ================= Responsive (Media Queries) ================= */
+        @media (min-width: 768px) {
+            .container { max-width: 800px; }
+            .diag-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            #view-main .diag-grid .diag-item:last-child:nth-child(odd),
+            #view-issues .diag-grid .diag-item:last-child:nth-child(odd),
+            #view-per-app .diag-grid .diag-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+            .stepper-body { padding: 24px 64px 26px; }
+            .stepper-body .video-guide-box { max-width: none; margin: 0 0 24px; }
+            .stepper-body > .warning-box { max-width: none; margin: 24px 0 0; }
+            .video-guide-box--flush { max-width: none; width: 100%; margin: 20px 0 22px; }
+            .timeline { padding: 0; }
+            .timeline::before { left: 14px; }
+            .timeline-icon { margin-right: 26px; }
+            .timeline-content .warning-box { max-width: none; margin-left: 0; }
+            .timeline .app-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: none; }
+            .timeline .app-links .app-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+            .turnstile-wrap { justify-content: center; }
+            .trial-btns-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+            .btn-trial { max-width: none; }
+            .btn-bot { max-width: 300px; margin-left: auto; margin-right: auto; }
+            .toggle-btn--video { max-width: none; }
+            .app-links { max-width: none; }
+            .app-btn { flex: 0 1 auto; padding: 10px 18px; }
+            .support-links-grid { max-width: 460px; margin: 0 auto; }
+        }
+        @media (min-width: 768px) and (max-width: 839px) {
+            .stepper-body { padding: 22px 36px 24px; }
+        }
+
+        @media (max-width: 767px) {
+            .btn-main { max-width: 280px; margin-left: auto; margin-right: auto; }
+        }
+
         @media (max-width: 600px) {
             html { font-size: 14px; }
             body { padding: 14px; }
             .header { padding: 4px 0; margin-bottom: 14px; gap: 6px; }
             .logo-box img { height: 42px; margin-right: 8px; }
             .logo-box span { font-size: 1.18rem; }
-            .home-link { font-size: 0.76rem; padding: 5px 9px; }
-            .lang-link { font-size: 0.76rem; padding: 5px 9px; }
+            .home-link { font-size: 0.8rem; min-height: 40px; padding: 8px 11px; }
+            .lang-link { font-size: 0.8rem; min-height: 40px; padding: 8px 11px; }
+            .app-btn { white-space: normal; text-align: center; padding: 10px 12px; font-size: 0.88rem; }
             .card { padding: 15px; }
             .btn-main { padding: 0 14px; font-size: 0.95rem; height: 52px; }
             .btn-os-bg--apple { width: 52px; height: 52px; right: -2px; bottom: -13px; }
@@ -310,6 +465,23 @@
             </summary>
 
             <div class="stepper-body">
+                <div class="video-guide-box">
+                    <button type="button" class="toggle-btn toggle-btn--video" aria-expanded="false" data-show="Watch Video Guide (Android · FlClashX)" data-hide="Hide Video Guide" onclick="toggleScreenshot(this)">
+                        <span class="video-btn-left">
+                            <span class="video-btn-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
+                            </span>
+                            <span class="toggle-btn-label">Watch Video Guide (Android · FlClashX)</span>
+                        </span>
+                        <svg aria-hidden="true" class="video-btn-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="screenshot-content" style="display: none;">
+                        <video class="guide-video" controls playsinline muted preload="none" width="480" height="1040" poster="img/flclashx_guide_poster.webp">
+                            <source src="video/flclashx_guide.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+
                 <div class="timeline">
 
                     <div class="timeline-step">
@@ -318,9 +490,9 @@
                             <b>Install the app</b>
                             <p>To get started, download the free app for your device (<b>Happ</b>, <b>Incy</b>, <b>Koala Clash</b>, <b>Shadowrocket</b>, and <b>v2RayTun</b> are also supported):</p>
                             <div class="app-links">
-                                <a href="https://apps.apple.com/ru/app/rabbithole-vpn-client/id6683309629" target="_blank" rel="noopener noreferrer" class="app-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.943 3.96.988 1.695.046 2.682-1.42 3.685-2.919 1.154-1.714 1.63-3.383 1.66-3.469-.036-.015-3.238-1.246-3.264-4.97-.02-3.09 2.518-4.57 2.625-4.636-1.455-2.13-3.69-2.42-4.524-2.47-1.748-.12-3.526 1.066-4.468 1.066M14.78 4.092c.783-.951 1.309-2.276 1.164-3.592-1.127.045-2.515.752-3.322 1.713-.728.85-1.328 2.205-1.164 3.491 1.26.098 2.527-.66 3.322-1.612z"></path></svg> App Store</a>
-                                <a href="https://github.com/pluralplay/FlClashX/releases/download/v0.5.8/FlClashX-android-universal.apk" target="_blank" rel="noopener noreferrer" class="app-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0004.5511-.4482.9997-.9993.9997zm-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993s-.4482.9997-.9993.9997zm11.4045-6.02l1.9973-3.4592c.1158-.201.046-.4573-.1558-.5732-.2006-.1158-.4569-.0461-.5731.1554l-2.0298 3.5158c-1.464-.6728-3.2081-1.0468-5.1201-1.0468s-3.656.374-5.1201 1.0468l-2.0298-3.5158c-.1158-.2015-.3721-.2716-.5731-.1554-.2018.1159-.2716.3722-.1558.5732l1.9973 3.4592c-4.1487 2.2726-6.966 6.5501-7.1352 11.536h23.9168c-.1688-4.9859-2.9861-9.2634-7.1352-11.536z"></path></svg> GitHub (Android)</a>
-                                <a href="https://github.com/pluralplay/FlClashX/releases" target="_blank" rel="noopener noreferrer" class="app-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"/></svg> GitHub (other OS)</a>
+                                <a href="https://apps.apple.com/app/rabbithole-vpn-client/id6683309629" target="_blank" rel="noopener noreferrer" class="app-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.943 3.96.988 1.695.046 2.682-1.42 3.685-2.919 1.154-1.714 1.63-3.383 1.66-3.469-.036-.015-3.238-1.246-3.264-4.97-.02-3.09 2.518-4.57 2.625-4.636-1.455-2.13-3.69-2.42-4.524-2.47-1.748-.12-3.526 1.066-4.468 1.066M14.78 4.092c.783-.951 1.309-2.276 1.164-3.592-1.127.045-2.515.752-3.322 1.713-.728.85-1.328 2.205-1.164 3.491 1.26.098 2.527-.66 3.322-1.612z"></path></svg> RabbitHole — App Store</a>
+                                <a href="https://github.com/pluralplay/FlClashX/releases/download/v0.5.8/FlClashX-android-universal.apk" target="_blank" rel="noopener noreferrer" class="app-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0004.5511-.4482.9997-.9993.9997zm-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993s-.4482.9997-.9993.9997zm11.4045-6.02l1.9973-3.4592c.1158-.201.046-.4573-.1558-.5732-.2006-.1158-.4569-.0461-.5731.1554l-2.0298 3.5158c-1.464-.6728-3.2081-1.0468-5.1201-1.0468s-3.656.374-5.1201 1.0468l-2.0298-3.5158c-.1158-.2015-.3721-.2716-.5731-.1554-.2018.1159-.2716.3722-.1558.5732l1.9973 3.4592c-4.1487 2.2726-6.966 6.5501-7.1352 11.536h23.9168c-.1688-4.9859-2.9861-9.2634-7.1352-11.536z"></path></svg> FlClashX — Android APK</a>
+                                <a href="https://github.com/pluralplay/FlClashX/releases" target="_blank" rel="noopener noreferrer" class="app-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"/></svg> FlClashX — Windows / macOS / Linux</a>
                             </div>
                         </div>
                     </div>
@@ -332,26 +504,28 @@
                             <span style="color: var(--warning);">You can test how the app works before choosing a plan.</span>
                             <p>Tap the button for your client to add a demo configuration and test encrypted connection stability. The app will launch — tap <b>“Import”</b> and the profile will be added automatically.</p>
 
-                            <div class="vpn-trial-wrapper" style="display: flex; flex-direction: column; gap: 10px;">
-                                <div style="display: flex; justify-content: center; margin-top: 12px;">
+                            <div class="vpn-trial-wrapper" style="display: flex; flex-direction: column; gap: 12px;">
+                                <div class="turnstile-wrap">
                                     <div class="cf-turnstile" data-sitekey="0x4AAAAAAGUhnY1ODJmpc7Ue" data-theme="dark"></div>
                                 </div>
 
-                                <button type="button" id="trial-btn-rabbit" class="btn-main btn-trial" onclick="requestTrial('rabbit')">
-                                    <svg aria-hidden="true" class="btn-os-bg btn-os-bg--apple" viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.943 3.96.988 1.695.046 2.682-1.42 3.685-2.919 1.154-1.714 1.63-3.383 1.66-3.469-.036-.015-3.238-1.246-3.264-4.97-.02-3.09 2.518-4.57 2.625-4.636-1.455-2.13-3.69-2.42-4.524-2.47-1.748-.12-3.526 1.066-4.468 1.066M14.78 4.092c.783-.951 1.309-2.276 1.164-3.592-1.127.045-2.515.752-3.322 1.713-.728.85-1.328 2.205-1.164 3.491 1.26.098 2.527-.66 3.322-1.612z"/></svg>
-                                    <span class="btn-trial-label" translate="no">
-                                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M12 12l3 2" /><path d="M12 7v5" /></svg>
-                                        V&ZeroWidthSpace;Р&ZeroWidthSpace;N [RabbitHole]
-                                    </span>
-                                </button>
+                                <div class="trial-btns-grid">
+                                    <button type="button" id="trial-btn-rabbit" class="btn-main btn-trial" onclick="requestTrial('rabbit')">
+                                        <svg aria-hidden="true" class="btn-os-bg btn-os-bg--apple" viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.943 3.96.988 1.695.046 2.682-1.42 3.685-2.919 1.154-1.714 1.63-3.383 1.66-3.469-.036-.015-3.238-1.246-3.264-4.97-.02-3.09 2.518-4.57 2.625-4.636-1.455-2.13-3.69-2.42-4.524-2.47-1.748-.12-3.526 1.066-4.468 1.066M14.78 4.092c.783-.951 1.309-2.276 1.164-3.592-1.127.045-2.515.752-3.322 1.713-.728.85-1.328 2.205-1.164 3.491 1.26.098 2.527-.66 3.322-1.612z"/></svg>
+                                        <span class="btn-trial-label" translate="no">
+                                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M12 12l3 2" /><path d="M12 7v5" /></svg>
+                                            V&ZeroWidthSpace;Р&ZeroWidthSpace;N [RabbitHole]
+                                        </span>
+                                    </button>
 
-                                <button type="button" id="trial-btn-flclash" class="btn-main btn-trial" onclick="requestTrial('flclash')">
-                                    <svg aria-hidden="true" class="btn-os-bg btn-os-bg--android" viewBox="0 0 64 56" fill="currentColor"><line x1="21" y1="15" x2="14.5" y2="5.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><line x1="43" y1="15" x2="49.5" y2="5.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path fill-rule="evenodd" d="M10 34 A22 22 0 0 1 54 34 Z M22 21.8 A2.7 2.7 0 1 0 22 27.2 A2.7 2.7 0 1 0 22 21.8 Z M42 21.8 A2.7 2.7 0 1 0 42 27.2 A2.7 2.7 0 1 0 42 21.8 Z"/><rect x="10" y="37.4" width="44" height="20" rx="2"/></svg>
-                                    <span class="btn-trial-label" translate="no">
-                                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M12 12l3 2" /><path d="M12 7v5" /></svg>
-                                        V&ZeroWidthSpace;Р&ZeroWidthSpace;N [FLClash X]
-                                    </span>
-                                </button>
+                                    <button type="button" id="trial-btn-flclash" class="btn-main btn-trial" onclick="requestTrial('flclash')">
+                                        <svg aria-hidden="true" class="btn-os-bg btn-os-bg--android" viewBox="0 0 64 56" fill="currentColor"><line x1="21" y1="15" x2="14.5" y2="5.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><line x1="43" y1="15" x2="49.5" y2="5.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path fill-rule="evenodd" d="M10 34 A22 22 0 0 1 54 34 Z M22 21.8 A2.7 2.7 0 1 0 22 27.2 A2.7 2.7 0 1 0 22 21.8 Z M42 21.8 A2.7 2.7 0 1 0 42 27.2 A2.7 2.7 0 1 0 42 21.8 Z"/><rect x="10" y="37.4" width="44" height="20" rx="2"/></svg>
+                                        <span class="btn-trial-label" translate="no">
+                                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M12 12l3 2" /><path d="M12 7v5" /></svg>
+                                            V&ZeroWidthSpace;Р&ZeroWidthSpace;N [FLClash X]
+                                        </span>
+                                    </button>
+                                </div>
 
                                 <div id="vpn-status" aria-live="polite"></div>
                             </div>
@@ -385,8 +559,10 @@
                         <div class="timeline-content">
                             <b>Configure &amp; Enjoy</b>
                             <p>Open the Telegram bot dashboard → <b>“Subscription”</b> → <b>“Connect Device”</b>, choose your client, and tap <b>“+ Add Subscription”</b> (or copy the link / scan the QR code).</p>
-                            <button type="button" class="toggle-btn" data-show="Show screenshot (Installation in dashboard)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (Installation in dashboard)</button>
-                            <div class="screenshot-content" style="display: none;"><img src="img/cabinet_install_flclashx.jpg" alt="Installation screen in CyberCrab dashboard with Add Subscription button" width="1080" height="2344" loading="lazy"></div>
+                            <div class="screenshot-spoiler">
+                                <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (Installation in dashboard)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (Installation in dashboard)</button>
+                                <div class="screenshot-content" style="display: none;"><img src="img/cabinet_install_flclashx.webp" alt="Installation screen in CyberCrab dashboard with Add Subscription button" width="720" height="1563" loading="lazy" decoding="async"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -491,19 +667,76 @@
     <div id="view-setup" class="view">
         <button type="button" class="back-nav" onclick="showView('view-main')">← Back to menu</button>
         <div class="instant-fix">Open your personal dashboard in <b>@CyberCrab_cc_vpn_bot</b> and activate the <b>3-day free trial</b>.</div>
+
+        <div class="video-guide-box video-guide-box--flush">
+            <button type="button" class="toggle-btn toggle-btn--video" aria-expanded="false" data-show="Watch Video Guide (Android · FlClashX)" data-hide="Hide Video Guide" onclick="toggleScreenshot(this)">
+                <span class="video-btn-left">
+                    <span class="video-btn-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
+                    </span>
+                    <span class="toggle-btn-label">Watch Video Guide (Android · FlClashX)</span>
+                </span>
+                <svg aria-hidden="true" class="video-btn-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="screenshot-content" style="display: none;">
+                <video class="guide-video" controls playsinline muted preload="none" width="480" height="1040" poster="img/flclashx_guide_poster.webp">
+                    <source src="video/flclashx_guide.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
         <div class="content-card">
             <div class="sol-card">
                 <b>1. Open the personal dashboard</b>
                 <p>Launch <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="cyber-link">@CyberCrab_cc_vpn_bot</a>, send /start, and tap <b>“Personal Dashboard”</b>.</p>
-                <button type="button" class="toggle-btn" data-show="Show screenshot (bot menu)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (bot menu)</button>
-                <div class="screenshot-content" style="display: none;"><img src="img/bot_menu.jpg" alt="Updated CyberCrab Telegram bot menu with Personal Dashboard button" width="1080" height="1956" loading="lazy"></div>
+                <div class="screenshot-spoiler">
+                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (bot menu)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (bot menu)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/bot_menu.webp" alt="Updated CyberCrab Telegram bot menu with Personal Dashboard button" width="720" height="1304" loading="lazy" decoding="async"></div>
+                </div>
             </div>
             <div class="sol-card"><b>2. Activate your free trial</b><p>In the <b>“Subscription”</b> / <b>“Plans”</b> section, activate the 3-day free trial and tap <b>“Connect Device”</b>.</p></div>
             <div id="app-step" class="sol-card">
-                <b>3. Install an app and import</b>
-                <p>Choose your OS and client — <b>iOS</b> (RabbitHole, Happ, Incy, Shadowrocket, v2RayTun), <b>Android</b> (FlClashX, Happ, Incy, v2RayTun), <b>Windows / macOS / Linux</b> (FlClashX, Koala Clash, Happ, Incy), or <b>Android TV / Apple TV</b> (Happ, Incy) — install the app, and tap <b>“+ Add Subscription”</b>.</p>
-                <button type="button" class="toggle-btn" data-show="Show screenshot (Installation in dashboard)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (Installation in dashboard)</button>
-                <div class="screenshot-content" style="display: none;"><img src="img/cabinet_install_flclashx.jpg" alt="Selecting client and Add Subscription button in CyberCrab dashboard" width="1080" height="2344" loading="lazy"></div>
+                <b>3. Install an app for your OS and import</b>
+                <p>Choose your platform below, download a client, and tap <b>“+ Add Subscription”</b> in the bot dashboard:</p>
+                <div class="os-tabs" role="tablist" aria-label="Select operating system">
+                    <button type="button" class="os-tab" role="tab" aria-selected="true" aria-controls="os-panel-ios" onclick="switchOsTab(this)">iOS</button>
+                    <button type="button" class="os-tab" role="tab" aria-selected="false" aria-controls="os-panel-android" onclick="switchOsTab(this)">Android</button>
+                    <button type="button" class="os-tab" role="tab" aria-selected="false" aria-controls="os-panel-desktop" onclick="switchOsTab(this)">Windows / macOS / Linux</button>
+                    <button type="button" class="os-tab" role="tab" aria-selected="false" aria-controls="os-panel-tv" onclick="switchOsTab(this)">Smart TV</button>
+                </div>
+                <div id="os-panel-ios" class="os-panel" role="tabpanel">
+                    <p>Recommended clients for iPhone and iPad (Shadowrocket and v2RayTun are also supported):</p>
+                    <div class="app-links">
+                        <a href="https://apps.apple.com/app/rabbithole-vpn-client/id6683309629" target="_blank" rel="noopener noreferrer" class="app-btn">RabbitHole (App Store)</a>
+                        <a href="https://apps.apple.com/us/app/happ-proxy-utility/id6504287215" target="_blank" rel="noopener noreferrer" class="app-btn">Happ (App Store)</a>
+                        <a href="https://apps.apple.com/app/incy/id6756943388" target="_blank" rel="noopener noreferrer" class="app-btn">Incy (App Store)</a>
+                    </div>
+                </div>
+                <div id="os-panel-android" class="os-panel" role="tabpanel" hidden>
+                    <p>Recommended clients for Android phones and tablets (v2RayTun is also supported):</p>
+                    <div class="app-links">
+                        <a href="https://github.com/pluralplay/FlClashX/releases/download/v0.5.8/FlClashX-android-universal.apk" target="_blank" rel="noopener noreferrer" class="app-btn">FlClashX (APK)</a>
+                        <a href="https://github.com/Happ-proxy/happ-android/releases/latest/download/Happ.apk" target="_blank" rel="noopener noreferrer" class="app-btn">Happ (APK)</a>
+                        <a href="https://play.google.com/store/apps/details?id=llc.itdev.incy" target="_blank" rel="noopener noreferrer" class="app-btn">Incy (Google Play)</a>
+                    </div>
+                </div>
+                <div id="os-panel-desktop" class="os-panel" role="tabpanel" hidden>
+                    <p>Clients for PC and laptops (Windows, macOS, and Linux — Koala Clash is also supported):</p>
+                    <div class="app-links">
+                        <a href="https://github.com/pluralplay/FlClashX/releases" target="_blank" rel="noopener noreferrer" class="app-btn">FlClashX (GitHub Releases)</a>
+                        <a href="https://github.com/INCY-DEV/incy-platforms/releases" target="_blank" rel="noopener noreferrer" class="app-btn">Incy (GitHub Releases)</a>
+                    </div>
+                </div>
+                <div id="os-panel-tv" class="os-panel" role="tabpanel" hidden>
+                    <p>For Android TV and Apple TV, fast QR transfer and Web Import are supported in Happ and Incy:</p>
+                    <div class="app-links">
+                        <button type="button" class="app-btn" onclick="showView('view-tv')">Open TV Setup Guides →</button>
+                    </div>
+                </div>
+                <div class="screenshot-spoiler">
+                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (Installation in dashboard)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (Installation in dashboard)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/cabinet_install_flclashx.webp" alt="Selecting client and Add Subscription button in CyberCrab dashboard" width="720" height="1563" loading="lazy" decoding="async"></div>
+                </div>
             </div>
         </div>
         <div class="success-finish">
@@ -536,8 +769,10 @@
                 <b>1. Top up your balance in the “Balance” section</b>
                 <p>Open the personal dashboard (Mini App) in <b>@CyberCrab_cc_vpn_bot</b> → go to <b>“Balance”</b> and pick your preferred payment method: <b>SBP (QR code)</b>, <b>Russian bank card</b>, <b>Telegram Stars</b>, or <b>cryptocurrency</b>.</p>
                 <p>When paying via a banking app, return to the Telegram bot after confirming the transfer — your balance will be credited automatically.</p>
-                <button type="button" class="toggle-btn" data-show="Show screenshot (bot menu)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (bot menu)</button>
-                <div class="screenshot-content" style="display: none;"><img src="img/bot_menu.jpg" alt="Balance and Personal Dashboard buttons in CyberCrab Telegram bot" width="1080" height="1956" loading="lazy"></div>
+                <div class="screenshot-spoiler">
+                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (bot menu)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (bot menu)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/bot_menu.webp" alt="Balance and Personal Dashboard buttons in CyberCrab Telegram bot" width="720" height="1304" loading="lazy" decoding="async"></div>
+                </div>
             </div>
             <div class="sol-card">
                 <b>2. Choose a plan in “Subscription” / “Plans”</b>
@@ -571,15 +806,19 @@
             <div class="sol-card">
                 <b>1. Open the personal dashboard (Mini App)</b>
                 <p>Launch <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="cyber-link">@CyberCrab_cc_vpn_bot</a> and tap <b>“Personal Dashboard”</b> (or go straight to <b>“Subscription”</b>).</p>
-                <button type="button" class="toggle-btn" data-show="Show screenshot (bot menu)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (bot menu)</button>
-                <div class="screenshot-content" style="display: none;"><img src="img/bot_menu.jpg" alt="Personal Dashboard and Subscription buttons in CyberCrab Telegram bot menu" width="1080" height="1956" loading="lazy"></div>
+                <div class="screenshot-spoiler">
+                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (bot menu)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (bot menu)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/bot_menu.webp" alt="Personal Dashboard and Subscription buttons in CyberCrab Telegram bot menu" width="720" height="1304" loading="lazy" decoding="async"></div>
+                </div>
             </div>
 
             <div class="sol-card">
                 <b>2. Go to “Subscription” → “Devices”</b>
                 <p>Inside your active subscription card, open the connected devices block to view all linked devices and available slots.</p>
-                <button type="button" class="toggle-btn" data-show="Show screenshot (“Subscription” screen)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (“Subscription” screen)</button>
-                <div class="screenshot-content" style="display: none;"><img src="img/cabinet_sub.jpg" alt="Subscription tab in CyberCrab dashboard showing connected devices counter" width="1080" height="2344" loading="lazy"></div>
+                <div class="screenshot-spoiler">
+                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (“Subscription” screen)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (“Subscription” screen)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/cabinet_sub.webp" alt="Subscription tab in CyberCrab dashboard showing connected devices counter" width="720" height="1563" loading="lazy" decoding="async"></div>
+                </div>
             </div>
 
             <div class="sol-card">
@@ -687,28 +926,38 @@
             <div class="sol-card">
                 <b>1. Open your personal dashboard (Mini App)</b>
                 <p>Open <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="cyber-link">@CyberCrab_cc_vpn_bot</a> → tap <b>“Personal Dashboard”</b> or <b>“Subscription”</b>.</p>
-                <button type="button" class="toggle-btn" data-show="Show screenshot (bot menu)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (bot menu)</button>
-                <div class="screenshot-content" style="display: none;"><img src="img/bot_menu.jpg" alt="CyberCrab Telegram bot menu with Personal Dashboard and Subscription buttons" width="1080" height="1956" loading="lazy"></div>
+                <div class="screenshot-spoiler">
+                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (bot menu)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (bot menu)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/bot_menu.webp" alt="CyberCrab Telegram bot menu with Personal Dashboard and Subscription buttons" width="720" height="1304" loading="lazy" decoding="async"></div>
+                </div>
             </div>
 
             <div class="sol-card">
                 <b>2. Copy the link or open the QR code</b>
                 <p>In the <b>“Subscription”</b> tab, tap the copy icon next to your subscription link.</p>
-                <button type="button" class="toggle-btn" data-show="Show screenshot (copy link)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (copy link)</button>
-                <div class="screenshot-content" style="display: none;"><img src="img/cabinet_sub.jpg" alt="Copy subscription link button in the Subscription tab of the dashboard" width="1080" height="2344" loading="lazy"></div>
+                <div class="screenshot-spoiler">
+                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (copy link)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (copy link)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/cabinet_sub.webp" alt="Copy subscription link button in the Subscription tab of the dashboard" width="720" height="1563" loading="lazy" decoding="async"></div>
+                </div>
                 <p style="margin-top: 12px;">Or tap <b>“Connect Device”</b> and open the <b>QR code</b> using the QR icon in the top-right corner of the “Installation” screen.</p>
-                <button type="button" class="toggle-btn" data-show="Show screenshot (QR code button)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (QR code button)</button>
-                <div class="screenshot-content" style="display: none;"><img src="img/cabinet_install_flclashx.jpg" alt="QR code icon in the top-right corner of the Installation screen in the dashboard" width="1080" height="2344" loading="lazy"></div>
+                <div class="screenshot-spoiler">
+                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (QR code button)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (QR code button)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/cabinet_install_flclashx.webp" alt="QR code icon in the top-right corner of the Installation screen in the dashboard" width="720" height="1563" loading="lazy" decoding="async"></div>
+                </div>
             </div>
 
             <div class="sol-card">
                 <b>3. Import on the new device</b>
                 <p>Paste the copied link or scan the QR code inside your app on the additional device — supported clients include <b>Incy</b>, <b>Happ</b>, <b>RabbitHole</b>, <b>FlClashX</b>, <b>Koala Clash</b>, <b>Shadowrocket</b>, and <b>v2RayTun</b> (iOS, Android, Windows, macOS, Linux, Android TV, and Apple TV).</p>
-                <button type="button" class="toggle-btn" data-show="Show screenshot (Happ “+” menu)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (Happ “+” menu)</button>
-                <div class="screenshot-content" style="display: none;"><img src="img/happ_add_menu.jpg" alt="Add subscription via clipboard or QR code menu in Happ" width="1080" height="2344" loading="lazy"></div>
+                <div class="screenshot-spoiler">
+                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (Happ “+” menu)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (Happ “+” menu)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/happ_add_menu.webp" alt="Add subscription via clipboard or QR code menu in Happ" width="720" height="1563" loading="lazy" decoding="async"></div>
+                </div>
                 <p style="margin-top: 12px;">In the QR scanner, you can point your camera at the screen or select a saved QR code screenshot from your <b>Gallery</b>.</p>
-                <button type="button" class="toggle-btn" data-show="Show screenshot (Happ QR scanner)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (Happ QR scanner)</button>
-                <div class="screenshot-content" style="display: none;"><img src="img/happ_qr_scan.jpg" alt="QR code scanner in Happ with gallery option" width="1080" height="2344" loading="lazy"></div>
+                <div class="screenshot-spoiler">
+                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (Happ QR scanner)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (Happ QR scanner)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/happ_qr_scan.webp" alt="QR code scanner in Happ with gallery option" width="720" height="1563" loading="lazy" decoding="async"></div>
+                </div>
             </div>
         </div>
 
@@ -828,16 +1077,22 @@
                 </div>
                 <div class="sol-card"><b>Step 2. Open Happ on your TV</b>
                     <p>On first launch (or by tapping “+”), your TV displays a <b>QR code</b> saying “Scan with Happ on your phone” and a <b>“Web Import”</b> button at the bottom. <b>Keep this screen open</b> until the transfer completes.</p>
-                    <button type="button" class="toggle-btn" data-show="Show TV screen screenshot" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show TV screen screenshot</button>
-                    <div class="screenshot-content" style="display: none;"><img src="img/happ_tv_qr.png" alt="Happ import screen on Android TV and Apple TV with QR code and Web Import button" width="1259" height="731" loading="lazy"></div>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show TV screen screenshot" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show TV screen screenshot</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/happ_tv_qr.webp" class="screenshot-wide" alt="Happ import screen on Android TV and Apple TV with QR code and Web Import button" width="1259" height="731" loading="lazy" decoding="async"></div>
+                    </div>
                 </div>
                 <div class="sol-card"><b>Method A. Send via QR code from Happ on your phone</b>
                     <p>1) Add your subscription to Happ on your smartphone from the dashboard: open <b>@CyberCrab_cc_vpn_bot</b> → <b>“Subscription”</b> → <b>“Connect Device”</b> → select <b>Happ</b> and tap <b>“+ Add Subscription”</b> (the app opens and imports the profile automatically).</p>
-                    <button type="button" class="toggle-btn" data-show="Show screenshot (add from dashboard)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (add from dashboard)</button>
-                    <div class="screenshot-content" style="display: none;"><img src="img/cabinet_install_happ.jpg" alt="Adding subscription to Happ from CyberCrab dashboard" width="1080" height="2344" loading="lazy"></div>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (add from dashboard)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (add from dashboard)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/cabinet_install_happ.webp" alt="Adding subscription to Happ from CyberCrab dashboard" width="720" height="1563" loading="lazy" decoding="async"></div>
+                    </div>
                     <p style="margin-top: 12px;">2) Tap the <b>“QR Code”</b> button in the bottom-right corner in Happ on your phone and point the camera at the TV screen (both devices must be on the same Wi-Fi network). Select your CyberCrab subscription and tap <b>“Send”</b>.</p>
-                    <button type="button" class="toggle-btn" data-show="Show screenshot (send to TV)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (send to TV)</button>
-                    <div class="screenshot-content" style="display: none;"><img src="img/happ_screen1.jpg" alt="Selecting and sending subscription via QR in Happ" width="1080" height="2344" loading="lazy"></div>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (send to TV)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (send to TV)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/happ_screen1.webp" alt="Selecting and sending subscription via QR in Happ" width="720" height="1563" loading="lazy" decoding="async"></div>
+                    </div>
                 </div>
                 <div class="sol-card"><b>Method B. Web Import via 5-character code (over the internet)</b>
                     <p>Ideal if your devices are on different networks, iOS denied Local Network access, or Happ is not installed on your phone:</p>
@@ -846,8 +1101,10 @@
                         <li><strong>Via the Telegram bot dashboard:</strong> open <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="cyber-link">@CyberCrab_cc_vpn_bot</a> → <b>“Installation”</b> → <b>“Android TV”</b> → <b>“Happ”</b>, enter the 5-character TV code in <b>“Connect TV”</b>, and tap <b>“Send to TV”</b> (or tap <b>“Scan QR from TV”</b>).</li>
                         <li><strong>Via browser:</strong> open <a href="https://tv.happ.su" target="_blank" rel="noopener noreferrer" class="cyber-link">tv.happ.su</a> (or scan the Web Import QR code with your phone camera), enter the 5-character code, paste your subscription link, and press <b>“Send”</b>.</li>
                     </ul>
-                    <button type="button" class="toggle-btn" data-show="Show Web Import TV screenshot" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show Web Import TV screenshot</button>
-                    <div class="screenshot-content" style="display: none;"><img src="img/happ_tv_web_import.png" alt="Happ Web Import screen on TV showing tv.happ.su, 5-character code, and QR code" width="1259" height="731" loading="lazy"></div>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show Web Import TV screenshot" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show Web Import TV screenshot</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/happ_tv_web_import.webp" class="screenshot-wide" alt="Happ Web Import screen on TV showing tv.happ.su, 5-character code, and QR code" width="1259" height="731" loading="lazy" decoding="async"></div>
+                    </div>
                 </div>
                 <div class="success-finish">
                     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
@@ -894,16 +1151,22 @@
                 <div class="sol-card"><b>Step 2. Open Incy on your TV</b><p>Launch Incy on your TV — a <b>QR code</b> and an <b>8-character code</b> will appear on screen for quick import.</p></div>
                 <div class="sol-card"><b>Step 3. Add the subscription in Incy on your phone</b>
                     <p>Open your personal dashboard in <b>@CyberCrab_cc_vpn_bot</b> → <b>“Subscription”</b> → <b>“Connect Device”</b> → select <b>Incy</b> and tap <b>“+ Add Subscription”</b> (the subscription will be imported automatically).</p>
-                    <button type="button" class="toggle-btn" data-show="Show screenshot (add from dashboard)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (add from dashboard)</button>
-                    <div class="screenshot-content" style="display: none;"><img src="img/cabinet_install_incy.jpg" alt="Adding subscription to Incy from CyberCrab dashboard" width="1080" height="2344" loading="lazy"></div>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (add from dashboard)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (add from dashboard)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/cabinet_install_incy.webp" alt="Adding subscription to Incy from CyberCrab dashboard" width="720" height="1563" loading="lazy" decoding="async"></div>
+                    </div>
                 </div>
                 <div class="sol-card"><b>Step 4. Send to TV via QR code</b>
                     <p>1) In Incy on your phone, tap <b>“⋯”</b> next to the CyberCrab profile and select <b>“Send to TV”</b>.</p>
-                    <button type="button" class="toggle-btn" data-show="Show screenshot (“Send to TV” menu)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (“Send to TV” menu)</button>
-                    <div class="screenshot-content" style="display: none;"><img src="img/incy_tv_menu.jpg" alt="CyberCrab profile menu in Incy showing Send to TV option" width="1080" height="2344" loading="lazy"></div>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (“Send to TV” menu)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (“Send to TV” menu)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/incy_tv_menu.webp" alt="CyberCrab profile menu in Incy showing Send to TV option" width="720" height="1563" loading="lazy" decoding="async"></div>
+                    </div>
                     <p style="margin-top: 12px;">2) Point your camera at the <b>QR code</b> on your TV screen — or enter the <b>8-character TV code</b> or switch to the <b>“Find TV”</b> tab (on the same Wi-Fi network).</p>
-                    <button type="button" class="toggle-btn" data-show="Show screenshot (QR scanner &amp; TV code)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (QR scanner &amp; TV code)</button>
-                    <div class="screenshot-content" style="display: none;"><img src="img/incy_tv_qr.jpg" alt="Send to TV screen in Incy with QR scanner and 8-character TV code input" width="1080" height="2344" loading="lazy"></div>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (QR scanner &amp; TV code)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (QR scanner &amp; TV code)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/incy_tv_qr.webp" alt="Send to TV screen in Incy with QR scanner and 8-character TV code input" width="720" height="1563" loading="lazy" decoding="async"></div>
+                    </div>
                 </div>
                 <div class="success-finish">
                     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
@@ -935,16 +1198,20 @@
 
                 <div class="sol-card"><b>Step 0. Copy your link</b>
                     <p>Open the personal dashboard (Mini App) in <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="cyber-link">@CyberCrab_cc_vpn_bot</a> → <b>“Subscription”</b> and tap the copy link icon.</p>
-                    <button type="button" class="toggle-btn" data-show="Show screenshot (copy link)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (copy link)</button>
-                    <div class="screenshot-content" style="display: none;"><img src="img/cabinet_sub.jpg" alt="Copy subscription link button in the Subscription tab of the dashboard" width="1080" height="2344" loading="lazy"></div>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (copy link)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (copy link)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/cabinet_sub.webp" alt="Copy subscription link button in the Subscription tab of the dashboard" width="720" height="1563" loading="lazy" decoding="async"></div>
+                    </div>
                 </div>
 
                 <div class="sol-card"><b>Step 1. Install LocalSend</b><p>Install LocalSend on your TV and on the smartphone you’ll send the link from. Download: <a href="https://localsend.org/download" target="_blank" rel="noopener noreferrer" class="cyber-link">localsend.org</a></p></div>
                 <div class="sol-card"><b>Step 2. Same network</b><p>Both devices must be connected to the same Wi-Fi network (or you can share a mobile hotspot from your phone).</p></div>
                 <div class="sol-card"><b>Step 3. Paste the link</b>
                     <p>Open LocalSend on your smartphone and tap the “Paste” button.</p>
-                    <button type="button" class="toggle-btn" onclick="toggleScreenshot(this)">Show screenshot</button>
-                    <div class="screenshot-content" style="display: none;"><img src="img/localsend_screen1.jpg" alt="Paste link in LocalSend" width="1080" height="2344" loading="lazy"></div>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (LocalSend)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (LocalSend)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/localsend_screen1.webp" alt="Paste link in LocalSend" width="720" height="1563" loading="lazy" decoding="async"></div>
+                    </div>
                 </div>
                 <div class="sol-card"><b>Step 4. Send</b><p>Select your TV from the list of nearby devices to transfer the link.</p></div>
                 <div class="sol-card"><b>Step 5. Receive on TV</b><p>Accept the transfer on your TV and copy the received link text to the clipboard.</p></div>
@@ -962,8 +1229,10 @@
                 <summary>Which server should I choose?</summary>
                 <div class="faq-answer">
                     <p style="margin-top: 0;">All available connection profiles provide a stable encrypted connection. If one server feels slower, simply select another option from the list (or Auto-select).</p>
-                    <button type="button" class="toggle-btn" data-show="Show screenshot (FLClashX)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (FLClashX)</button>
-                    <div class="screenshot-content" style="display: none;"><img src="img/flclashx_proxies.jpg" alt="Server selection in the Proxies tab in FLClashX" width="1080" height="2344" loading="lazy"></div>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (FLClashX)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (FLClashX)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/flclashx_proxies.webp" alt="Server selection in the Proxies tab in FLClashX" width="720" height="1563" loading="lazy" decoding="async"></div>
+                    </div>
                 </div>
             </details>
 
@@ -976,8 +1245,10 @@
                         <li><strong>Global / Proxy</strong> — full proxying mode. All internet traffic on your device is routed through the encrypted <span style="white-space: nowrap;">V&#8203;Р&#8203;N</span> server. <strong>Important:</strong> some Russian banking apps may not work properly in this mode. <br><span style="color: #ef8e76; font-style: italic;">Note</span>: after enabling Global mode, open the “Proxies” tab and make sure the Global group has CyberCrab <span style="white-space: nowrap;">V&#8203;Р&#8203;N</span> (Selector) selected instead of DIRECT.</li>
                         <li><strong>Direct</strong> — direct connection mode (disables the tunnel). All traffic goes directly through your local network without using the encrypted tunnel. In effect, <span style="white-space: nowrap;">V&#8203;Р&#8203;N</span> stops encrypting traffic even while active. This mode is mainly used for network diagnostics.</li>
                     </ul>
-                    <button type="button" class="toggle-btn" onclick="toggleScreenshot(this)">Show screenshot</button>
-                    <div class="screenshot-content" style="display: none;"><img src="img/flclashx_panel.jpg" alt="Rule, Global, and Direct routing mode switcher on the FLClashX dashboard" width="1080" height="2344" loading="lazy"></div>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (FLClashX modes)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (FLClashX modes)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/flclashx_panel.webp" alt="Rule, Global, and Direct routing mode switcher on the FLClashX dashboard" width="720" height="1563" loading="lazy" decoding="async"></div>
+                    </div>
                 </div>
             </details>
         </div>
@@ -990,7 +1261,7 @@
         <div class="support-links-grid">
             <a href="https://t.me/rchrd_cc" target="_blank" rel="noopener noreferrer" class="support-item">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="support-icon"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"></path></svg>
-                Telegram (@rchrd_cc)
+                Telegram Support
             </a>
 
             <a href="https://wa.me/+995599009666?text=Hello!%20I%20need%20help%20setting%20up%20my%20CyberCrab%20connection." target="_blank" rel="noopener noreferrer" class="support-item">
@@ -1022,32 +1293,76 @@
         return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     }
 
-    function showView(viewId) {
+    const VALID_VIEWS = new Set([
+        'view-main', 'view-setup', 'view-payment', 'view-devices',
+        'view-issues', 'view-issue-connect', 'view-issue-internet', 'view-slow-internet',
+        'view-v2ray-routing', 'view-share', 'view-per-app', 'view-per-incy',
+        'view-per-v2raytun', 'view-per-flclashx', 'view-tv', 'view-faq'
+    ]);
+
+    function pauseAllVideos(scope) {
+        (scope || document).querySelectorAll('video').forEach(v => {
+            try { v.pause(); } catch (e) {}
+        });
+    }
+
+    function showView(viewId, options) {
+        const opts = Object.assign({ pushHistory: true, scroll: true }, options || {});
+        const safeId = VALID_VIEWS.has(viewId) ? viewId : 'view-main';
+        pauseAllVideos(document);
         document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
-        const target = document.getElementById(viewId);
+        const target = document.getElementById(safeId);
         if (target) {
             target.style.display = 'block';
         }
-        window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+        if (opts.pushHistory && window.history && typeof window.history.pushState === 'function') {
+            if (safeId === 'view-main') {
+                if (window.location.hash) {
+                    window.history.pushState({ view: 'view-main' }, '', window.location.pathname + window.location.search);
+                }
+            } else if (window.location.hash !== '#' + safeId) {
+                window.history.pushState({ view: safeId }, '', '#' + safeId);
+            }
+        }
+        if (opts.scroll) {
+            window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+        }
     }
 
     function toggleScreenshot(btn) {
         const content = btn.nextElementSibling;
         const isHidden = content.style.display === 'none';
         content.style.display = isHidden ? 'block' : 'none';
+        btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        if (!isHidden) {
+            pauseAllVideos(content);
+        }
         const showLabel = btn.dataset.show || 'Show screenshot';
         const hideLabel = btn.dataset.hide || 'Hide screenshot';
-        btn.textContent = isHidden ? hideLabel : showLabel;
+        const labelEl = btn.querySelector('.toggle-btn-label') || btn;
+        labelEl.textContent = isHidden ? hideLabel : showLabel;
     }
 
-    function handleQuickConnectHash() {
+    function switchOsTab(tabBtn) {
+        const container = tabBtn.closest('.sol-card');
+        if (!container) return;
+        const targetId = tabBtn.getAttribute('aria-controls');
+        container.querySelectorAll('.os-tab').forEach(t => {
+            t.setAttribute('aria-selected', t === tabBtn ? 'true' : 'false');
+        });
+        container.querySelectorAll('.os-panel').forEach(p => {
+            p.hidden = p.id !== targetId;
+        });
+    }
+
+    function applyLocationHash() {
         const hash = window.location.hash;
+        if (!hash || hash === '#view-main') {
+            showView('view-main', { pushHistory: false, scroll: false });
+            return;
+        }
         if (hash === '#quick-connect') {
-            document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
-            const mainView = document.getElementById('view-main');
-            if (mainView) {
-                mainView.style.display = 'block';
-            }
+            showView('view-main', { pushHistory: false, scroll: false });
             const stepper = document.getElementById('quick-connect');
             if (stepper) {
                 stepper.open = true;
@@ -1057,26 +1372,26 @@
             }
             return;
         }
-        if (hash === '#view-tv' || hash === '#tv-happ' || hash === '#tv-incy' || hash === '#tv-localsend') {
-            document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
-            const tvView = document.getElementById('view-tv');
-            if (tvView) {
-                tvView.style.display = 'block';
+        if (hash === '#tv-happ' || hash === '#tv-incy' || hash === '#tv-localsend') {
+            showView('view-tv', { pushHistory: false, scroll: false });
+            const targetCard = document.getElementById(hash.slice(1));
+            if (targetCard) {
+                targetCard.open = true;
+                setTimeout(() => {
+                    targetCard.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+                }, 40);
             }
-            if (hash !== '#view-tv') {
-                const targetCard = document.getElementById(hash.slice(1));
-                if (targetCard) {
-                    targetCard.open = true;
-                    setTimeout(() => {
-                        targetCard.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
-                    }, 40);
-                }
-            }
+            return;
+        }
+        const viewId = hash.slice(1);
+        if (VALID_VIEWS.has(viewId)) {
+            showView(viewId, { pushHistory: false, scroll: true });
         }
     }
 
-    window.addEventListener('DOMContentLoaded', handleQuickConnectHash);
-    window.addEventListener('hashchange', handleQuickConnectHash);
+    window.addEventListener('DOMContentLoaded', applyLocationHash);
+    window.addEventListener('hashchange', applyLocationHash);
+    window.addEventListener('popstate', applyLocationHash);
 
     const TRIAL_API_URL = "https://api-sync-service.cc/generate-trial";
 

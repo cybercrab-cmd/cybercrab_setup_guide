@@ -68,6 +68,53 @@
           "publisher": {
             "@id": "https://cybercrab.cc/#organization"
           }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://cybercrab.cc/#faq",
+          "inLanguage": "ru-RU",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Чем отличается тест на 1 час на сайте от 3 дней бесплатно в боте?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Демо-профиль на странице Быстрого подключения создаётся прямо в браузере на 1 час (50 МБ) без авторизации — это удобный способ за минуту проверить установку приложения и соединение. В Telegram-боте выдаётся полноценный 3-дневный пробный доступ на тарифе Start перед покупкой любого тарифа."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Нужно ли выключать V\u200bР\u200bN для входа в российские банки и Госуслуги?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Нет. В профилях CyberCrab по умолчанию активна умная маршрутизация: российские банковские приложения, Госуслуги, маркетплейсы и сервисы доставки открываются напрямую, а внешний трафик проходит через зашифрованный канал. На Android дополнительно доступно раздельное туннелирование для отдельных программ."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Как работает блокировка рекламы до 95% на тарифах Premium и VIP?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Фильтрация рекламных сетей и трекеров выполняется на стороне сервера в связке с правилами маршрутизации. За счёт этого реклама отсекается не только в браузере, но и внутри мобильных приложений, игр и на телевизорах со Smart TV / Android TV без установки дополнительных блокировщиков."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Как подключить телевизор или заменить старое устройство в подписке?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Передать подписку на Android TV, Apple TV или второй смартфон можно по QR-коду через приложения Happ, Incy или утилиту LocalSend — пошаговые скриншоты доступны в центре помощи (help.html#view-tv). Освободить слот при смене телефона или добавить дополнительное устройство (+50 ₽/мес на Premium и VIP) можно самостоятельно по пути Личный кабинет → Подписка → Устройства внутри бота."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Какие способы оплаты доступны и как устроены возвраты?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Оплатить подписку или пополнить баланс в боте можно через СБП (QR-код любого банка), картой РФ, Telegram Stars в один клик или криптовалюту. Автопродление с внутреннего баланса легко отключить в любой момент, а возврат средств в течение 14 дней регламентирован в Пользовательском соглашении."
+              }
+            }
+          ]
         }
       ]
     }
@@ -197,20 +244,46 @@
         .header-controls {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-shrink: 0;
         }
+        .header-bot-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 40px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-teal) 100%);
+            color: #0f172a;
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 800;
+            white-space: nowrap;
+            box-shadow: 0 4px 14px rgba(2, 199, 169, 0.22);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+        .header-bot-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(56, 189, 248, 0.34);
+            filter: brightness(1.04);
+        }
+        .header-bot-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+        .bot-short { display: none; }
         .help-nav-btn {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 7px;
-            padding: 8px 15px;
+            min-height: 40px;
+            padding: 8px 14px;
             border-radius: 999px;
             background: rgba(56, 189, 248, 0.12);
             border: 1px solid rgba(56, 189, 248, 0.42);
             color: var(--text-main);
             text-decoration: none;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 700;
             white-space: nowrap;
             transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
@@ -227,6 +300,8 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            min-height: 40px;
+            min-width: 42px;
             padding: 7px 13px;
             border-radius: 999px;
             border: 1px solid var(--border);
@@ -544,8 +619,86 @@
         }
         .feature-inline-link:hover { color: #7dd3fc; text-decoration: underline; }
         .feature-inline-link svg { width: 15px; height: 15px; flex-shrink: 0; }
+        .client-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 14px;
+        }
+        .client-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .client-badge svg { width: 15px; height: 15px; flex-shrink: 0; }
 
         /* ================= Тарифы ================= */
+        .billing-switcher-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .billing-switcher {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 6px;
+            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid var(--border);
+        }
+        .period-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 42px;
+            padding: 8px 15px;
+            border-radius: 11px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .period-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .period-btn[aria-pressed="true"] {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-teal) 100%);
+            color: #0f172a;
+            box-shadow: 0 4px 14px rgba(2, 199, 169, 0.25);
+        }
+        .period-badge {
+            padding: 2px 6px;
+            border-radius: 999px;
+            font-size: 0.73rem;
+            font-weight: 800;
+            background: rgba(16, 185, 129, 0.16);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.34);
+            line-height: 1.2;
+        }
+        .period-btn[aria-pressed="true"] .period-badge {
+            background: rgba(15, 23, 42, 0.16);
+            color: #0f172a;
+            border-color: rgba(15, 23, 42, 0.22);
+        }
         .pricing-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -615,14 +768,21 @@
             color: var(--text-muted);
             margin-bottom: 18px;
         }
+        .plan-price-block {
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            font-variant-numeric: tabular-nums;
+            min-height: 76px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 6px;
+        }
         .plan-price-row {
             display: flex;
             align-items: baseline;
             gap: 6px;
-            margin-bottom: 20px;
-            padding-bottom: 18px;
-            border-bottom: 1px solid var(--border);
-            font-variant-numeric: tabular-nums;
         }
         .plan-price {
             font-size: 2.35rem;
@@ -635,6 +795,28 @@
             font-size: 0.9rem;
             color: var(--text-muted);
             font-weight: 600;
+        }
+        .plan-price-sub {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 6px;
+            min-height: 20px;
+        }
+        .plan-price-sub strong { color: var(--text-main); font-weight: 700; }
+        .plan-price-old {
+            color: var(--text-muted);
+            text-decoration: line-through;
+            opacity: 0.72;
+        }
+        .plan-feature-hint {
+            display: block;
+            font-size: 0.79rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+            line-height: 1.38;
         }
 
         .plan-features {
@@ -718,12 +900,12 @@
             align-items: center !important;
         }
         .plan-feature-vip strong { color: #fde68a; }
-        .plan-feature-vip .whitelist-q {
+        .plan-feature-vip .whitelist-q-dot {
             border-color: rgba(251, 191, 36, 0.6);
             background: rgba(245, 158, 11, 0.16);
             color: #fde68a;
         }
-        .plan-feature-vip .whitelist-q:hover {
+        .plan-feature-vip .whitelist-q:hover .whitelist-q-dot {
             background: #fbbf24;
             border-color: #fbbf24;
             color: #0f172a;
@@ -731,10 +913,22 @@
         .whitelist-item {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 4px;
             flex-wrap: wrap;
         }
         .whitelist-q {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            margin: -12px -10px;
+            border-radius: 50%;
+            text-decoration: none;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+        .whitelist-q-dot {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -744,11 +938,9 @@
             border: 1px solid rgba(56, 189, 248, 0.55);
             background: rgba(56, 189, 248, 0.12);
             color: var(--accent);
-            text-decoration: none;
             transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-            vertical-align: middle;
         }
-        .whitelist-q:hover {
+        .whitelist-q:hover .whitelist-q-dot {
             background: var(--accent);
             border-color: var(--accent);
             color: #0f172a;
@@ -823,6 +1015,115 @@
             color: var(--text-secondary);
         }
         .pricing-note svg { width: 18px; height: 18px; color: var(--accent); flex-shrink: 0; }
+        .payment-trust-card {
+            margin-top: 18px;
+            padding: 26px 28px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.08) 0%, rgba(30, 41, 59, 0.92) 48%, rgba(2, 199, 169, 0.06) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            display: grid;
+            grid-template-columns: 0.92fr 1.08fr;
+            gap: 24px 28px;
+            align-items: center;
+        }
+        .payment-trust-copy h3 {
+            font-size: 1.38rem;
+            font-weight: 800;
+            letter-spacing: -0.35px;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+        .payment-trust-copy p {
+            font-size: 0.94rem;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            max-width: 40ch;
+        }
+        .trust-badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .trust-refund {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 13px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.36);
+            color: #6ee7b7;
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .trust-refund:hover {
+            background: rgba(16, 185, 129, 0.22);
+            border-color: rgba(16, 185, 129, 0.65);
+        }
+        .trust-refund svg { width: 16px; height: 16px; flex-shrink: 0; }
+        .trust-instant {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 13px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.32);
+            color: #bae6fd;
+            font-size: 0.84rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .trust-instant svg { width: 15px; height: 15px; color: var(--accent); flex-shrink: 0; }
+        .payment-methods-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .pay-method-tile {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 15px;
+            border-radius: 15px;
+            background: rgba(15, 23, 42, 0.68);
+            border: 1px solid rgba(51, 65, 85, 0.9);
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .pay-method-tile:hover {
+            border-color: rgba(56, 189, 248, 0.48);
+            background: rgba(15, 23, 42, 0.85);
+        }
+        .pay-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .pay-icon-box svg { width: 24px; height: 24px; display: block; }
+        .pay-icon--sbp { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.28); }
+        .pay-icon--card { background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.28); color: #38bdf8; }
+        .pay-icon--stars { background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(251, 191, 36, 0.34); }
+        .pay-icon--crypto { background: rgba(249, 115, 22, 0.15); border: 1px solid rgba(249, 115, 22, 0.32); }
+        .pay-method-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+        .pay-method-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+        .pay-method-sub {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            line-height: 1.25;
+        }
 
         /* ================= Как подключиться за 3 шага ================= */
         .steps-grid {
@@ -1028,20 +1329,24 @@
             .hero-grid { grid-template-columns: 1fr; gap: 32px; }
             .features-grid { grid-template-columns: repeat(2, 1fr); }
             .pricing-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+            .payment-trust-card { grid-template-columns: 1fr; padding: 22px 20px; }
             .steps-grid { grid-template-columns: 1fr; }
             .support-panel { grid-template-columns: 1fr; padding: 24px; }
         }
 
         @media (max-width: 640px) {
-            .wrap { padding: 0 16px; }
-            .header-inner { min-height: 60px; gap: 6px; flex-wrap: wrap; }
+            .wrap { padding-left: 16px; padding-right: 16px; }
+            .header-inner { min-height: 62px; padding-top: 10px; padding-bottom: 10px; gap: 8px; flex-wrap: wrap; }
             .brand { gap: 7px; }
             .brand img { height: 34px; }
-            .brand-title { font-size: 1.06rem; }
-            .header-controls { gap: 6px; }
-            .help-nav-btn { padding: 5px 10px; font-size: 0.76rem; gap: 5px; }
+            .brand-title { font-size: 1.04rem; }
+            .header-controls { gap: 6px; margin-left: auto; }
+            .header-bot-btn { min-height: 40px; padding: 7px 11px; font-size: 0.78rem; gap: 5px; }
+            .bot-full { display: none; }
+            .bot-short { display: inline; }
+            .help-nav-btn { min-height: 40px; padding: 7px 10px; font-size: 0.78rem; gap: 5px; }
             .help-nav-btn .help-extra { display: none; }
-            .lang-switch { padding: 5px 9px; font-size: 0.75rem; }
+            .lang-switch { min-height: 40px; min-width: 40px; padding: 7px 10px; font-size: 0.78rem; }
             .lang-full { display: none; }
             .lang-short { display: inline; }
 
@@ -1054,12 +1359,20 @@
             .hero-actions .btn-secondary { width: 100%; height: 52px; padding: 0 16px; font-size: 0.95rem; }
 
             .tunnel-panel { padding: 18px; }
+            .tunnel-top { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .tunnel-status { width: 100%; }
             .lane-card { flex-direction: column; align-items: flex-start; gap: 8px; }
 
             .section-block { padding: 40px 0; }
             .features-grid { grid-template-columns: 1fr; gap: 14px; }
             .feature-card { padding: 20px; }
+            .billing-switcher { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); }
+            .period-btn { padding: 8px 10px; font-size: 0.85rem; }
             .plan-card { padding: 24px 20px; }
+            .payment-trust-card { padding: 20px 16px; gap: 18px; }
+            .payment-trust-copy h3 { font-size: 1.22rem; }
+            .payment-methods-grid { grid-template-columns: 1fr; gap: 10px; }
+            .trust-refund, .trust-instant { width: 100%; justify-content: center; }
             .steps-bar { padding: 18px; }
             .steps-bar-actions,
             .steps-bar-actions a { width: 100%; }
@@ -1082,7 +1395,7 @@
 
 <header class="site-header">
     <div class="wrap header-inner">
-        <a href="index.html" class="brand" aria-label="CyberCrab — Главная">
+        <a href="/" class="brand" aria-label="CyberCrab — Главная">
             <picture>
                 <source srcset="img/CyberCrab_logo.webp" type="image/webp">
                 <img src="img/CyberCrab_logo.png" alt="Логотип CyberCrab" width="192" height="192" fetchpriority="high" decoding="async">
@@ -1098,6 +1411,10 @@
         </nav>
 
         <div class="header-controls">
+            <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="header-bot-btn">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg>
+                <span><span class="bot-full">В Telegram-бот</span><span class="bot-short">В бота</span></span>
+            </a>
             <a href="help.html" class="help-nav-btn">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                 <span>Инструкции<span class="help-extra"> и помощь</span></span>
@@ -1140,7 +1457,7 @@
                     </span>
                     <span class="hero-meta-item">
                         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                        Оплата через СБП, Telegram Stars и крипто
+                        Оплата через СБП, картой РФ, Telegram Stars и крипто
                     </span>
                 </div>
             </div>
@@ -1249,15 +1566,33 @@
                         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="7" y1="15" x2="7.01" y2="15"/><line x1="11" y1="15" x2="13" y2="15"/></svg>
                     </div>
                     <h3>Удобная оплата и живая поддержка</h3>
-                    <p>Пополнение через СБП по QR-коду, моментальная оплата Telegram Stars или криптовалютой. Прозрачные условия возврата и быстрые ответы поддержки в Telegram и WhatsApp.</p>
+                    <p>Пополнение через СБП по QR-коду, картой РФ, моментальная оплата Telegram Stars или криптовалютой. Возврат в течение 14 дней и быстрые ответы в Telegram и WhatsApp.</p>
                 </article>
 
                 <article class="feature-card">
                     <div class="feature-icon feature-icon-teal" aria-hidden="true">
-                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>
                     </div>
-                    <h3>3 дня бесплатно в Telegram-боте</h3>
-                    <p>Активируйте пробный период на тарифе Start в пару нажатий, чтобы спокойно проверить скорость и стабильность сервиса на своих ежедневных задачах до покупки.</p>
+                    <h3>Личный кабинет Mini App и совместимые приложения</h3>
+                    <p>Управляйте подпиской, трафиком и слотами устройств прямо внутри Telegram Mini App. Импорт в 1 нажатие и по QR-коду работает в популярных клиентах:</p>
+                    <div class="client-badges" translate="no">
+                        <span class="client-badge">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+                            Incy
+                        </span>
+                        <span class="client-badge">
+                            <svg aria-hidden="true" viewBox="0 0 50 50" fill="#a78bfa"><path d="M22.3 3H12.4L9.4 20.2L21.4 8.2L22.3 3Z"/><path d="M10.9 20.2L22.8 8.2L20.9 21.1H28.4L20.9 28.9H19.4V30.6L7.5 42.5L10.9 20.2Z"/><path d="M41 8.2L28.9 20.2L31.7 3H41.8L41 8.2Z"/><path d="M30.3 20.2L42.5 8.2L38.6 30.3L26.9 42.5L29 28.9H22.3L29.6 21.1H30.3V20.2Z"/><path d="M40.1 30.3L28.4 42.5L27.9 47H37.9L40.1 30.3Z"/><path d="M18.7 47H8.5L9 42.5L20.9 30.6L18.7 47Z"/></svg>
+                            Happ
+                        </span>
+                        <span class="client-badge">
+                            <svg aria-hidden="true" viewBox="0 0 50 50" fill="#38bdf8"><rect x="16.1" y="47" width="6.7" height="47" rx="3.3" transform="rotate(-150 16.1 47)"/><path d="M38.1 40.8C39 42.3 38.5 44.4 36.9 45.3C35.3 46.2 33.3 45.7 32.3 44.1L25.7 32.6L29.5 25.9L38.1 40.8ZM13.4 4.6C15 3.7 17 4.3 18 5.9L24.5 17.2L20.7 23.9L12.2 9.2C11.3 7.6 11.8 5.6 13.4 4.6Z"/></svg>
+                            FlClashX
+                        </span>
+                        <span class="client-badge">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 1 1 4 0v6"/><path d="M13 11V6a2 2 0 1 1 4 0v5"/><path d="M7 14a5 5 0 0 1 10 0v2a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4v-2z"/></svg>
+                            RabbitHole
+                        </span>
+                    </div>
                 </article>
             </div>
         </div>
@@ -1268,17 +1603,29 @@
         <div class="wrap">
             <div class="section-head">
                 <h2>Тарифы для одного устройства или всей семьи</h2>
-                <p>Честные условия на 30 дней без скрытых списаний. Выбор тарифа, активация и управление устройствами — в Telegram-боте.</p>
+                <p>Честные условия без скрытых списаний. Выбор тарифа, активация и управление устройствами — в Telegram-боте.</p>
+            </div>
+
+            <div class="billing-switcher-wrap">
+                <div class="billing-switcher" role="group" aria-label="Срок подписки">
+                    <button type="button" class="period-btn" data-period="1" aria-pressed="true">1 мес</button>
+                    <button type="button" class="period-btn" data-period="3" aria-pressed="false">3 мес <span class="period-badge">−5%</span></button>
+                    <button type="button" class="period-btn" data-period="6" aria-pressed="false">6 мес <span class="period-badge">−15%</span></button>
+                    <button type="button" class="period-btn" data-period="12" aria-pressed="false">12 мес <span class="period-badge">−25%</span></button>
+                </div>
             </div>
 
             <div class="pricing-grid">
                 <!-- START -->
-                <article class="plan-card">
+                <article class="plan-card" data-plan="start">
                     <h3 class="plan-name" translate="no">Start</h3>
                     <p class="plan-sub">Базовый тариф для личного смартфона или ноутбука</p>
-                    <div class="plan-price-row">
-                        <span class="plan-price">200&nbsp;₽</span>
-                        <span class="plan-period">/ 30 дней</span>
+                    <div class="plan-price-block">
+                        <div class="plan-price-row">
+                            <span class="plan-price" data-role="monthly">200&nbsp;₽</span>
+                            <span class="plan-period" data-role="unit">/ 30 дней</span>
+                        </div>
+                        <div class="plan-price-sub" data-role="summary">Оплата за 30 дней</div>
                     </div>
 
                     <ul class="plan-features">
@@ -1288,7 +1635,10 @@
                         </li>
                         <li>
                             <svg aria-hidden="true" class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                            <span><strong>200 ГБ</strong> трафика в месяц</span>
+                            <span>
+                                <strong>200 ГБ</strong> трафика в месяц
+                                <span class="plan-feature-hint">повседневное общение, работа и видео на 1 устройстве</span>
+                            </span>
                         </li>
                         <li>
                             <svg aria-hidden="true" class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1311,13 +1661,16 @@
                 </article>
 
                 <!-- PREMIUM -->
-                <article class="plan-card plan-card-popular">
+                <article class="plan-card plan-card-popular" data-plan="premium">
                     <span class="popular-badge">Популярный</span>
                     <h3 class="plan-name" translate="no">Premium</h3>
                     <p class="plan-sub">Оптимальный выбор со встроенной защитой от рекламы</p>
-                    <div class="plan-price-row">
-                        <span class="plan-price">350&nbsp;₽</span>
-                        <span class="plan-period">/ 30 дней</span>
+                    <div class="plan-price-block">
+                        <div class="plan-price-row">
+                            <span class="plan-price" data-role="monthly">350&nbsp;₽</span>
+                            <span class="plan-period" data-role="unit">/ 30 дней</span>
+                        </div>
+                        <div class="plan-price-sub" data-role="summary">Оплата за 30 дней</div>
                     </div>
 
                     <ul class="plan-features">
@@ -1327,7 +1680,10 @@
                         </li>
                         <li>
                             <svg aria-hidden="true" class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                            <span><strong>500 ГБ</strong> трафика в месяц</span>
+                            <span>
+                                <strong>500 ГБ</strong> трафика в месяц
+                                <span class="plan-feature-hint">комфортно для 2–3 устройств каждый день</span>
+                            </span>
                         </li>
                         <li>
                             <svg aria-hidden="true" class="check-icon-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/><path d="M9 12l2 2l4 -4"/></svg>
@@ -1350,13 +1706,16 @@
                 </article>
 
                 <!-- VIP -->
-                <article class="plan-card plan-card-vip">
+                <article class="plan-card plan-card-vip" data-plan="vip">
                     <span class="vip-badge">Максимум</span>
                     <h3 class="plan-name" translate="no">VIP</h3>
                     <p class="plan-sub">Максимум возможностей и полный безлимит для дома и работы</p>
-                    <div class="plan-price-row">
-                        <span class="plan-price">500&nbsp;₽</span>
-                        <span class="plan-period">/ 30 дней</span>
+                    <div class="plan-price-block">
+                        <div class="plan-price-row">
+                            <span class="plan-price" data-role="monthly">500&nbsp;₽</span>
+                            <span class="plan-period" data-role="unit">/ 30 дней</span>
+                        </div>
+                        <div class="plan-price-sub" data-role="summary">Оплата за 30 дней</div>
                     </div>
 
                     <ul class="plan-features">
@@ -1377,7 +1736,9 @@
                             <span class="whitelist-item">
                                 <strong>Поддержка белых списков</strong>
                                 <a href="https://www.google.com/search?q=%D0%B1%D0%B5%D0%BB%D1%8B%D0%B5+%D1%81%D0%BF%D0%B8%D1%81%D0%BA%D0%B8" target="_blank" rel="noopener noreferrer" class="whitelist-q" aria-label="Найти в Google: белые списки" title="Найти в Google">
-                                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                    <span class="whitelist-q-dot">
+                                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                    </span>
                                 </a>
                             </span>
                         </li>
@@ -1396,7 +1757,86 @@
 
             <div class="pricing-note">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-                <span>Цены указаны за 30 дней. При оплате сразу на 3, 6 и 12 месяцев в Telegram-боте действуют выгодные скидки.</span>
+                <span><strong>3 дня бесплатно в Telegram-боте</strong> доступны перед покупкой любого тарифа. Скидки за период: <strong>−5% на 3&nbsp;мес · −15% на 6&nbsp;мес · −25% на 12&nbsp;мес</strong>.</span>
+            </div>
+
+            <div class="payment-trust-card" aria-label="Способы оплаты и гарантии возврата">
+                <div class="payment-trust-copy">
+                    <h3>Принимаем к оплате</h3>
+                    <p>Безопасные платежи внутри Telegram-бота без сохранения данных карты. Баланс зачисляется автоматически сразу после подтверждения.</p>
+                    <div class="trust-badges-row">
+                        <a href="terms.html" class="trust-refund">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/><path d="M9 12l2 2l4 -4"/></svg>
+                            <span>Возврат средств — 14 дней</span>
+                        </a>
+                        <span class="trust-instant">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span>Моментальная активация</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="payment-methods-grid">
+                    <div class="pay-method-tile">
+                        <span class="pay-icon-box pay-icon--sbp" aria-hidden="true">
+                            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <polygon points="6,5 14,14 6,17" fill="#5b57a2"/>
+                                <polygon points="6,17 14,14 14,25" fill="#1d9d58"/>
+                                <polygon points="14,3 14,14 22,11" fill="#d90751"/>
+                                <polygon points="14,14 22,11 22,17" fill="#fab718"/>
+                                <polygon points="14,14 22,17 14,25" fill="#0095d9"/>
+                                <polygon points="6,5 14,3 14,14" fill="#984995"/>
+                            </svg>
+                        </span>
+                        <span class="pay-method-text">
+                            <span class="pay-method-title">СБП</span>
+                            <span class="pay-method-sub">Оплата по QR-коду</span>
+                        </span>
+                    </div>
+
+                    <div class="pay-method-tile">
+                        <span class="pay-icon-box pay-icon--card" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><line x1="2.5" y1="10" x2="21.5" y2="10"/><line x1="6.5" y1="15" x2="10.5" y2="15"/></svg>
+                        </span>
+                        <span class="pay-method-text">
+                            <span class="pay-method-title">Карты РФ</span>
+                            <span class="pay-method-sub">Мир · Visa · Mastercard</span>
+                        </span>
+                    </div>
+
+                    <div class="pay-method-tile">
+                        <span class="pay-icon-box pay-icon--stars" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="tg-star-grad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#fde047"/>
+                                        <stop offset="55%" stop-color="#fbbf24"/>
+                                        <stop offset="100%" stop-color="#f59e0b"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M12 2.4l2.75 5.75 6.3.85-4.6 4.4 1.15 6.25L12 16.65 6.4 19.65l1.15-6.25-4.6-4.4 6.3-.85L12 2.4z" fill="url(#tg-star-grad)"/>
+                                <path d="M12 5.2l1.65 3.45 3.75.5-2.75 2.65.45 2.45L12 12.6V5.2z" fill="rgba(255,255,255,0.28)"/>
+                            </svg>
+                        </span>
+                        <span class="pay-method-text">
+                            <span class="pay-method-title" translate="no">Telegram Stars</span>
+                            <span class="pay-method-sub">В 1 клик в Telegram</span>
+                        </span>
+                    </div>
+
+                    <div class="pay-method-tile">
+                        <span class="pay-icon-box pay-icon--crypto" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10" fill="rgba(249, 115, 22, 0.22)" stroke="#fb923c" stroke-width="1.6"/>
+                                <path d="M9.5 7.5h4.2a2.1 2.1 0 0 1 0 4.2H9.5m0-4.2v8.8m0-4.6h4.6a2.3 2.3 0 0 1 0 4.6H9.5M11 6v1.5m2.4-1.5v1.5M11 16.3V18m2.4-1.7V18" stroke="#fdba74" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="pay-method-text">
+                            <span class="pay-method-title">Криптовалюта</span>
+                            <span class="pay-method-sub">USDT · TON · BTC</span>
+                        </span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -1457,13 +1897,13 @@
             </div>
 
             <div class="faq-list">
-                <details class="faq-card">
+                <details class="faq-card" open>
                     <summary>
                         <span>Чем отличается тест на 1 час на сайте от 3 дней бесплатно в боте?</span>
                         <svg aria-hidden="true" class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                     </summary>
                     <div class="faq-body">
-                        Демо-профиль на странице <a href="help.html#quick-connect">Быстрого подключения</a> создаётся прямо в браузере на 1 час (50&nbsp;МБ) без авторизации — это удобный способ за минуту проверить установку приложения и соединение. В <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer">Telegram-боте</a> выдаётся полноценный 3-дневный пробный доступ на тарифе Start.
+                        Демо-профиль на странице <a href="help.html#quick-connect">Быстрого подключения</a> создаётся прямо в браузере на 1 час (50&nbsp;МБ) без авторизации — это удобный способ за минуту проверить установку приложения и соединение. В <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer">Telegram-боте</a> выдаётся полноценный 3-дневный пробный доступ на тарифе Start перед покупкой любого тарифа.
                     </div>
                 </details>
 
@@ -1493,7 +1933,7 @@
                         <svg aria-hidden="true" class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                     </summary>
                     <div class="faq-body">
-                        Передать подписку на Android&nbsp;TV или второй смартфон можно по QR-коду через приложение Happ или утилиту LocalSend — пошаговые скриншоты есть в разделе <a href="help.html">Инструкции и помощь</a>. Освободить слот при смене телефона или добавить дополнительное устройство (+50&nbsp;₽/мес на Premium и VIP) можно самостоятельно в меню «Подписка → Настройки» внутри бота.
+                        Передать подписку на Android&nbsp;TV, Apple&nbsp;TV или второй смартфон можно по QR-коду через приложения <strong>Happ</strong>, <strong>Incy</strong> или утилиту LocalSend — пошаговые скриншоты есть в разделе <a href="help.html#view-tv">Настройка на ТВ</a>. Освободить слот при смене телефона или добавить дополнительное устройство (+50&nbsp;₽/мес на Premium и VIP) можно самостоятельно по пути <strong>«Личный кабинет → Подписка → Устройства»</strong> внутри бота.
                     </div>
                 </details>
 
@@ -1503,7 +1943,7 @@
                         <svg aria-hidden="true" class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                     </summary>
                     <div class="faq-body">
-                        Оплатить подписку или пополнить баланс в боте можно через СБП (QR-код любого банка), Telegram Stars в один клик или криптовалюту. Автопродление с внутреннего баланса легко отключить в любой момент в настройках бота, а прозрачный порядок возврата средств при технических неполадках или за неиспользованный баланс закреплён в <a href="terms.html">Пользовательском соглашении</a>.
+                        Оплатить подписку или пополнить баланс в боте можно через СБП (QR-код любого банка), картой РФ, Telegram Stars в один клик или криптовалюту. Автопродление с внутреннего баланса легко отключить в любой момент в настройках бота, а прозрачный порядок возврата средств в течение 14 дней закреплён в <a href="terms.html">Пользовательском соглашении</a>.
                     </div>
                 </details>
             </div>
@@ -1527,7 +1967,7 @@
                     <a href="https://t.me/rchrd_cc" target="_blank" rel="noopener noreferrer" class="support-link">
                         <span class="support-link-left">
                             <svg aria-hidden="true" class="support-link-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg>
-                            <span>Telegram поддержки (@rchrd_cc)</span>
+                            <span>Telegram поддержки</span>
                         </span>
                         <span class="support-link-hint">Быстрый ответ</span>
                     </a>
@@ -1566,6 +2006,61 @@
         </nav>
     </div>
 </footer>
+
+<script>
+(function () {
+    const PLANS = {
+        start: {
+            1:  { monthly: '200\u00a0₽',  unit: '/ 30 дней', total: null,          base: null },
+            3:  { monthly: '190\u00a0₽',  unit: '/ мес',     total: '570\u00a0₽',   base: '600\u00a0₽' },
+            6:  { monthly: '170\u00a0₽',  unit: '/ мес',     total: '1\u00a0020\u00a0₽', base: '1\u00a0200\u00a0₽' },
+            12: { monthly: '150\u00a0₽',  unit: '/ мес',     total: '1\u00a0800\u00a0₽', base: '2\u00a0400\u00a0₽' }
+        },
+        premium: {
+            1:  { monthly: '350\u00a0₽',  unit: '/ 30 дней', total: null,          base: null },
+            3:  { monthly: '332\u00a0₽',  unit: '/ мес',     total: '997\u00a0₽',   base: '1\u00a0050\u00a0₽' },
+            6:  { monthly: '~298\u00a0₽', unit: '/ мес',     total: '1\u00a0785\u00a0₽', base: '2\u00a0100\u00a0₽' },
+            12: { monthly: '~263\u00a0₽', unit: '/ мес',     total: '3\u00a0150\u00a0₽', base: '4\u00a0200\u00a0₽' }
+        },
+        vip: {
+            1:  { monthly: '500\u00a0₽',  unit: '/ 30 дней', total: null,          base: null },
+            3:  { monthly: '475\u00a0₽',  unit: '/ мес',     total: '1\u00a0425\u00a0₽', base: '1\u00a0500\u00a0₽' },
+            6:  { monthly: '425\u00a0₽',  unit: '/ мес',     total: '2\u00a0550\u00a0₽', base: '3\u00a0000\u00a0₽' },
+            12: { monthly: '375\u00a0₽',  unit: '/ мес',     total: '4\u00a0500\u00a0₽', base: '6\u00a0000\u00a0₽' }
+        }
+    };
+    const PERIOD_LABEL = { 3: 'за 3 мес', 6: 'за 6 мес', 12: 'за 12 мес' };
+
+    const buttons = document.querySelectorAll('.period-btn');
+    const cards = document.querySelectorAll('.plan-card[data-plan]');
+
+    function applyPeriod(period) {
+        buttons.forEach(btn => {
+            btn.setAttribute('aria-pressed', btn.dataset.period === String(period) ? 'true' : 'false');
+        });
+        cards.forEach(card => {
+            const cfg = PLANS[card.dataset.plan] && PLANS[card.dataset.plan][period];
+            if (!cfg) return;
+            const mEl = card.querySelector('[data-role="monthly"]');
+            const uEl = card.querySelector('[data-role="unit"]');
+            const sEl = card.querySelector('[data-role="summary"]');
+            if (mEl) mEl.textContent = cfg.monthly;
+            if (uEl) uEl.textContent = cfg.unit;
+            if (sEl) {
+                if (cfg.total && cfg.base) {
+                    sEl.innerHTML = '<span>Итого <strong>' + cfg.total + '</strong> ' + PERIOD_LABEL[period] + '</span> <s class="plan-price-old">' + cfg.base + '</s>';
+                } else {
+                    sEl.textContent = 'Оплата за 30 дней';
+                }
+            }
+        });
+    }
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => applyPeriod(Number(btn.dataset.period)));
+    });
+})();
+</script>
 
 </body>
 </html>
