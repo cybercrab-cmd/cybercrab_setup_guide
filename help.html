@@ -239,7 +239,6 @@
         .diag-item[onclick*="view-devices"] { --ic: 244, 114, 182; }
         .diag-item[onclick*="view-per-app"] { --ic: 129, 140, 248; }
         .diag-item[onclick*="view-issues"] { --ic: 251, 113, 133; }
-        .diag-item[onclick*="view-v2ray-routing"] { --ic: 192, 132, 252; }
         .diag-item[onclick*="view-share"] { --ic: 34, 211, 238; }
         .diag-item[onclick*="view-tv"] { --ic: 251, 146, 60; }
         .diag-item[onclick*="view-faq"] { --ic: 56, 189, 248; }
@@ -488,7 +487,7 @@
                         <div class="timeline-icon">1</div>
                         <div class="timeline-content">
                             <b>Установите приложение</b>
-                            <p>Для начала работы скачайте бесплатное приложение на своё устройство (также поддерживаются <b>Happ</b>, <b>Incy</b>, <b>Koala Clash</b>, <b>Shadowrocket</b> и <b>v2RayTun</b>):</p>
+                            <p>Для начала работы скачайте бесплатное приложение на своё устройство (также поддерживаются <b>Happ</b>, <b>Incy</b>, <b>Koala Clash</b> и <b>Shadowrocket</b>):</p>
                             <div class="app-links">
                                 <a href="https://apps.apple.com/ru/app/rabbithole-vpn-client/id6683309629" target="_blank" rel="noopener noreferrer" class="app-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.943 3.96.988 1.695.046 2.682-1.42 3.685-2.919 1.154-1.714 1.63-3.383 1.66-3.469-.036-.015-3.238-1.246-3.264-4.97-.02-3.09 2.518-4.57 2.625-4.636-1.455-2.13-3.69-2.42-4.524-2.47-1.748-.12-3.526 1.066-4.468 1.066M14.78 4.092c.783-.951 1.309-2.276 1.164-3.592-1.127.045-2.515.752-3.322 1.713-.728.85-1.328 2.205-1.164 3.491 1.26.098 2.527-.66 3.322-1.612z"></path></svg> RabbitHole — App Store</a>
                                 <a href="https://github.com/pluralplay/FlClashX/releases/download/v0.5.8/FlClashX-android-universal.apk" target="_blank" rel="noopener noreferrer" class="app-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0004.5511-.4482.9997-.9993.9997zm-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993s-.4482.9997-.9993.9997zm11.4045-6.02l1.9973-3.4592c.1158-.201.046-.4573-.1558-.5732-.2006-.1158-.4569-.0461-.5731.1554l-2.0298 3.5158c-1.464-.6728-3.2081-1.0468-5.1201-1.0468s-3.656.374-5.1201 1.0468l-2.0298-3.5158c-.1158-.2015-.3721-.2716-.5731-.1554-.2018.1159-.2716.3722-.1558.5732l1.9973 3.4592c-4.1487 2.2726-6.966 6.5501-7.1352 11.536h23.9168c-.1688-4.9859-2.9861-9.2634-7.1352-11.536z"></path></svg> FlClashX — Android APK</a>
@@ -630,14 +629,6 @@
                 </span>
             </button>
 
-            <button type="button" class="diag-item" onclick="showView('view-v2ray-routing')">
-                <i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2" /><circle cx="18" cy="5" r="2" /><path d="M8 19h8.5a3.5 3.5 0 0 0 0 -7h-9a3.5 3.5 0 0 1 0 -7h8.5" /></svg></i>
-                <span class="label-box">
-                  <span class="label-heading">Умная маршрутизация v2raytun</span>
-                  <span class="label-desc">Настройка правил для приложения</span>
-                </span>
-            </button>
-
             <button type="button" class="diag-item" onclick="showView('view-share')">
                 <i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><path d="M14 14h3v3h-3z" /><path d="M20 14v.01" /><path d="M14 20v.01" /><path d="M17 20h3v-3" /></svg></i>
                 <span class="label-box">
@@ -705,7 +696,7 @@
                     <button type="button" class="os-tab" role="tab" aria-selected="false" aria-controls="os-panel-tv" onclick="switchOsTab(this)">Smart TV</button>
                 </div>
                 <div id="os-panel-ios" class="os-panel" role="tabpanel">
-                    <p>Рекомендуемые клиенты для iPhone и iPad (также работают Shadowrocket и v2RayTun):</p>
+                    <p>Рекомендуемые клиенты для iPhone и iPad (также работает Shadowrocket):</p>
                     <div class="app-links">
                         <a href="https://apps.apple.com/ru/app/rabbithole-vpn-client/id6683309629" target="_blank" rel="noopener noreferrer" class="app-btn">RabbitHole (App Store)</a>
                         <a href="https://apps.apple.com/us/app/happ-proxy-utility/id6504287215" target="_blank" rel="noopener noreferrer" class="app-btn">Happ (App Store)</a>
@@ -713,7 +704,7 @@
                     </div>
                 </div>
                 <div id="os-panel-android" class="os-panel" role="tabpanel" hidden>
-                    <p>Рекомендуемые клиенты для Android-смартфонов и планшетов (также работает v2RayTun):</p>
+                    <p>Рекомендуемые клиенты для Android-смартфонов и планшетов:</p>
                     <div class="app-links">
                         <a href="https://github.com/pluralplay/FlClashX/releases/download/v0.5.8/FlClashX-android-universal.apk" target="_blank" rel="noopener noreferrer" class="app-btn">FlClashX (APK)</a>
                         <a href="https://github.com/Happ-proxy/happ-android/releases/latest/download/Happ.apk" target="_blank" rel="noopener noreferrer" class="app-btn">Happ (APK)</a>
@@ -844,6 +835,7 @@
 
     <div id="view-issues" class="view">
         <button type="button" class="back-nav" onclick="showView('view-main')">← Назад</button>
+        <div class="instant-fix" id="refresh-first"><b><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M20 11a8 8 0 0 0 -14.9 -3" /><polyline points="4 4 5 8 9 7" /><path d="M4 13a8 8 0 0 0 14.9 3" /><polyline points="20 20 19 16 15 17" /></svg> Сначала обновите подписку</b><p>Если соединение перестало работать, в первую очередь обновите подписку в приложении: нажмите кнопку обновления (круговые стрелки) рядом с профилем CyberCrab в FlClashX, RabbitHole, Incy или Happ. Возможно, проблема уже найдена и устранена — сервер или маршрут могли автоматически обновиться, и достаточно загрузить обновлённую конфигурацию. Если не помогло — выберите вариант ниже.</p></div>
         <div class="diag-grid">
             <button type="button" class="diag-item" onclick="showView('view-issue-connect')">
                 <i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.785 6l8.215 8.215l-2.054 2.054a5.81 5.81 0 1 1 -8.215 -8.215l2.054 -2.054z" /><path d="M4 20l3.5 -3.5" /><path d="M15 4l-3.5 3.5" /><path d="M20 9l-3.5 3.5" /></svg></i>
@@ -894,26 +886,6 @@
         </div>
     </div>
 
-    <div id="view-v2ray-routing" class="view">
-        <button type="button" class="back-nav" onclick="showView('view-main')">← Назад</button>
-        <div class="content-card">
-            <h2 style="margin-top: 0; font-size: 1.15rem;">Настройка умной маршрутизации v2raytun</h2>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">Для остальных клиентов эта функция работает по умолчанию.</p>
-            <div class="sol-card"><b>1. Настройки маршрутизации</b><p>В приложении v2raytun перейдите во вкладку «Настройки» (шестерёнка) и выберите раздел «Правила трафика».</p></div>
-            <div class="sol-card"><b>2. Готовые правила</b><p>В открывшемся меню перейдите в подраздел «Правила от сообщества».</p></div>
-            <div class="sol-card"><b>3. Установка профиля</b><p>Пролистайте список, найдите профиль «.RU без V&ZeroWidthSpace;Р&ZeroWidthSpace;N» и нажмите кнопку «Установить» рядом с ним.</p></div>
-            <div class="sol-card"><b>4. Активация</b><p>Вернитесь назад в меню «Правила трафика» и включите самый верхний тумблер «Включить функцию».</p></div>
-
-            <div class="info-box">
-                <div class="info-box-header">
-                    <svg aria-hidden="true" class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg>
-                    <span>Для чего это нужно?</span>
-                </div>
-                Включение этого правила позволяет приложению автоматически разделять трафик: локальные сервисы и банковские приложения (Сбербанк, Госуслуги) работают напрямую, а зарубежные ресурсы — через шифрованное соединение V&ZeroWidthSpace;Р&ZeroWidthSpace;N. Это избавляет от необходимости постоянно включать и выключать приложение.
-            </div>
-        </div>
-    </div>
-
     <div id="view-share" class="view">
         <button type="button" class="back-nav" onclick="showView('view-main')">← Назад к выбору</button>
 
@@ -948,7 +920,7 @@
 
             <div class="sol-card">
                 <b>3. Импорт на новом устройстве</b>
-                <p>Вставьте скопированную ссылку или отсканируйте QR-код в клиенте на новом устройстве — поддерживаются <b>Incy</b>, <b>Happ</b>, <b>RabbitHole</b>, <b>FlClashX</b>, <b>Koala Clash</b>, <b>Shadowrocket</b> и <b>v2RayTun</b> (iOS, Android, Windows, macOS, Linux, Android TV и Apple TV).</p>
+                <p>Вставьте скопированную ссылку или отсканируйте QR-код в клиенте на новом устройстве — поддерживаются <b>Incy</b>, <b>Happ</b>, <b>RabbitHole</b>, <b>FlClashX</b>, <b>Koala Clash</b> и <b>Shadowrocket</b> (iOS, Android, Windows, macOS, Linux, Android TV и Apple TV).</p>
                 <div class="screenshot-spoiler">
                     <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот (меню «+» в Happ)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (меню «+» в Happ)</button>
                     <div class="screenshot-content" style="display: none;"><img src="img/happ_add_menu.webp" alt="Меню добавления подписки по ссылке или QR-коду в Happ" width="720" height="1563" loading="lazy" decoding="async"></div>
@@ -990,9 +962,6 @@
                     <i><svg aria-hidden="true" width="24" height="24" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="16.1458" y="47" width="6.66417" height="46.9593" rx="3.33209" transform="rotate(-150 16.1458 47)" fill="#FAFAFA"/><path d="M38.1165 40.751C39.0362 42.3446 38.4902 44.3827 36.8967 45.3027C35.3031 46.2228 33.2652 45.6764 32.345 44.083L25.6887 32.5537L29.5364 25.8896L38.1165 40.751ZM13.4163 4.63477C15.01 3.71464 17.0479 4.26078 17.968 5.85449L24.5334 17.2266L20.6868 23.8906L12.1975 9.18652C11.2775 7.59298 11.8229 5.55504 13.4163 4.63477Z" fill="#FAFAFA"/></svg></i>
                     <span class="label" translate="no">FlClash X</span>
                 </button>
-                <button type="button" class="diag-item" onclick="showView('view-per-v2raytun')">
-                    <i><svg aria-hidden="true" width="24" height="24" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.6586 13.2268L12.1706 30.7123H12.3749L20.8724 13.2268H27.531L15.1393 37.1004H7.21872L3 13.2268H9.6586Z" fill="#FAFAFA"/><path d="M26.0467 37.1004L26.7558 32.9505L37.0442 25.3268C37.8214 24.7362 38.4865 24.1922 39.0394 23.6948C39.6003 23.1974 40.049 22.7001 40.3855 22.2027C40.722 21.7053 40.9384 21.1613 41.0345 20.5707C41.1467 19.9102 41.0946 19.3428 40.8783 18.8688C40.6619 18.3947 40.3174 18.0334 39.8446 17.7847C39.3719 17.5282 38.803 17.4 38.1379 17.4C37.4568 17.4 36.8319 17.536 36.2629 17.808C35.694 18.0722 35.2213 18.4608 34.8447 18.9737C34.4761 19.4788 34.2317 20.0889 34.1115 20.8039H28.4625C28.743 19.1796 29.364 17.7769 30.3255 16.5957C31.287 15.4144 32.505 14.5052 33.9793 13.8679C35.4537 13.2229 37.1003 12.9004 38.9192 12.9004C40.7781 12.9004 42.3446 13.2035 43.6187 13.8096C44.9007 14.4158 45.8262 15.2629 46.3951 16.3509C46.972 17.4311 47.1363 18.6862 46.8879 20.1161C46.7276 21.0253 46.3791 21.9268 45.8422 22.8205C45.3134 23.7065 44.468 24.6934 43.3062 25.7814C42.1443 26.8616 40.5458 28.1556 38.5105 29.6632L35.1211 32.2977L35.0851 32.4492H45.073L44.2677 37.1004H26.0467Z" fill="#FAFAFA"/></svg></i>
-                    <span class="label" translate="no">V2RayTun</span>
                 </button>
             </div>
         </div>
@@ -1004,19 +973,6 @@
             <h2 style="margin-top: 0; font-size: 1.15rem;" translate="no">Incy</h2>
             <p>Настройки → Прокси по приложениям → Включить «Включить прокси по приложениям» → Выбрать режим «Только через туннель».</p>
             <p style="margin-top:8px; font-size:0.8rem; opacity:0.8;">Затем найдите в списке нужные приложения (браузер, рабочие программы и т.д.) и отметьте их галочками.</p>
-        </div>
-        <div class="warning-box">
-            <div class="warning-box-header"><svg aria-hidden="true" class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg> <b>Важно:</b></div>
-            <p>После изменения настроек раздельного туннелирования рекомендуется выключить и снова включить соединение в приложении.</p>
-        </div>
-    </div>
-
-    <div id="view-per-v2raytun" class="view">
-        <button type="button" class="back-nav" onclick="showView('view-per-app')">← Назад</button>
-        <div class="content-card">
-            <h2 style="margin-top: 0; font-size: 1.15rem;" translate="no">V2RayTun</h2>
-            <p>Настройки → Маршрутизация → Маршрутизация выбранных приложений → Включить «Маршрутизация выбранных приложений».</p>
-            <p style="margin-top:8px; font-size:0.8rem; opacity:0.8;">Выберите приложения из списка или через поиск.</p>
         </div>
         <div class="warning-box">
             <div class="warning-box-header"><svg aria-hidden="true" class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg> <b>Важно:</b></div>
@@ -1296,8 +1252,8 @@
     const VALID_VIEWS = new Set([
         'view-main', 'view-setup', 'view-payment', 'view-devices',
         'view-issues', 'view-issue-connect', 'view-issue-internet', 'view-slow-internet',
-        'view-v2ray-routing', 'view-share', 'view-per-app', 'view-per-incy',
-        'view-per-v2raytun', 'view-per-flclashx', 'view-tv', 'view-faq'
+        'view-share', 'view-per-app', 'view-per-incy',
+        'view-per-flclashx', 'view-tv', 'view-faq'
     ]);
 
     function pauseAllVideos(scope) {
