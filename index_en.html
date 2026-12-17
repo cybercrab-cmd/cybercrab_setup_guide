@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#0f172a">
     <meta http-equiv="content-language" content="en">
     <title>CyberCrab V&ZeroWidthSpace;Р&ZeroWidthSpace;N — Smart Routing &amp; Built-In Ad Filtering</title>
-    <meta name="description" content="Fast V&#8203;Р&#8203;N for iOS, Android, PC, Mac, and Smart TV. Local banks connect directly, up to 95% ad filtering, 1-hour web test, and 3-day free trial in Telegram.">
+    <meta name="description" content="Fast V&#8203;Р&#8203;N for iOS, Android, PC, Mac, and Smart TV. Local banks connect directly, up to 94% ad filtering, 1-hour web test, and 3-day free trial in Telegram.">
     <link rel="icon" href="favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" href="favicon-48x48.png" sizes="48x48">
     <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96">
@@ -21,7 +21,7 @@
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="ru_RU">
     <meta property="og:title" content="CyberCrab V&#8203;Р&#8203;N — Smart Routing &amp; Protection for All Devices">
-    <meta property="og:description" content="Traffic encryption that keeps local banks connected directly, filters up to 95% of ads, and runs from a clean Telegram bot dashboard. 3-day free trial.">
+    <meta property="og:description" content="Traffic encryption that keeps local banks connected directly, filters up to 94% of ads, and runs from a clean Telegram bot dashboard. 3-day free trial.">
     <meta property="og:url" content="https://cybercrab.cc/index_en.html">
     <meta property="og:image" content="https://cybercrab.cc/img/og-card.jpg">
     <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
     <meta property="og:image:alt" content="CyberCrab — encrypted network connection, smart routing, and ad filtering">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="CyberCrab V&#8203;Р&#8203;N — Smart Routing &amp; Protection for All Devices">
-    <meta name="twitter:description" content="Traffic encryption that keeps local banks connected directly, filters up to 95% of ads, and runs from a clean Telegram bot dashboard. 3-day free trial.">
+    <meta name="twitter:description" content="Traffic encryption that keeps local banks connected directly, filters up to 94% of ads, and runs from a clean Telegram bot dashboard. 3-day free trial.">
     <meta name="twitter:image" content="https://cybercrab.cc/img/og-card.jpg">
     <meta name="twitter:image:alt" content="CyberCrab — encrypted network connection, smart routing, and ad filtering">
     <script type="application/ld+json">
@@ -64,7 +64,7 @@
           "url": "https://cybercrab.cc/index_en.html",
           "name": "CyberCrab",
           "inLanguage": "en-US",
-          "description": "Encrypted network protection with smart routing and up to 95% ad filtering for all devices and Smart TV.",
+          "description": "Encrypted network protection with smart routing and up to 94% ad filtering for all devices and Smart TV.",
           "publisher": {
             "@id": "https://cybercrab.cc/#organization"
           }
@@ -92,10 +92,10 @@
             },
             {
               "@type": "Question",
-              "name": "How does the up to 95% ad filtering work on Premium and VIP?",
+              "name": "How does the up to 94% ad filtering work on Premium and VIP?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Ad domains and tracking endpoints are filtered at the server level combined with built-in routing rules. That means ads are blocked system-wide across browsers, mobile apps, and Smart TV / Android TV without installing separate ad-blocker extensions."
+                "text": "Ad domains and tracking endpoints are filtered at the server level combined with built-in routing rules. That means ads are blocked system-wide across browsers, mobile apps, and Smart TV / Android TV without installing separate ad-blocker extensions. An independent test on d3ward.com/adblock confirms 94% ad and tracker blocking (127 out of 135)."
               }
             },
             {
@@ -1207,7 +1207,7 @@
             transition: border-color 0.2s ease;
         }
         .faq-card[open] { border-color: rgba(56, 189, 248, 0.45); }
-        .faq-card summary {
+        .faq-card > summary {
             padding: 18px 20px;
             cursor: pointer;
             list-style: none;
@@ -1220,8 +1220,8 @@
             color: var(--text-main);
             transition: background-color 0.2s ease, color 0.2s ease;
         }
-        .faq-card summary::-webkit-details-marker { display: none; }
-        .faq-card summary:hover { background: rgba(255, 255, 255, 0.02); color: var(--accent); }
+        .faq-card > summary::-webkit-details-marker { display: none; }
+        .faq-card > summary:hover { background: rgba(255, 255, 255, 0.02); color: var(--accent); }
         .faq-chevron {
             width: 20px;
             height: 20px;
@@ -1229,7 +1229,7 @@
             flex-shrink: 0;
             transition: transform 0.22s ease;
         }
-        .faq-card[open] .faq-chevron { transform: rotate(180deg); }
+        .faq-card[open] > summary .faq-chevron { transform: rotate(180deg); }
         .faq-body {
             padding: 0 20px 18px;
             font-size: 0.92rem;
@@ -1238,6 +1238,72 @@
         }
         .faq-body a { color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px dashed rgba(56, 189, 248, 0.6); }
         .faq-body a:hover { color: #7dd3fc; }
+        .adblock-proof {
+            margin-top: 12px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.2s ease;
+        }
+        .adblock-proof[open] { border-color: rgba(2, 199, 169, 0.45); }
+        .adblock-proof > summary {
+            padding: 10px 14px;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.02);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .adblock-proof > summary::-webkit-details-marker { display: none; }
+        .adblock-proof > summary:hover { background: rgba(2, 199, 169, 0.08); color: #5eead4; }
+        .adblock-proof-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+        .adblock-proof-icon {
+            width: 16px;
+            height: 16px;
+            color: #02c7a9;
+            flex-shrink: 0;
+        }
+        .adblock-proof-chevron {
+            width: 16px;
+            height: 16px;
+            color: #5eead4;
+            flex-shrink: 0;
+            transition: transform 0.22s ease;
+        }
+        .adblock-proof[open] > summary .adblock-proof-chevron { transform: rotate(180deg); }
+        .adblock-proof-body {
+            padding: 14px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .adblock-proof-img {
+            display: block;
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        .adblock-proof-caption {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
 
         /* ================= Support ================= */
         .support-section {
@@ -1511,7 +1577,7 @@
                             <span class="lane-title">Ad networks &amp; trackers</span>
                             <span class="lane-desc">Browsers, mobile apps &amp; Smart TV (Premium / VIP)</span>
                         </div>
-                        <span class="lane-badge badge-adblock">Up to 95% filtering</span>
+                        <span class="lane-badge badge-adblock">Up to 94% filtering</span>
                     </div>
                 </div>
 
@@ -1554,8 +1620,12 @@
                     <div class="feature-icon feature-icon-teal" aria-hidden="true">
                         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
                     </div>
-                    <h3>Blocks up to 95% of ads and trackers</h3>
+                    <h3>Blocks up to 94% of ads and trackers</h3>
                     <p>On Premium and VIP plans, server-side filtering and built-in routing rules strip banners and trackers across browsers, mobile apps, and Smart&nbsp;TV without extra extensions.</p>
+                    <a href="https://d3ward.com/adblock" target="_blank" rel="noopener noreferrer" class="feature-inline-link">
+                        <span>d3ward.com/adblock test: 94% (127/135)</span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    </a>
                 </article>
 
                 <article class="feature-card">
@@ -1701,7 +1771,7 @@
                         </li>
                         <li>
                             <svg aria-hidden="true" class="check-icon-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/><path d="M9 12l2 2l4 -4"/></svg>
-                            <span><strong>Blocks ads &amp; trackers</strong> <span class="plan-pill plan-pill-teal">up to 95%</span> across apps and Smart&nbsp;TV</span>
+                            <span><strong>Blocks ads &amp; trackers</strong> <span class="plan-pill plan-pill-teal">up to 94%</span> across apps and Smart&nbsp;TV</span>
                         </li>
                         <li>
                             <svg aria-hidden="true" class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1743,7 +1813,7 @@
                         </li>
                         <li>
                             <svg aria-hidden="true" class="check-icon-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/><path d="M9 12l2 2l4 -4"/></svg>
-                            <span><strong>Blocks ads</strong> <span class="plan-pill plan-pill-teal">up to 95%</span> on all devices</span>
+                            <span><strong>Blocks ads</strong> <span class="plan-pill plan-pill-teal">up to 94%</span> on all devices</span>
                         </li>
                         <li class="plan-feature-vip">
                             <svg aria-hidden="true" class="check-icon-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -1931,13 +2001,26 @@
                     </div>
                 </details>
 
-                <details class="faq-card">
+                <details class="faq-card" id="faq-adblock">
                     <summary>
-                        <span>How does the up to 95% ad filtering work on Premium and VIP?</span>
+                        <span>How does the up to 94% ad filtering work on Premium and VIP?</span>
                         <svg aria-hidden="true" class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                     </summary>
                     <div class="faq-body">
-                        Ad domains and tracking endpoints are filtered at the server level combined with built-in routing rules. That means ads are blocked system-wide across browsers, mobile apps, and Smart&nbsp;TV / Android&nbsp;TV without installing separate ad-blocker extensions.
+                        <p>Ad domains and tracking endpoints are filtered at the server level combined with built-in routing rules. That means ads are blocked system-wide across browsers, mobile apps, and Smart&nbsp;TV / Android&nbsp;TV without installing separate ad-blocker extensions. An independent test on <a href="https://d3ward.com/adblock" target="_blank" rel="noopener noreferrer">d3ward.com/adblock</a> confirms 94% ad and tracker blocking (127 out of 135).</p>
+                        <details class="adblock-proof">
+                            <summary>
+                                <span class="adblock-proof-label">
+                                    <svg aria-hidden="true" class="adblock-proof-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                    <span>Show test screenshot (94%, 127/135)</span>
+                                </span>
+                                <svg aria-hidden="true" class="adblock-proof-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                            </summary>
+                            <div class="adblock-proof-body">
+                                <img src="img/adblock_d3ward_94.webp" alt="Independent ad filtering test result on d3ward.com/adblock: 94% blocked (127 out of 135)" width="720" height="1448" loading="lazy" decoding="async" class="adblock-proof-img">
+                                <span class="adblock-proof-caption">Test result on <a href="https://d3ward.com/adblock" target="_blank" rel="noopener noreferrer">d3ward.com/adblock</a>: 127 blocked of 135 (94%)</span>
+                            </div>
+                        </details>
                     </div>
                 </details>
 

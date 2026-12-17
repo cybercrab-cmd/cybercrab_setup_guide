@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#0f172a">
     <meta http-equiv="content-language" content="ru">
     <title>CyberCrab V&ZeroWidthSpace;Р&ZeroWidthSpace;N — Умная маршрутизация и фильтрация рекламы</title>
-    <meta name="description" content="Быстрый V&#8203;Р&#8203;N для всех устройств и Smart TV: банки работают напрямую, фильтрация рекламы до 95%, тест 1 час на сайте и 3 дня бесплатно в Telegram.">
+    <meta name="description" content="Быстрый V&#8203;Р&#8203;N для всех устройств и Smart TV: банки работают напрямую, фильтрация рекламы до 94%, тест 1 час на сайте и 3 дня бесплатно в Telegram.">
     <link rel="icon" href="favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" href="favicon-48x48.png" sizes="48x48">
     <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96">
@@ -21,7 +21,7 @@
     <meta property="og:locale" content="ru_RU">
     <meta property="og:locale:alternate" content="en_US">
     <meta property="og:title" content="CyberCrab V&#8203;Р&#8203;N — Умная маршрутизация и защита на всех устройствах">
-    <meta property="og:description" content="Шифрование трафика без отключения российских банков и Госуслуг, фильтрация рекламы до 95% и управление подпиской в Telegram-боте. 3 дня бесплатно.">
+    <meta property="og:description" content="Шифрование трафика без отключения российских банков и Госуслуг, фильтрация рекламы до 94% и управление подпиской в Telegram-боте. 3 дня бесплатно.">
     <meta property="og:url" content="https://cybercrab.cc/">
     <meta property="og:image" content="https://cybercrab.cc/img/og-card.jpg">
     <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
     <meta property="og:image:alt" content="CyberCrab — защищённое сетевое соединение, умная маршрутизация и фильтрация рекламы">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="CyberCrab V&#8203;Р&#8203;N — Умная маршрутизация и защита на всех устройствах">
-    <meta name="twitter:description" content="Шифрование трафика без отключения российских банков и Госуслуг, фильтрация рекламы до 95% и управление подпиской в Telegram-боте. 3 дня бесплатно.">
+    <meta name="twitter:description" content="Шифрование трафика без отключения российских банков и Госуслуг, фильтрация рекламы до 94% и управление подпиской в Telegram-боте. 3 дня бесплатно.">
     <meta name="twitter:image" content="https://cybercrab.cc/img/og-card.jpg">
     <meta name="twitter:image:alt" content="CyberCrab — защищённое сетевое соединение, умная маршрутизация и фильтрация рекламы">
     <script type="application/ld+json">
@@ -64,7 +64,7 @@
           "url": "https://cybercrab.cc/",
           "name": "CyberCrab",
           "inLanguage": "ru-RU",
-          "description": "Защищённое сетевое соединение с умной маршрутизацией и фильтрацией рекламы до 95% для всех устройств и Smart TV.",
+          "description": "Защищённое сетевое соединение с умной маршрутизацией и фильтрацией рекламы до 94% для всех устройств и Smart TV.",
           "publisher": {
             "@id": "https://cybercrab.cc/#organization"
           }
@@ -92,10 +92,10 @@
             },
             {
               "@type": "Question",
-              "name": "Как работает блокировка рекламы до 95% на тарифах Premium и VIP?",
+              "name": "Как работает блокировка рекламы до 94% на тарифах Premium и VIP?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Фильтрация рекламных сетей и трекеров выполняется на стороне сервера в связке с правилами маршрутизации. За счёт этого реклама отсекается не только в браузере, но и внутри мобильных приложений, игр и на телевизорах со Smart TV / Android TV без установки дополнительных блокировщиков."
+                "text": "Фильтрация рекламных сетей и трекеров выполняется на стороне сервера в связке с правилами маршрутизации. За счёт этого реклама отсекается не только в браузере, но и внутри мобильных приложений, игр и на телевизорах со Smart TV / Android TV без установки дополнительных блокировщиков. Независимый тест d3ward.com/adblock подтверждает блокировку 94% рекламных и трекинговых доменов (127 из 135)."
               }
             },
             {
@@ -1202,7 +1202,7 @@
             transition: border-color 0.2s ease;
         }
         .faq-card[open] { border-color: rgba(56, 189, 248, 0.45); }
-        .faq-card summary {
+        .faq-card > summary {
             padding: 18px 20px;
             cursor: pointer;
             list-style: none;
@@ -1215,8 +1215,8 @@
             color: var(--text-main);
             transition: background-color 0.2s ease, color 0.2s ease;
         }
-        .faq-card summary::-webkit-details-marker { display: none; }
-        .faq-card summary:hover { background: rgba(255, 255, 255, 0.02); color: var(--accent); }
+        .faq-card > summary::-webkit-details-marker { display: none; }
+        .faq-card > summary:hover { background: rgba(255, 255, 255, 0.02); color: var(--accent); }
         .faq-chevron {
             width: 20px;
             height: 20px;
@@ -1224,7 +1224,7 @@
             flex-shrink: 0;
             transition: transform 0.22s ease;
         }
-        .faq-card[open] .faq-chevron { transform: rotate(180deg); }
+        .faq-card[open] > summary .faq-chevron { transform: rotate(180deg); }
         .faq-body {
             padding: 0 20px 18px;
             font-size: 0.92rem;
@@ -1233,6 +1233,72 @@
         }
         .faq-body a { color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px dashed rgba(56, 189, 248, 0.6); }
         .faq-body a:hover { color: #7dd3fc; }
+        .adblock-proof {
+            margin-top: 12px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.2s ease;
+        }
+        .adblock-proof[open] { border-color: rgba(2, 199, 169, 0.45); }
+        .adblock-proof > summary {
+            padding: 10px 14px;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.02);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .adblock-proof > summary::-webkit-details-marker { display: none; }
+        .adblock-proof > summary:hover { background: rgba(2, 199, 169, 0.08); color: #5eead4; }
+        .adblock-proof-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+        .adblock-proof-icon {
+            width: 16px;
+            height: 16px;
+            color: #02c7a9;
+            flex-shrink: 0;
+        }
+        .adblock-proof-chevron {
+            width: 16px;
+            height: 16px;
+            color: #5eead4;
+            flex-shrink: 0;
+            transition: transform 0.22s ease;
+        }
+        .adblock-proof[open] > summary .adblock-proof-chevron { transform: rotate(180deg); }
+        .adblock-proof-body {
+            padding: 14px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .adblock-proof-img {
+            display: block;
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        .adblock-proof-caption {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
 
         /* ================= Поддержка ================= */
         .support-section {
@@ -1506,7 +1572,7 @@
                             <span class="lane-title">Рекламные сети и трекеры</span>
                             <span class="lane-desc">Браузеры, приложения и Smart TV (Premium / VIP)</span>
                         </div>
-                        <span class="lane-badge badge-adblock">Фильтрация до 95%</span>
+                        <span class="lane-badge badge-adblock">Фильтрация до 94%</span>
                     </div>
                 </div>
 
@@ -1549,8 +1615,12 @@
                     <div class="feature-icon feature-icon-teal" aria-hidden="true">
                         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
                     </div>
-                    <h3>Блокировка рекламы и трекеров до 95%</h3>
+                    <h3>Блокировка рекламы и трекеров до 94%</h3>
                     <p>На тарифах Premium и VIP серверная фильтрация и встроенные правила очищают страницы и видео от навязчивых баннеров в браузерах, приложениях и на Smart&nbsp;TV без сторонних расширений.</p>
+                    <a href="https://d3ward.com/adblock" target="_blank" rel="noopener noreferrer" class="feature-inline-link">
+                        <span>Тест d3ward.com/adblock: 94% (127/135)</span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    </a>
                 </article>
 
                 <article class="feature-card">
@@ -1695,7 +1765,7 @@
                         </li>
                         <li>
                             <svg aria-hidden="true" class="check-icon-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/><path d="M9 12l2 2l4 -4"/></svg>
-                            <span><strong>Блокировка рекламы</strong> <span class="plan-pill plan-pill-teal">до 95%</span> во всех приложениях и на Smart&nbsp;TV</span>
+                            <span><strong>Блокировка рекламы</strong> <span class="plan-pill plan-pill-teal">до 94%</span> во всех приложениях и на Smart&nbsp;TV</span>
                         </li>
                         <li>
                             <svg aria-hidden="true" class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1737,7 +1807,7 @@
                         </li>
                         <li>
                             <svg aria-hidden="true" class="check-icon-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/><path d="M9 12l2 2l4 -4"/></svg>
-                            <span><strong>Блокировка рекламы</strong> <span class="plan-pill plan-pill-teal">до 95%</span> на всех устройствах</span>
+                            <span><strong>Блокировка рекламы</strong> <span class="plan-pill plan-pill-teal">до 94%</span> на всех устройствах</span>
                         </li>
                         <li class="plan-feature-vip">
                             <svg aria-hidden="true" class="check-icon-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -1925,13 +1995,26 @@
                     </div>
                 </details>
 
-                <details class="faq-card">
+                <details class="faq-card" id="faq-adblock">
                     <summary>
-                        <span>Как работает блокировка рекламы до 95% на тарифах Premium и VIP?</span>
+                        <span>Как работает блокировка рекламы до 94% на тарифах Premium и VIP?</span>
                         <svg aria-hidden="true" class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                     </summary>
                     <div class="faq-body">
-                        Фильтрация рекламных сетей и трекеров выполняется на стороне сервера в связке с правилами маршрутизации. За счёт этого реклама отсекается не только в браузере, но и внутри мобильных приложений, игр и на телевизорах со Smart&nbsp;TV / Android&nbsp;TV без установки дополнительных блокировщиков.
+                        <p>Фильтрация рекламных сетей и трекеров выполняется на стороне сервера в связке с правилами маршрутизации. За счёт этого реклама отсекается не только в браузере, но и внутри мобильных приложений, игр и на телевизорах со Smart&nbsp;TV / Android&nbsp;TV без установки дополнительных блокировщиков. Независимый тест <a href="https://d3ward.com/adblock" target="_blank" rel="noopener noreferrer">d3ward.com/adblock</a> подтверждает блокировку 94% рекламных и трекинговых доменов (127 из 135).</p>
+                        <details class="adblock-proof">
+                            <summary>
+                                <span class="adblock-proof-label">
+                                    <svg aria-hidden="true" class="adblock-proof-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                    <span>Показать скриншот теста (94%, 127/135)</span>
+                                </span>
+                                <svg aria-hidden="true" class="adblock-proof-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                            </summary>
+                            <div class="adblock-proof-body">
+                                <img src="img/adblock_d3ward_94.webp" alt="Результат независимого теста фильтрации рекламы d3ward.com/adblock: заблокировано 94% (127 из 135)" width="720" height="1448" loading="lazy" decoding="async" class="adblock-proof-img">
+                                <span class="adblock-proof-caption">Результат проверки на <a href="https://d3ward.com/adblock" target="_blank" rel="noopener noreferrer">d3ward.com/adblock</a>: 127 blocked из 135 (94%)</span>
+                            </div>
+                        </details>
                     </div>
                 </details>
 
