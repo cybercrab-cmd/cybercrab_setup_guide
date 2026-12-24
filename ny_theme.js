@@ -79,50 +79,62 @@
 
     function buildIciclePath(x, yTop, w, len) {
         var hw = w / 2;
-        var tipX = x + hw * 0.08;
-        return 'M' + (x - hw).toFixed(1) + ' ' + yTop.toFixed(1) +
-            ' C' + (x - hw * 0.65).toFixed(1) + ' ' + (yTop + len * 0.42).toFixed(1) + ', ' +
-            (tipX - 0.9).toFixed(1) + ' ' + (yTop + len * 0.85).toFixed(1) + ', ' +
-            tipX.toFixed(1) + ' ' + (yTop + len).toFixed(1) +
-            ' C' + (tipX + 0.9).toFixed(1) + ' ' + (yTop + len * 0.85).toFixed(1) + ', ' +
-            (x + hw * 0.65).toFixed(1) + ' ' + (yTop + len * 0.42).toFixed(1) + ', ' +
-            (x + hw).toFixed(1) + ' ' + yTop.toFixed(1) + ' Z';
+        var br = Math.max(1.8, hw * 0.72); // soft rounded bulb at the bottom
+        var tipY = yTop + len;
+        return 'M' + (x - hw - br * 0.55).toFixed(1) + ' ' + yTop.toFixed(1) +
+            ' C' + (x - hw * 0.85).toFixed(1) + ' ' + (yTop + len * 0.16).toFixed(1) + ', ' +
+            (x - br).toFixed(1) + ' ' + (tipY - br * 2.0).toFixed(1) + ', ' +
+            (x - br).toFixed(1) + ' ' + (tipY - br).toFixed(1) +
+            ' A' + br.toFixed(1) + ' ' + br.toFixed(1) + ' 0 0 0 ' +
+            (x + br).toFixed(1) + ' ' + (tipY - br).toFixed(1) +
+            ' C' + (x + br).toFixed(1) + ' ' + (tipY - br * 2.0).toFixed(1) + ', ' +
+            (x + hw * 0.85).toFixed(1) + ' ' + (yTop + len * 0.16).toFixed(1) + ', ' +
+            (x + hw + br * 0.55).toFixed(1) + ' ' + yTop.toFixed(1) + ' Z';
     }
 
     function buildBaseDefs(svg, prefix) {
         var defs = makeEl('defs', {});
-        // Main snow body: bright white top -> soft frost -> cool icy blue underside
-        addLinearGrad(defs, prefix + '-body', [
-            { offset: '0%', 'stop-color': '#ffffff', 'stop-opacity': '0.99' },
-            { offset: '55%', 'stop-color': '#f0f9ff', 'stop-opacity': '0.97' },
-            { offset: '86%', 'stop-color': '#bae6fd', 'stop-opacity': '0.96' },
-            { offset: '100%', 'stop-color': '#7dd3fc', 'stop-opacity': '0.92' }
+        // Layer 1 (underside shadow lip): richer glacial blue for unmistakable 3D depth
+        addLinearGrad(defs, prefix + '-lip', [
+            { offset: '0%', 'stop-color': '#a6e0fa', 'stop-opacity': '0.99' },
+            { offset: '56%', 'stop-color': '#6dc2ee', 'stop-opacity': '0.98' },
+            { offset: '100%', 'stop-color': '#4aa3db', 'stop-opacity': '0.96' }
         ]);
-        // Underside shadow fold (cartoony volume like reference images)
-        addLinearGrad(defs, prefix + '-shade', [
-            { offset: '0%', 'stop-color': '#bae6fd', 'stop-opacity': '0.0' },
-            { offset: '40%', 'stop-color': '#93c5fd', 'stop-opacity': '0.52' },
-            { offset: '100%', 'stop-color': '#60a5fa', 'stop-opacity': '0.72' }
+        // Layer 2 (main frost body): cool curved shading between shadow lip and sunlit top
+        addLinearGrad(defs, prefix + '-mid', [
+            { offset: '0%', 'stop-color': '#eefaff', 'stop-opacity': '1' },
+            { offset: '58%', 'stop-color': '#cbecfe', 'stop-opacity': '0.99' },
+            { offset: '100%', 'stop-color': '#9edaf7', 'stop-opacity': '0.98' }
         ]);
-        // Crisp pure-white top pillow highlight
-        addLinearGrad(defs, prefix + '-puff', [
+        // Layer 3 (upper pillow): crisp bright pure snow-white
+        addLinearGrad(defs, prefix + '-top', [
             { offset: '0%', 'stop-color': '#ffffff', 'stop-opacity': '1' },
-            { offset: '70%', 'stop-color': '#f8fafc', 'stop-opacity': '0.92' },
-            { offset: '100%', 'stop-color': '#e0f2fe', 'stop-opacity': '0.15' }
-        ]);
-        // Translucent icy-glass icicle gradient
-        addLinearGrad(defs, prefix + '-ice', [
-            { offset: '0%', 'stop-color': '#e0f2fe', 'stop-opacity': '0.95' },
-            { offset: '52%', 'stop-color': '#bae6fd', 'stop-opacity': '0.86' },
-            { offset: '100%', 'stop-color': '#7dd3fc', 'stop-opacity': '0.72' }
+            { offset: '70%', 'stop-color': '#f5fcff', 'stop-opacity': '0.99' },
+            { offset: '100%', 'stop-color': '#dcf3fe', 'stop-opacity': '0.18' }
         ]);
         svg.appendChild(defs);
+    }
+
+    function buildWavePath(pts, baseY, offsetY, ctrlPull) {
+        var s = '';
+        var pull = ctrlPull || 0;
+        for (var i = 1; i < pts.length; i++) {
+            var px = pts[i - 1][0];
+            var py = baseY + pts[i - 1][1] + offsetY;
+            var cx = pts[i][0];
+            var cy = baseY + pts[i][1] + offsetY;
+            var mx = (px + cx) / 2;
+            s += ' C' + mx.toFixed(1) + ' ' + (py + pull).toFixed(1) + ', ' +
+                mx.toFixed(1) + ' ' + (cy + pull).toFixed(1) + ', ' +
+                cx.toFixed(1) + ' ' + cy.toFixed(1);
+        }
+        return s;
     }
 
     function createPillSnowSvg(btnW, isMobile) {
         var padX = isMobile ? 2 : 3;
         var w = Math.max(96, Math.round(btnW) + padX * 2);
-        var h = isMobile ? 28 : 30;
+        var h = isMobile ? 24 : 26;
         var prefix = 'ny-snow-btn';
 
         var svg = makeEl('svg', {
@@ -135,108 +147,76 @@
         });
         buildBaseDefs(svg, prefix);
 
-        var r = 19; // matches pill curve visually inside ~40px tall button
         var lx = 2;
         var rx = w - 2;
-        var topY = isMobile ? 9 : 10;
+        var tb = isMobile ? 10 : 11;
 
-        // Subtle icicles along left-shoulder and right edge (away from center icon/label)
-        var icicles = isMobile
-            ? [
-                { x: 11, y: 12.6, w: 3.2, len: 5.2 },
-                { x: w - 15, y: 12.4, w: 3.6, len: 7.5 }
-            ]
-            : [
-                { x: 11, y: 12.6, w: 3.4, len: 6.4 },
-                { x: w - 16, y: 12.6, w: 4.0, len: 9.2 },
-                { x: w - 26, y: 11.8, w: 2.9, len: 5.8 }
-            ];
+        var topPts = [
+            [lx + 15, -2.2],
+            [w * 0.28, -7.8],
+            [w * 0.56, -5.6],
+            [w * 0.78, -6.4],
+            [rx - 13, -2.0]
+        ];
+        // Broad, gentle asymmetric underside (fuller left shoulder, tucked right)
+        var botPts = [
+            [rx - 12, 3.6],
+            [w * 0.68, 2.8],
+            [w * 0.44, 4.8],
+            [w * 0.24, 3.0],
+            [lx + 13, 5.0]
+        ];
 
-        for (var i = 0; i < icicles.length; i++) {
-            var ic = icicles[i];
-            svg.appendChild(makeEl('path', {
-                d: buildIciclePath(ic.x, ic.y, ic.w, ic.len),
-                fill: 'url(#' + prefix + '-ice)',
-                stroke: 'rgba(186, 230, 253, 0.55)',
-                'stroke-width': '0.5'
-            }));
-            svg.appendChild(makeEl('line', {
-                x1: (ic.x - 0.5).toFixed(1),
-                y1: (ic.y + 1.2).toFixed(1),
-                x2: (ic.x - 0.1).toFixed(1),
-                y2: (ic.y + ic.len * 0.62).toFixed(1),
-                stroke: 'rgba(255, 255, 255, 0.85)',
-                'stroke-width': '0.8',
-                'stroke-linecap': 'round'
-            }));
-        }
+        var d = 'M' + (lx + 3.2).toFixed(1) + ' ' + (tb + 10.6).toFixed(1) +
+            ' C' + (lx - 1.2).toFixed(1) + ' ' + (tb + 7.2).toFixed(1) + ', ' +
+            (lx + 1.8).toFixed(1) + ' ' + (tb - 1.2).toFixed(1) + ', ' +
+            topPts[0][0].toFixed(1) + ' ' + (tb + topPts[0][1]).toFixed(1) +
+            buildWavePath(topPts, tb, 0, 0) +
+            ' C' + (rx - 1.8).toFixed(1) + ' ' + (tb - 1.0).toFixed(1) + ', ' +
+            (rx + 1.0).toFixed(1) + ' ' + (tb + 4.8).toFixed(1) + ', ' +
+            (rx - 2.6).toFixed(1) + ' ' + (tb + 7.6).toFixed(1) +
+            ' C' + (rx - 5.2).toFixed(1) + ' ' + (tb + 9.2).toFixed(1) + ', ' +
+            (rx - 8.2).toFixed(1) + ' ' + (tb + 4.2).toFixed(1) + ', ' +
+            botPts[0][0].toFixed(1) + ' ' + (tb + botPts[0][1]).toFixed(1) +
+            buildWavePath(botPts, tb, 0, 0) +
+            ' C' + (lx + 8.6).toFixed(1) + ' ' + (tb + 6.2).toFixed(1) + ', ' +
+            (lx + 6.4).toFixed(1) + ' ' + (tb + 12.2).toFixed(1) + ', ' +
+            (lx + 3.2).toFixed(1) + ' ' + (tb + 10.6).toFixed(1) + ' Z';
 
-        // Main fluffy snow cap wrapping around BOTH rounded pill shoulders
-        var p1 = w * 0.24;
-        var p2 = w * 0.48;
-        var p3 = w * 0.74;
-        var bodyD =
-            'M' + lx + ' ' + (topY + 11.5) +
-            ' C' + (lx - 1.5) + ' ' + (topY + 4.5) + ', ' + (lx + 5.5) + ' ' + (topY - 2.5) + ', ' + (lx + r) + ' ' + (topY - 2.8) +
-            ' C' + p1.toFixed(1) + ' ' + (topY - 8.2) + ', ' + (p2 - 12).toFixed(1) + ' ' + (topY - 3.6) + ', ' + p2.toFixed(1) + ' ' + (topY - 5.2) +
-            ' C' + (p2 + 16).toFixed(1) + ' ' + (topY - 8.8) + ', ' + (p3 - 10).toFixed(1) + ' ' + (topY - 4.2) + ', ' + p3.toFixed(1) + ' ' + (topY - 4.8) +
-            ' C' + (rx - r * 0.9).toFixed(1) + ' ' + (topY - 5.5) + ', ' + (rx + 1.5) + ' ' + (topY + 1.5) + ', ' + rx + ' ' + (topY + 10.5) +
-            ' C' + (rx - 2) + ' ' + (topY + 13.5) + ', ' + (rx - 5) + ' ' + (topY + 11.2) + ', ' + (rx - 8.5) + ' ' + (topY + 6.8) +
-            ' C' + (rx - 14) + ' ' + (topY + 2.8) + ', ' + (p3 + 12).toFixed(1) + ' ' + (topY + 4.5) + ', ' + p3.toFixed(1) + ' ' + (topY + 3.2) +
-            ' C' + (p2 + 14).toFixed(1) + ' ' + (topY + 1.8) + ', ' + (p2 + 2).toFixed(1) + ' ' + (topY + 5.2) + ', ' + (p2 - 10).toFixed(1) + ' ' + (topY + 3.2) +
-            ' C' + (p1 + 10).toFixed(1) + ' ' + (topY + 1.8) + ', ' + (lx + r + 2) + ' ' + (topY + 4.4) + ', ' + (lx + 10) + ' ' + (topY + 6.2) +
-            ' C' + (lx + 5.5) + ' ' + (topY + 8.6) + ', ' + (lx + 3.5) + ' ' + (topY + 14) + ', ' + lx + ' ' + (topY + 11.5) + ' Z';
-
-        // Main fluffy snow body wrapped cleanly with clipPath so shading/puffs never poke outside
         var clipId = prefix + '-clip';
         var clipPath = makeEl('clipPath', { id: clipId });
-        clipPath.appendChild(makeEl('path', { d: bodyD }));
+        clipPath.appendChild(makeEl('path', { d: d }));
         svg.querySelector('defs').appendChild(clipPath);
 
-        svg.appendChild(makeEl('path', {
-            d: bodyD,
-            fill: 'url(#' + prefix + '-body)'
-        }));
+        svg.appendChild(makeEl('path', { d: d, fill: 'url(#' + prefix + '-lip)' }));
 
         var inner = makeEl('g', { 'clip-path': 'url(#' + clipId + ')' });
 
-        // Soft icy-blue underside fold hugging the bottom rim of the snow
-        var shadeD =
-            'M' + (lx + 2) + ' ' + (topY + 10.5) +
-            ' C' + (lx + 5.5) + ' ' + (topY + 7.4) + ', ' + (lx + 9.5) + ' ' + (topY + 3.4) + ', ' + (lx + 18) + ' ' + (topY + 1.8) +
-            ' C' + (p1 + 8).toFixed(1) + ' ' + (topY + 0.8) + ', ' + (p2 - 10).toFixed(1) + ' ' + (topY + 3.0) + ', ' + (p2 + 4).toFixed(1) + ' ' + (topY + 1.8) +
-            ' C' + (p3 - 10).toFixed(1) + ' ' + (topY + 0.5) + ', ' + (rx - 18) + ' ' + (topY + 1.4) + ', ' + (rx - 9) + ' ' + (topY + 4.6) +
-            ' C' + (rx - 5) + ' ' + (topY + 6.2) + ', ' + (rx - 3) + ' ' + (topY + 9.8) + ', ' + (rx - 1) + ' ' + (topY + 10.2) +
-            ' C' + (rx - 3) + ' ' + (topY + 12.6) + ', ' + (rx - 5.5) + ' ' + (topY + 10.6) + ', ' + (rx - 8.5) + ' ' + (topY + 6.8) +
-            ' C' + (rx - 14) + ' ' + (topY + 2.8) + ', ' + (p3 + 12).toFixed(1) + ' ' + (topY + 4.5) + ', ' + p3.toFixed(1) + ' ' + (topY + 3.2) +
-            ' C' + (p2 + 14).toFixed(1) + ' ' + (topY + 1.8) + ', ' + (p2 + 2).toFixed(1) + ' ' + (topY + 5.2) + ', ' + (p2 - 10).toFixed(1) + ' ' + (topY + 3.2) +
-            ' C' + (p1 + 10).toFixed(1) + ' ' + (topY + 1.8) + ', ' + (lx + r + 2) + ' ' + (topY + 4.4) + ', ' + (lx + 10) + ' ' + (topY + 6.2) +
-            ' C' + (lx + 5.5) + ' ' + (topY + 8.6) + ', ' + (lx + 3.5) + ' ' + (topY + 13.4) + ', ' + (lx + 2) + ' ' + (topY + 10.5) + ' Z';
+        var midD = 'M' + (lx - 2) + ' ' + (tb + 6.0) +
+            ' L' + (lx - 2) + ' ' + (tb - 14) +
+            ' L' + (rx + 2) + ' ' + (tb - 14) +
+            ' L' + (rx + 2) + ' ' + (tb + 4.4) +
+            ' L' + botPts[0][0].toFixed(1) + ' ' + (tb + botPts[0][1] - 3.4).toFixed(1) +
+            buildWavePath(botPts, tb, -3.4, 0) +
+            ' L' + (lx - 2) + ' ' + (tb + 6.0) + ' Z';
+        inner.appendChild(makeEl('path', { d: midD, fill: 'url(#' + prefix + '-mid)' }));
 
-        inner.appendChild(makeEl('path', {
-            d: shadeD,
-            fill: 'url(#' + prefix + '-shade)'
-        }));
+        var topD = 'M' + (lx + 2) + ' ' + (tb + 1.0) +
+            ' L' + (lx + 2) + ' ' + (tb - 14) +
+            ' L' + (rx - 2) + ' ' + (tb - 14) +
+            ' L' + (rx - 2) + ' ' + (tb + 0.6) +
+            ' C' + (w * 0.72).toFixed(1) + ' ' + (tb - 3.2).toFixed(1) + ', ' +
+            (w * 0.48).toFixed(1) + ' ' + (tb - 1.2).toFixed(1) + ', ' +
+            (w * 0.25).toFixed(1) + ' ' + (tb - 3.0).toFixed(1) +
+            ' C' + (lx + 14) + ' ' + (tb - 0.8) + ', ' + (lx + 6) + ' ' + (tb + 0.6) + ', ' +
+            (lx + 2) + ' ' + (tb + 1.0) + ' Z';
+        inner.appendChild(makeEl('path', { d: topD, fill: 'url(#' + prefix + '-top)' }));
 
-        // Pure-white fluffy upper pillow highlights
-        var puffD =
-            'M' + (lx + 10) + ' ' + (topY - 0.5) +
-            ' C' + (lx + 18) + ' ' + (topY - 6.2) + ', ' + (p1 + 4).toFixed(1) + ' ' + (topY - 7.4) + ', ' + (p2 - 14).toFixed(1) + ' ' + (topY - 3.6) +
-            ' C' + (p2 - 4).toFixed(1) + ' ' + (topY - 1.5) + ', ' + (p1 + 2).toFixed(1) + ' ' + (topY + 0.4) + ', ' + (lx + 10) + ' ' + (topY - 0.5) + ' Z ' +
-            'M' + (p2 - 4).toFixed(1) + ' ' + (topY - 2.6) +
-            ' C' + (p2 + 12).toFixed(1) + ' ' + (topY - 7.8) + ', ' + (p3 - 8).toFixed(1) + ' ' + (topY - 5.2) + ', ' + (rx - 14) + ' ' + (topY - 2.0) +
-            ' C' + (p3 + 4).toFixed(1) + ' ' + (topY + 0.6) + ', ' + (p2 + 8).toFixed(1) + ' ' + (topY + 0.2) + ', ' + (p2 - 4).toFixed(1) + ' ' + (topY - 2.6) + ' Z';
-
-        inner.appendChild(makeEl('path', {
-            d: puffD,
-            fill: 'url(#' + prefix + '-puff)'
-        }));
         svg.appendChild(inner);
-
         svg.appendChild(makeEl('path', {
-            d: bodyD,
+            d: d,
             fill: 'none',
-            stroke: 'rgba(125, 211, 252, 0.58)',
+            stroke: 'rgba(116, 206, 244, 0.56)',
             'stroke-width': '0.9',
             'stroke-linejoin': 'round'
         }));
@@ -247,68 +227,46 @@
     function createCardSnowSvg(plan, cardW, isMobile) {
         var overhang = isMobile ? 5 : 6;
         var w = Math.max(260, Math.round(cardW) + overhang * 2);
+
+        // Distinct organic corner silhouettes with wide, round marshmallow curves (NO sharp pinches!):
+        //   start:   single soft left drape + short tucked right curl
+        //   premium: double rounded left cascade + plump single right curl
+        //   vip:     long smooth single left sweep + double rounded right drape
         var variant = {
             start: {
-                h: isMobile ? 64 : 70,
-                topBase: isMobile ? 16 : 18,
-                leftDrip: isMobile ? 34 : 40,
-                rightDrip: isMobile ? 25 : 29,
-                crests: [
-                    [0.18, -7.5], [0.31, -11.5], [0.46, -6], [0.63, -3.5], [0.79, -4.5], [0.91, -2.5]
+                h: isMobile ? 62 : 68,
+                tb: isMobile ? 18 : 20,
+                left: { mode: 'single', outer: isMobile ? 27 : 32, elbowX: 14, width: 12 },
+                right: { mode: 'short', outer: isMobile ? 12 : 14 },
+                top: [
+                    [0.09, -3.5], [0.29, -11.5], [0.56, -6.8], [0.79, -5.6], [0.91, -2.6]
                 ],
-                folds: [
-                    [0.86, 5.5], [0.72, 2.5], [0.56, 6.2], [0.39, 3.8], [0.23, 9.2], [0.10, 5.8]
-                ],
-                icicles: [
-                    { x: w * 0.22, yOff: 8.2, w: 5.0, len: 12.0 },
-                    { x: w * 0.56, yOff: 5.4, w: 4.0, len: 8.5 }
-                ],
-                puffs: [
-                    [0.09, 0.40, -10.5, 4.2],
-                    [0.54, 0.85, -4.5, 3.4]
+                bot: [
+                    [0.86, 3.6], [0.68, 5.4], [0.46, 3.0], [0.26, 5.6], [0.13, 4.4]
                 ]
             },
             premium: {
-                h: isMobile ? 68 : 74,
-                topBase: isMobile ? 18 : 21,
-                leftDrip: isMobile ? 42 : 48,
-                rightDrip: isMobile ? 31 : 35,
-                crests: [
-                    [0.16, -9.0], [0.27, -6.2], [0.40, -14.0], [0.53, -10.2], [0.65, -3.5], [0.79, -1.5], [0.92, -3.2]
+                h: isMobile ? 70 : 76,
+                tb: isMobile ? 20 : 23,
+                left: { mode: 'double', outer: isMobile ? 35 : 41, inner: isMobile ? 16 : 19 },
+                right: { mode: 'single', outer: isMobile ? 23 : 27, elbowX: 13, width: 11 },
+                top: [
+                    [0.09, -4.5], [0.26, -13.2], [0.45, -15.4], [0.64, -6.2], [0.80, -2.4], [0.92, -3.4]
                 ],
-                folds: [
-                    [0.87, 4.8], [0.74, 2.2], [0.59, 6.8], [0.43, 4.5], [0.28, 9.8], [0.13, 6.2]
-                ],
-                icicles: [
-                    { x: w * 0.28, yOff: 9.0, w: 5.4, len: 14.0 },
-                    { x: w * 0.44, yOff: 4.8, w: 4.2, len: 9.2 },
-                    { x: w * 0.59, yOff: 6.4, w: 4.4, len: 10.5 }
-                ],
-                puffs: [
-                    [0.06, 0.24, -9.5, 4.6],
-                    [0.26, 0.58, -14.0, 5.2]
+                bot: [
+                    [0.85, 4.2], [0.69, 2.8], [0.53, 6.4], [0.35, 3.4], [0.19, 5.8]
                 ]
             },
             vip: {
-                h: isMobile ? 74 : 80,
-                topBase: isMobile ? 21 : 24,
-                leftDrip: isMobile ? 48 : 54,
-                rightDrip: isMobile ? 36 : 42,
-                crests: [
-                    [0.17, -10.5], [0.26, -12.5], [0.35, -7.2], [0.48, -17.0], [0.61, -8.8], [0.72, -2.0], [0.87, -2.5], [0.95, -5.5]
+                h: isMobile ? 78 : 84,
+                tb: isMobile ? 23 : 27,
+                left: { mode: 'single', outer: isMobile ? 43 : 49, elbowX: 16, width: 13 },
+                right: { mode: 'double', outer: isMobile ? 33 : 39, inner: isMobile ? 17 : 20 },
+                top: [
+                    [0.09, -5.4], [0.24, -14.2], [0.40, -11.0], [0.56, -18.2], [0.71, -4.0], [0.86, -3.2], [0.93, -4.8]
                 ],
-                folds: [
-                    [0.88, 5.2], [0.74, 2.6], [0.58, 7.6], [0.45, 5.2], [0.32, 10.2], [0.18, 6.8], [0.08, 9.6]
-                ],
-                icicles: [
-                    { x: w * 0.17, yOff: 6.8, w: 5.0, len: 12.5 },
-                    { x: w * 0.32, yOff: 9.6, w: 5.6, len: 16.0 },
-                    { x: w * 0.58, yOff: 7.0, w: 4.8, len: 12.0 }
-                ],
-                puffs: [
-                    [0.05, 0.29, -13.0, 5.2],
-                    [0.34, 0.62, -16.8, 5.8],
-                    [0.86, 0.96, -5.2, 3.6]
+                bot: [
+                    [0.81, 6.2], [0.63, 3.4], [0.45, 7.0], [0.27, 3.6], [0.14, 5.4]
                 ]
             }
         }[plan];
@@ -324,136 +282,181 @@
         });
         buildBaseDefs(svg, prefix);
 
-        var tb = variant.topBase;
+        var tb = variant.tb;
         var lx = 2.5;
         var rx = w - 2.5;
-        var lCornerEnd = overhang + 22;
-        var rCornerStart = w - overhang - 22;
 
-        // 1. Hanging icicles underneath the snow rim
-        for (var i = 0; i < variant.icicles.length; i++) {
-            var ic = variant.icicles[i];
-            var iy = tb + ic.yOff;
-            svg.appendChild(makeEl('path', {
-                d: buildIciclePath(ic.x, iy, ic.w, ic.len),
-                fill: 'url(#' + prefix + '-ice)',
-                stroke: 'rgba(125, 211, 252, 0.62)',
-                'stroke-width': '0.7'
-            }));
-            svg.appendChild(makeEl('line', {
-                x1: (ic.x - 0.6).toFixed(1),
-                y1: (iy + 1.5).toFixed(1),
-                x2: (ic.x - 0.1).toFixed(1),
-                y2: (iy + ic.len * 0.64).toFixed(1),
-                stroke: 'rgba(255, 255, 255, 0.88)',
-                'stroke-width': '1.0',
-                'stroke-linecap': 'round'
-            }));
+        var topPts = variant.top.map(function (pt) { return [w * pt[0], pt[1]]; });
+        var botPts = variant.bot.map(function (pt) { return [w * pt[0], pt[1]]; });
+        var lStart = topPts[0];
+        var rEnd = topPts[topPts.length - 1];
+        var bFirst = botPts[0];
+        var bLast = botPts[botPts.length - 1];
+
+        var lc = variant.left;
+        var rc = variant.right;
+
+        // Build left-side upward edge from bottom tip -> top-left shoulder
+        var leftUp =
+            'M' + (lx + 5.8).toFixed(1) + ' ' + (tb + lc.outer).toFixed(1) +
+            ' C' + (lx + 0.6).toFixed(1) + ' ' + (tb + lc.outer - 0.5).toFixed(1) + ', ' +
+            (lx - 0.8).toFixed(1) + ' ' + (tb + lc.outer * 0.52).toFixed(1) + ', ' +
+            (lx + 0.8).toFixed(1) + ' ' + (tb + 7).toFixed(1) +
+            ' C' + (lx + 2.4).toFixed(1) + ' ' + (tb - 3.5).toFixed(1) + ', ' +
+            (lStart[0] - 10).toFixed(1) + ' ' + (tb + lStart[1] - 0.6).toFixed(1) + ', ' +
+            lStart[0].toFixed(1) + ' ' + (tb + lStart[1]).toFixed(1);
+
+        // Build right-side downward edge from top-right shoulder -> bottom tip
+        var rightDown =
+            ' C' + (rEnd[0] + 10).toFixed(1) + ' ' + (tb + rEnd[1] - 0.6).toFixed(1) + ', ' +
+            (rx - 2.0).toFixed(1) + ' ' + (tb - 2.0).toFixed(1) + ', ' +
+            (rx - 0.4).toFixed(1) + ' ' + (tb + 8).toFixed(1) +
+            ' C' + (rx + 1.2).toFixed(1) + ' ' + (tb + rc.outer * 0.55).toFixed(1) + ', ' +
+            (rx - 0.4).toFixed(1) + ' ' + (tb + rc.outer).toFixed(1) + ', ' +
+            (rx - 5.4).toFixed(1) + ' ' + (tb + rc.outer).toFixed(1);
+
+        // Build right-side return curve (bottom tip -> bFirst) — fully rounded, zero pinches!
+        var rightReturn = '';
+        if (rc.mode === 'short') {
+            rightReturn =
+                ' C' + (rx - 10.6).toFixed(1) + ' ' + (tb + rc.outer).toFixed(1) + ', ' +
+                (rx - 14.5).toFixed(1) + ' ' + (tb + 5.2).toFixed(1) + ', ' +
+                bFirst[0].toFixed(1) + ' ' + (tb + bFirst[1]).toFixed(1);
+        } else if (rc.mode === 'single') {
+            rightReturn =
+                ' C' + (rx - 11.4).toFixed(1) + ' ' + (tb + rc.outer).toFixed(1) + ', ' +
+                (rx - rc.width).toFixed(1) + ' ' + (tb + 13).toFixed(1) + ', ' +
+                (rx - rc.elbowX - 4).toFixed(1) + ' ' + (tb + 7.2).toFixed(1) +
+                ' C' + (rx - rc.elbowX - 9).toFixed(1) + ' ' + (tb + 2.8).toFixed(1) + ', ' +
+                (bFirst[0] + 12).toFixed(1) + ' ' + (tb + bFirst[1] - 0.5).toFixed(1) + ', ' +
+                bFirst[0].toFixed(1) + ' ' + (tb + bFirst[1]).toFixed(1);
+        } else {
+            // Smooth double rounded wave (wide U-valley, no sharp V!)
+            rightReturn =
+                ' C' + (rx - 11.6).toFixed(1) + ' ' + (tb + rc.outer).toFixed(1) + ', ' +
+                (rx - 10.8).toFixed(1) + ' ' + (tb + 14).toFixed(1) + ', ' +
+                (rx - 15.8).toFixed(1) + ' ' + (tb + 11.0).toFixed(1) +
+                ' C' + (rx - 19.6).toFixed(1) + ' ' + (tb + 9.2).toFixed(1) + ', ' +
+                (rx - 20.6).toFixed(1) + ' ' + (tb + rc.inner).toFixed(1) + ', ' +
+                (rx - 26.8).toFixed(1) + ' ' + (tb + rc.inner).toFixed(1) +
+                ' C' + (rx - 33.4).toFixed(1) + ' ' + (tb + rc.inner).toFixed(1) + ', ' +
+                (bFirst[0] + 12).toFixed(1) + ' ' + (tb + bFirst[1] - 0.2).toFixed(1) + ', ' +
+                bFirst[0].toFixed(1) + ' ' + (tb + bFirst[1]).toFixed(1);
         }
 
-        // 2. Main thick snowdrift wrapping BOTH top-left & top-right rounded corners
-        var d = 'M' + (lx + 1.5) + ' ' + (tb + variant.leftDrip) +
-            ' C' + (lx - 1.5) + ' ' + (tb + variant.leftDrip - 8) + ', ' + (lx + 0.5) + ' ' + (tb + 14) + ', ' + lx + ' ' + (tb + 6) +
-            ' C' + (lx + 0.5) + ' ' + (tb - 4) + ', ' + (lx + 10) + ' ' + (tb - 7) + ', ' + lCornerEnd + ' ' + (tb - 3);
-
-        var prevX = lCornerEnd;
-        var prevY = tb - 3;
-        for (var c = 0; c < variant.crests.length; c++) {
-            var cx = w * variant.crests[c][0];
-            var cy = tb + variant.crests[c][1];
-            var mx = (prevX + cx) / 2;
-            d += ' C' + mx.toFixed(1) + ' ' + (prevY - 3.5).toFixed(1) + ', ' + mx.toFixed(1) + ' ' + (cy - 2.5).toFixed(1) + ', ' + cx.toFixed(1) + ' ' + cy.toFixed(1);
-            prevX = cx;
-            prevY = cy;
+        // Build left-side return curve (bLast -> bottom tip) — fully rounded, zero pinches!
+        var leftReturn = '';
+        if (lc.mode === 'single') {
+            leftReturn =
+                ' C' + (bLast[0] - 12).toFixed(1) + ' ' + (tb + bLast[1] - 0.6).toFixed(1) + ', ' +
+                (lx + lc.elbowX + 10).toFixed(1) + ' ' + (tb + 3.2).toFixed(1) + ', ' +
+                (lx + lc.elbowX + 4).toFixed(1) + ' ' + (tb + 8.6).toFixed(1) +
+                ' C' + (lx + lc.width + 0.5).toFixed(1) + ' ' + (tb + 14.5).toFixed(1) + ', ' +
+                (lx + 11.8).toFixed(1) + ' ' + (tb + lc.outer).toFixed(1) + ', ' +
+                (lx + 5.8).toFixed(1) + ' ' + (tb + lc.outer).toFixed(1) + ' Z';
+        } else {
+            // Smooth double rounded cascade (wide gentle U-valley!)
+            leftReturn =
+                ' C' + (bLast[0] - 12).toFixed(1) + ' ' + (tb + bLast[1] - 0.4).toFixed(1) + ', ' +
+                (lx + 34.0).toFixed(1) + ' ' + (tb + lc.inner).toFixed(1) + ', ' +
+                (lx + 27.6).toFixed(1) + ' ' + (tb + lc.inner).toFixed(1) +
+                ' C' + (lx + 21.0).toFixed(1) + ' ' + (tb + lc.inner).toFixed(1) + ', ' +
+                (lx + 20.4).toFixed(1) + ' ' + (tb + 9.2).toFixed(1) + ', ' +
+                (lx + 16.4).toFixed(1) + ' ' + (tb + 11.0).toFixed(1) +
+                ' C' + (lx + 11.6).toFixed(1) + ' ' + (tb + 13.8).toFixed(1) + ', ' +
+                (lx + 12.2).toFixed(1) + ' ' + (tb + lc.outer).toFixed(1) + ', ' +
+                (lx + 5.8).toFixed(1) + ' ' + (tb + lc.outer).toFixed(1) + ' Z';
         }
 
-        d += ' C' + (rx - 14) + ' ' + (tb - 5) + ', ' + (rx + 1) + ' ' + (tb + 1) + ', ' + rx + ' ' + (tb + 11) +
-            ' C' + (rx + 1) + ' ' + (tb + 19) + ', ' + (rx + 1) + ' ' + (tb + variant.rightDrip - 6) + ', ' + (rx - 2.2) + ' ' + (tb + variant.rightDrip) +
-            ' C' + (rx - 6.8) + ' ' + (tb + variant.rightDrip + 2.5) + ', ' + (rx - 8.2) + ' ' + (tb + variant.rightDrip - 10) + ', ' + (rx - 8.6) + ' ' + (tb + 18) +
-            ' C' + (rx - 9) + ' ' + (tb + 8) + ', ' + (rCornerStart + 10) + ' ' + (tb + 5.5) + ', ' + rCornerStart + ' ' + (tb + 5.2);
-
-        prevX = rCornerStart;
-        prevY = tb + 5.2;
-        for (var f = 0; f < variant.folds.length; f++) {
-            var fx = w * variant.folds[f][0];
-            var fy = tb + variant.folds[f][1];
-            var fmx = (prevX + fx) / 2;
-            d += ' C' + fmx.toFixed(1) + ' ' + (prevY + 2.4).toFixed(1) + ', ' + fmx.toFixed(1) + ' ' + (fy + 1.8).toFixed(1) + ', ' + fx.toFixed(1) + ' ' + fy.toFixed(1);
-            prevX = fx;
-            prevY = fy;
-        }
-
-        d += ' C' + (lx + 16) + ' ' + (tb + 7) + ', ' + (lx + 9.2) + ' ' + (tb + 12) + ', ' + (lx + 9.0) + ' ' + (tb + 22) +
-            ' C' + (lx + 8.8) + ' ' + (tb + variant.leftDrip - 8) + ', ' + (lx + 6.8) + ' ' + (tb + variant.leftDrip + 2.8) + ', ' + (lx + 1.5) + ' ' + (tb + variant.leftDrip) + ' Z';
+        var d = leftUp + buildWavePath(topPts, tb, 0, 0) + rightDown + rightReturn + buildWavePath(botPts, tb, 0, 0) + leftReturn;
 
         var clipId = prefix + '-clip';
         var clipPath = makeEl('clipPath', { id: clipId });
         clipPath.appendChild(makeEl('path', { d: d }));
         svg.querySelector('defs').appendChild(clipPath);
 
-        svg.appendChild(makeEl('path', {
-            d: d,
-            fill: 'url(#' + prefix + '-body)'
-        }));
+        // Layer 1: saturated ice-blue shadow lip
+        svg.appendChild(makeEl('path', { d: d, fill: 'url(#' + prefix + '-lip)' }));
 
         var inner = makeEl('g', { 'clip-path': 'url(#' + clipId + ')' });
 
-        // 3. Soft icy-blue underside shadow ribbon following the lower contour
-        var shadePath =
-            'M' + (lx + 3.2) + ' ' + (tb + variant.leftDrip - 4) +
-            ' C' + (lx + 6.5) + ' ' + (tb + 18) + ', ' + (lx + 9.5) + ' ' + (tb + 7) + ', ' + (lx + 24) + ' ' + (tb + 3.5);
-        for (var sf = variant.folds.length - 1; sf >= 0; sf--) {
-            shadePath += ' L' + (w * variant.folds[sf][0]).toFixed(1) + ' ' + (tb + variant.folds[sf][1] - 3.6).toFixed(1);
-        }
-        shadePath += ' L' + rCornerStart + ' ' + (tb + 1.8) +
-            ' C' + (rx - 10) + ' ' + (tb + 3.0) + ', ' + (rx - 6) + ' ' + (tb + 12) + ', ' + (rx - 4) + ' ' + (tb + variant.rightDrip - 4) +
-            ' C' + (rx - 7.5) + ' ' + (tb + variant.rightDrip - 2) + ', ' + (rx - 8.4) + ' ' + (tb + variant.rightDrip - 10) + ', ' + (rx - 8.6) + ' ' + (tb + 18) +
-            ' C' + (rx - 9) + ' ' + (tb + 8) + ', ' + (rCornerStart + 10) + ' ' + (tb + 5.5) + ', ' + rCornerStart + ' ' + (tb + 5.2);
-        prevX = rCornerStart;
-        prevY = tb + 5.2;
-        for (var f2 = 0; f2 < variant.folds.length; f2++) {
-            var fx2 = w * variant.folds[f2][0];
-            var fy2 = tb + variant.folds[f2][1];
-            var fmx2 = (prevX + fx2) / 2;
-            shadePath += ' C' + fmx2.toFixed(1) + ' ' + (prevY + 2.4).toFixed(1) + ', ' + fmx2.toFixed(1) + ' ' + (fy2 + 1.8).toFixed(1) + ', ' + fx2.toFixed(1) + ' ' + fy2.toFixed(1);
-            prevX = fx2;
-            prevY = fy2;
-        }
-        shadePath += ' C' + (lx + 16) + ' ' + (tb + 7) + ', ' + (lx + 9.2) + ' ' + (tb + 12) + ', ' + (lx + 9.0) + ' ' + (tb + 22) +
-            ' C' + (lx + 8.8) + ' ' + (tb + variant.leftDrip - 8) + ', ' + (lx + 6.8) + ' ' + (tb + variant.leftDrip + 2.2) + ', ' + (lx + 3.2) + ' ' + (tb + variant.leftDrip - 4) + ' Z';
+        // Layer 2: main pale-frost body shifted gently up from the entire bottom edge
+        var midLeft = lc.mode === 'double'
+            ? ' C' + (bLast[0] - 10).toFixed(1) + ' ' + (tb + bLast[1] - 4.2).toFixed(1) + ', ' +
+              (lx + 32).toFixed(1) + ' ' + (tb + lc.inner - 4.4).toFixed(1) + ', ' +
+              (lx + 24).toFixed(1) + ' ' + (tb + lc.inner - 4.8).toFixed(1) +
+              ' C' + (lx + 15).toFixed(1) + ' ' + (tb + 5.8).toFixed(1) + ', ' +
+              (lx + 10).toFixed(1) + ' ' + (tb + lc.outer - 7.5).toFixed(1) + ', ' +
+              (lx - 4) + ' ' + (tb + lc.outer - 6.0).toFixed(1)
+            : ' C' + (bLast[0] - 10).toFixed(1) + ' ' + (tb + bLast[1] - 4.4).toFixed(1) + ', ' +
+              (lx + 20).toFixed(1) + ' ' + (tb + 1.8).toFixed(1) + ', ' +
+              (lx + 12).toFixed(1) + ' ' + (tb + 6.5).toFixed(1) +
+              ' C' + (lx + 8).toFixed(1) + ' ' + (tb + lc.outer - 9).toFixed(1) + ', ' +
+              (lx + 2).toFixed(1) + ' ' + (tb + lc.outer - 6).toFixed(1) + ', ' +
+              (lx - 4) + ' ' + (tb + lc.outer - 6).toFixed(1);
 
+        var midRight = rc.mode === 'short'
+            ? ' L' + (rx + 4) + ' ' + (tb + rc.outer - 5.2).toFixed(1) +
+              ' C' + (rx - 10).toFixed(1) + ' ' + (tb + 2.0).toFixed(1) + ', ' +
+              (bFirst[0] + 10).toFixed(1) + ' ' + (tb + bFirst[1] - 4.0).toFixed(1) + ', ' +
+              bFirst[0].toFixed(1) + ' ' + (tb + bFirst[1] - 4.2).toFixed(1)
+            : rc.mode === 'single'
+                ? ' L' + (rx + 4) + ' ' + (tb + rc.outer - 6.0).toFixed(1) +
+                  ' C' + (rx - 8).toFixed(1) + ' ' + (tb + rc.outer - 8).toFixed(1) + ', ' +
+                  (rx - 12).toFixed(1) + ' ' + (tb + 5.5).toFixed(1) + ', ' +
+                  (rx - 20).toFixed(1) + ' ' + (tb + 1.8).toFixed(1) +
+                  ' C' + (bFirst[0] + 10).toFixed(1) + ' ' + (tb + bFirst[1] - 4.2).toFixed(1) + ', ' +
+                  (bFirst[0] + 4).toFixed(1) + ' ' + (tb + bFirst[1] - 4.2).toFixed(1) + ', ' +
+                  bFirst[0].toFixed(1) + ' ' + (tb + bFirst[1] - 4.2).toFixed(1)
+                : ' L' + (rx + 4) + ' ' + (tb + rc.outer - 6.0).toFixed(1) +
+                  ' C' + (rx - 8).toFixed(1) + ' ' + (tb + rc.outer - 8).toFixed(1) + ', ' +
+                  (rx - 13).toFixed(1) + ' ' + (tb + 6.0).toFixed(1) + ', ' +
+                  (rx - 22).toFixed(1) + ' ' + (tb + rc.inner - 4.8).toFixed(1) +
+                  ' C' + (rx - 30).toFixed(1) + ' ' + (tb + rc.inner - 4.4).toFixed(1) + ', ' +
+                  (bFirst[0] + 10).toFixed(1) + ' ' + (tb + bFirst[1] - 4.2).toFixed(1) + ', ' +
+                  bFirst[0].toFixed(1) + ' ' + (tb + bFirst[1] - 4.2).toFixed(1);
+
+        var midD =
+            'M' + (lx - 4) + ' ' + (tb + lc.outer - 6.8).toFixed(1) +
+            ' L' + (lx - 4) + ' ' + (tb - 30) +
+            ' L' + (rx + 4) + ' ' + (tb - 30) +
+            midRight +
+            buildWavePath(botPts, tb, -5.6, 0) +
+            midLeft + ' Z';
+        inner.appendChild(makeEl('path', { d: midD, fill: 'url(#' + prefix + '-mid)' }));
+
+        // Layer 3: bright pure-white top pillow sweep
+        var topD =
+            'M' + (lx - 4) + ' ' + (tb + 8).toFixed(1) +
+            ' L' + (lx - 4) + ' ' + (tb - 30) +
+            ' L' + (rx + 4) + ' ' + (tb - 30) +
+            ' L' + (rx + 4) + ' ' + (tb + 6).toFixed(1) +
+            ' C' + (rx - 14) + ' ' + (tb - 1.2).toFixed(1) + ', ' +
+            (w * 0.72).toFixed(1) + ' ' + (tb - 3.6).toFixed(1) + ', ' +
+            (w * 0.56).toFixed(1) + ' ' + (tb - 1.4).toFixed(1) +
+            ' C' + (w * 0.40).toFixed(1) + ' ' + (tb - 4.2).toFixed(1) + ', ' +
+            (w * 0.22).toFixed(1) + ' ' + (tb - 2.2).toFixed(1) + ', ' +
+            (lx - 4) + ' ' + (tb + 8).toFixed(1) + ' Z';
+        inner.appendChild(makeEl('path', { d: topD, fill: 'url(#' + prefix + '-top)' }));
+
+        // Soft glossy highlight curve along outer left drape + right drape
         inner.appendChild(makeEl('path', {
-            d: shadePath,
-            fill: 'url(#' + prefix + '-shade)'
-        }));
-
-        // 4. Pillowy pure-white top highlight mounds
-        for (var p = 0; p < variant.puffs.length; p++) {
-            var pf = variant.puffs[p];
-            var x0 = w * pf[0];
-            var x1 = w * pf[1];
-            var topOff = pf[2];
-            var botOff = pf[3];
-            var mid = (x0 + x1) / 2;
-            var pd = 'M' + x0.toFixed(1) + ' ' + (tb + botOff * 0.45).toFixed(1) +
-                ' C' + (x0 + (x1 - x0) * 0.16).toFixed(1) + ' ' + (tb + topOff - 1).toFixed(1) + ', ' +
-                (mid + (x1 - x0) * 0.16).toFixed(1) + ' ' + (tb + topOff - 1.5).toFixed(1) + ', ' +
-                x1.toFixed(1) + ' ' + (tb + botOff * 0.35).toFixed(1) +
-                ' C' + (x1 - (x1 - x0) * 0.2).toFixed(1) + ' ' + (tb + botOff + 1.4).toFixed(1) + ', ' +
-                (x0 + (x1 - x0) * 0.2).toFixed(1) + ' ' + (tb + botOff + 1.2).toFixed(1) + ', ' +
-                x0.toFixed(1) + ' ' + (tb + botOff * 0.45).toFixed(1) + ' Z';
-            inner.appendChild(makeEl('path', {
-                d: pd,
-                fill: 'url(#' + prefix + '-puff)'
-            }));
-        }
-
-        // 5. Crisp top-left snow specular rim along outer draped edge
-        inner.appendChild(makeEl('path', {
-            d: 'M' + (lx + 3.2) + ' ' + (tb + variant.leftDrip * 0.62).toFixed(1) +
-                ' C' + (lx + 1.5) + ' ' + (tb + 10) + ', ' + (lx + 2.5) + ' ' + (tb + 1) + ', ' + (lx + 15) + ' ' + (tb - 3.2),
+            d: 'M' + (lx + 3.4).toFixed(1) + ' ' + (tb + lc.outer * 0.56).toFixed(1) +
+                ' C' + (lx + 2.0).toFixed(1) + ' ' + (tb + 10).toFixed(1) + ', ' +
+                (lx + 3.0).toFixed(1) + ' ' + (tb + 0.5).toFixed(1) + ', ' +
+                (lx + 18).toFixed(1) + ' ' + (tb - 3.6).toFixed(1),
             fill: 'none',
-            stroke: 'rgba(255, 255, 255, 0.9)',
+            stroke: 'rgba(255, 255, 255, 0.94)',
+            'stroke-width': '2.1',
+            'stroke-linecap': 'round'
+        }));
+        inner.appendChild(makeEl('path', {
+            d: 'M' + (rx - 16).toFixed(1) + ' ' + (tb - 2.2).toFixed(1) +
+                ' C' + (rx - 5.2).toFixed(1) + ' ' + (tb - 0.8).toFixed(1) + ', ' +
+                (rx - 2.8).toFixed(1) + ' ' + (tb + 4.8).toFixed(1) + ', ' +
+                (rx - 3.0).toFixed(1) + ' ' + (tb + Math.min(rc.outer * 0.52, 16)).toFixed(1),
+            fill: 'none',
+            stroke: 'rgba(255, 255, 255, 0.72)',
             'stroke-width': '1.6',
             'stroke-linecap': 'round'
         }));
@@ -463,8 +466,8 @@
         svg.appendChild(makeEl('path', {
             d: d,
             fill: 'none',
-            stroke: 'rgba(125, 211, 252, 0.62)',
-            'stroke-width': '1.05',
+            stroke: 'rgba(116, 206, 244, 0.58)',
+            'stroke-width': '1.0',
             'stroke-linejoin': 'round'
         }));
 

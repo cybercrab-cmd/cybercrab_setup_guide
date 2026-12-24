@@ -150,17 +150,17 @@ body.ny-top-offset {
     pointer-events: none;
     user-select: none;
     overflow: visible;
-    filter: drop-shadow(0 3px 5px rgba(8, 22, 42, 0.58));
+    filter: drop-shadow(0 5px 8px rgba(4, 14, 30, 0.68));
 }
 
 .site-header .help-nav-btn svg.ny-snow-cap--btn {
-    top: -10px;
+    top: -11px;
     left: -3px;
     width: calc(100% + 6px);
     height: auto;
     z-index: 3;
     color: inherit;
-    filter: drop-shadow(0 2px 3px rgba(8, 22, 42, 0.55));
+    filter: drop-shadow(0 3px 4px rgba(4, 14, 30, 0.62));
 }
 
 .plan-card svg.ny-snow-cap--card {
@@ -171,20 +171,20 @@ body.ny-top-offset {
 }
 
 .plan-card svg.ny-snow-cap--start {
-    top: -18px;
+    top: -20px;
 }
 
 .plan-card svg.ny-snow-cap--premium {
-    top: -21px;
+    top: -23px;
 }
 
 .plan-card svg.ny-snow-cap--vip {
-    top: -24px;
+    top: -27px;
 }
 
 @media (max-width: 640px) {
     .site-header .help-nav-btn svg.ny-snow-cap--btn {
-        top: -9px;
+        top: -10px;
         left: -2px;
         width: calc(100% + 4px);
     }
@@ -193,13 +193,13 @@ body.ny-top-offset {
         width: calc(100% + 10px);
     }
     .plan-card svg.ny-snow-cap--start {
-        top: -16px;
-    }
-    .plan-card svg.ny-snow-cap--premium {
         top: -18px;
     }
+    .plan-card svg.ny-snow-cap--premium {
+        top: -20px;
+    }
     .plan-card svg.ny-snow-cap--vip {
-        top: -21px;
+        top: -23px;
     }
 }
 

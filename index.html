@@ -653,8 +653,30 @@
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: 10px;
-            margin-bottom: 28px;
+            gap: 12px;
+            margin-bottom: 34px;
+        }
+        .ny-promo-banner {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.14) 0%, rgba(2, 199, 169, 0.14) 60%, rgba(251, 191, 36, 0.12) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.42);
+            color: #e0f2fe;
+            font-size: 0.88rem;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+        .ny-promo-banner svg {
+            width: 16px;
+            height: 16px;
+            color: #fbbf24;
+            flex-shrink: 0;
+        }
+        .ny-promo-banner strong {
+            color: #6ee7b7;
         }
         .billing-switcher {
             display: inline-flex;
@@ -1686,11 +1708,15 @@
             </div>
 
             <div class="billing-switcher-wrap">
+                <div class="ny-promo-banner">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M2 12h20"/><path d="M4.93 4.93l14.14 14.14"/><path d="M19.07 4.93L4.93 19.07"/></svg>
+                    <span>Новогодняя акция 2027: <strong>скидки до 30%</strong> на все тарифы до&nbsp;31&nbsp;декабря</span>
+                </div>
                 <div class="billing-switcher" role="group" aria-label="Срок подписки">
-                    <button type="button" class="period-btn" data-period="1" aria-pressed="true">1 мес</button>
-                    <button type="button" class="period-btn" data-period="3" aria-pressed="false">3 мес <span class="period-badge">−5%</span></button>
-                    <button type="button" class="period-btn" data-period="6" aria-pressed="false">6 мес <span class="period-badge">−15%</span></button>
-                    <button type="button" class="period-btn" data-period="12" aria-pressed="false">12 мес <span class="period-badge">−25%</span></button>
+                    <button type="button" class="period-btn" data-period="1" aria-pressed="true">1 мес <span class="period-badge">−15%</span></button>
+                    <button type="button" class="period-btn" data-period="3" aria-pressed="false">3 мес <span class="period-badge">−20%</span></button>
+                    <button type="button" class="period-btn" data-period="6" aria-pressed="false">6 мес <span class="period-badge">−25%</span></button>
+                    <button type="button" class="period-btn" data-period="12" aria-pressed="false">12 мес <span class="period-badge">−30%</span></button>
                 </div>
             </div>
 
@@ -1701,10 +1727,10 @@
                     <p class="plan-sub">Базовый тариф для личного смартфона или ноутбука</p>
                     <div class="plan-price-block">
                         <div class="plan-price-row">
-                            <span class="plan-price" data-role="monthly">200&nbsp;₽</span>
+                            <span class="plan-price" data-role="monthly">170&nbsp;₽</span>
                             <span class="plan-period" data-role="unit">/ 30 дней</span>
                         </div>
-                        <div class="plan-price-sub" data-role="summary">Оплата за 30 дней</div>
+                        <div class="plan-price-sub" data-role="summary"><span>Итого <strong>170&nbsp;₽</strong> за 1&nbsp;мес</span> <s class="plan-price-old">200&nbsp;₽</s></div>
                     </div>
 
                     <ul class="plan-features">
@@ -1746,10 +1772,10 @@
                     <p class="plan-sub">Оптимальный выбор со встроенной защитой от рекламы</p>
                     <div class="plan-price-block">
                         <div class="plan-price-row">
-                            <span class="plan-price" data-role="monthly">350&nbsp;₽</span>
+                            <span class="plan-price" data-role="monthly">~298&nbsp;₽</span>
                             <span class="plan-period" data-role="unit">/ 30 дней</span>
                         </div>
-                        <div class="plan-price-sub" data-role="summary">Оплата за 30 дней</div>
+                        <div class="plan-price-sub" data-role="summary"><span>Итого <strong>~298&nbsp;₽</strong> за 1&nbsp;мес</span> <s class="plan-price-old">350&nbsp;₽</s></div>
                     </div>
 
                     <ul class="plan-features">
@@ -1791,10 +1817,10 @@
                     <p class="plan-sub">Максимум возможностей и полный безлимит для дома и работы</p>
                     <div class="plan-price-block">
                         <div class="plan-price-row">
-                            <span class="plan-price" data-role="monthly">500&nbsp;₽</span>
+                            <span class="plan-price" data-role="monthly">425&nbsp;₽</span>
                             <span class="plan-period" data-role="unit">/ 30 дней</span>
                         </div>
-                        <div class="plan-price-sub" data-role="summary">Оплата за 30 дней</div>
+                        <div class="plan-price-sub" data-role="summary"><span>Итого <strong>425&nbsp;₽</strong> за 1&nbsp;мес</span> <s class="plan-price-old">500&nbsp;₽</s></div>
                     </div>
 
                     <ul class="plan-features">
@@ -1836,7 +1862,7 @@
 
             <div class="pricing-note">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-                <span><strong>3 дня бесплатно в Telegram-боте</strong> доступны перед покупкой любого тарифа. Скидки за период: <strong>−5% на 3&nbsp;мес · −15% на 6&nbsp;мес · −25% на 12&nbsp;мес</strong>.</span>
+                <span><strong>Новогодняя акция до 31&nbsp;декабря:</strong> <strong>−15% на 1&nbsp;мес · −20% на 3&nbsp;мес · −25% на 6&nbsp;мес · −30% на 12&nbsp;мес</strong>. Перед покупкой любого тарифа доступны <strong>3&nbsp;дня бесплатно в Telegram-боте</strong>.</span>
             </div>
 
             <div class="payment-trust-card" aria-label="Способы оплаты и гарантии возврата">
@@ -2113,25 +2139,25 @@
 (function () {
     const PLANS = {
         start: {
-            1:  { monthly: '200\u00a0₽',  unit: '/ 30 дней', total: null,          base: null },
-            3:  { monthly: '190\u00a0₽',  unit: '/ мес',     total: '570\u00a0₽',   base: '600\u00a0₽' },
-            6:  { monthly: '170\u00a0₽',  unit: '/ мес',     total: '1\u00a0020\u00a0₽', base: '1\u00a0200\u00a0₽' },
-            12: { monthly: '150\u00a0₽',  unit: '/ мес',     total: '1\u00a0800\u00a0₽', base: '2\u00a0400\u00a0₽' }
+            1:  { monthly: '170\u00a0₽',  unit: '/ 30 дней', total: '170\u00a0₽',       base: '200\u00a0₽' },
+            3:  { monthly: '160\u00a0₽',  unit: '/ мес',     total: '480\u00a0₽',       base: '600\u00a0₽' },
+            6:  { monthly: '150\u00a0₽',  unit: '/ мес',     total: '900\u00a0₽',       base: '1\u00a0200\u00a0₽' },
+            12: { monthly: '140\u00a0₽',  unit: '/ мес',     total: '1\u00a0680\u00a0₽', base: '2\u00a0400\u00a0₽' }
         },
         premium: {
-            1:  { monthly: '350\u00a0₽',  unit: '/ 30 дней', total: null,          base: null },
-            3:  { monthly: '332\u00a0₽',  unit: '/ мес',     total: '997\u00a0₽',   base: '1\u00a0050\u00a0₽' },
-            6:  { monthly: '~298\u00a0₽', unit: '/ мес',     total: '1\u00a0785\u00a0₽', base: '2\u00a0100\u00a0₽' },
-            12: { monthly: '~263\u00a0₽', unit: '/ мес',     total: '3\u00a0150\u00a0₽', base: '4\u00a0200\u00a0₽' }
+            1:  { monthly: '~298\u00a0₽', unit: '/ 30 дней', total: '~298\u00a0₽',      base: '350\u00a0₽' },
+            3:  { monthly: '280\u00a0₽',  unit: '/ мес',     total: '840\u00a0₽',       base: '1\u00a0050\u00a0₽' },
+            6:  { monthly: '~263\u00a0₽', unit: '/ мес',     total: '1\u00a0575\u00a0₽', base: '2\u00a0100\u00a0₽' },
+            12: { monthly: '245\u00a0₽',  unit: '/ мес',     total: '2\u00a0940\u00a0₽', base: '4\u00a0200\u00a0₽' }
         },
         vip: {
-            1:  { monthly: '500\u00a0₽',  unit: '/ 30 дней', total: null,          base: null },
-            3:  { monthly: '475\u00a0₽',  unit: '/ мес',     total: '1\u00a0425\u00a0₽', base: '1\u00a0500\u00a0₽' },
-            6:  { monthly: '425\u00a0₽',  unit: '/ мес',     total: '2\u00a0550\u00a0₽', base: '3\u00a0000\u00a0₽' },
-            12: { monthly: '375\u00a0₽',  unit: '/ мес',     total: '4\u00a0500\u00a0₽', base: '6\u00a0000\u00a0₽' }
+            1:  { monthly: '425\u00a0₽',  unit: '/ 30 дней', total: '425\u00a0₽',       base: '500\u00a0₽' },
+            3:  { monthly: '400\u00a0₽',  unit: '/ мес',     total: '1\u00a0200\u00a0₽', base: '1\u00a0500\u00a0₽' },
+            6:  { monthly: '375\u00a0₽',  unit: '/ мес',     total: '2\u00a0250\u00a0₽', base: '3\u00a0000\u00a0₽' },
+            12: { monthly: '350\u00a0₽',  unit: '/ мес',     total: '4\u00a0200\u00a0₽', base: '6\u00a0000\u00a0₽' }
         }
     };
-    const PERIOD_LABEL = { 3: 'за 3 мес', 6: 'за 6 мес', 12: 'за 12 мес' };
+    const PERIOD_LABEL = { 1: 'за 1\u00a0мес', 3: 'за 3\u00a0мес', 6: 'за 6\u00a0мес', 12: 'за 12\u00a0мес' };
 
     const buttons = document.querySelectorAll('.period-btn');
     const cards = document.querySelectorAll('.plan-card[data-plan]');
