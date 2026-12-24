@@ -5,7 +5,7 @@
    ========================================================================== */
 
 .site-header .header-inner {
-    padding-top: 25px;
+    padding-top: 28px;
 }
 
 @media (max-width: 640px) {
@@ -141,7 +141,7 @@ body.ny-top-offset {
 
 .plan-card .popular-badge,
 .plan-card .vip-badge {
-    z-index: 3;
+    z-index: 4;
 }
 
 .ny-snow-cap {
@@ -150,66 +150,56 @@ body.ny-top-offset {
     pointer-events: none;
     user-select: none;
     overflow: visible;
-    filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.55));
+    filter: drop-shadow(0 3px 5px rgba(8, 22, 42, 0.58));
 }
 
 .site-header .help-nav-btn svg.ny-snow-cap--btn {
-    top: -7px;
-    left: 12px;
-    right: 12px;
-    width: calc(100% - 24px);
-    height: 11px;
-    z-index: 2;
+    top: -10px;
+    left: -3px;
+    width: calc(100% + 6px);
+    height: auto;
+    z-index: 3;
     color: inherit;
-    filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.55));
+    filter: drop-shadow(0 2px 3px rgba(8, 22, 42, 0.55));
+}
+
+.plan-card svg.ny-snow-cap--card {
+    left: -6px;
+    width: calc(100% + 12px);
+    height: auto;
+    z-index: 2;
 }
 
 .plan-card svg.ny-snow-cap--start {
-    top: -13px;
-    left: 14px;
-    right: 14px;
-    width: calc(100% - 28px);
-    height: 19px;
-    z-index: 1;
+    top: -18px;
 }
 
 .plan-card svg.ny-snow-cap--premium {
-    top: -17px;
-    left: 14px;
-    right: 14px;
-    width: calc(100% - 28px);
-    height: 24px;
-    z-index: 1;
+    top: -21px;
 }
 
 .plan-card svg.ny-snow-cap--vip {
-    top: -21px;
-    left: 14px;
-    right: 14px;
-    width: calc(100% - 28px);
-    height: 28px;
-    z-index: 1;
+    top: -24px;
 }
 
 @media (max-width: 640px) {
     .site-header .help-nav-btn svg.ny-snow-cap--btn {
-        top: -6px;
-        left: 10px;
-        right: 10px;
-        width: calc(100% - 20px);
-        height: 10px;
+        top: -9px;
+        left: -2px;
+        width: calc(100% + 4px);
+    }
+    .plan-card svg.ny-snow-cap--card {
+        left: -5px;
+        width: calc(100% + 10px);
     }
     .plan-card svg.ny-snow-cap--start {
-        height: 16px;
-        top: -11px;
+        top: -16px;
     }
     .plan-card svg.ny-snow-cap--premium {
-        height: 21px;
-        top: -15px;
+        top: -18px;
     }
     .plan-card svg.ny-snow-cap--vip {
-        height: 24px;
-        top: -18px;
+        top: -21px;
     }
 }
 
