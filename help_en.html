@@ -770,7 +770,24 @@
         <button type="button" class="back-nav" onclick="showView('view-main')">← Back to menu</button>
 
         <div class="instant-fix">
-            Top up your balance in the Telegram bot dashboard (Mini App) via <b style="color: var(--accent);">SBP (QR code)</b>, <b style="color: var(--accent);">RF bank card</b>, <b style="color: var(--accent);">Telegram Stars</b>, or <b style="color: var(--accent);">cryptocurrency</b> — funds are credited automatically.
+            Top up your balance in the Telegram bot dashboard (Mini App) via <b style="color: var(--accent);">SBP (QR code)</b>, <b style="color: var(--accent);">RF bank card</b> (Platega / Cashera), <b style="color: var(--accent);">Telegram Stars</b>, or <b style="color: var(--accent);">cryptocurrency</b> — funds are credited automatically.
+        </div>
+
+        <div class="video-guide-box video-guide-box--flush">
+            <button type="button" class="toggle-btn toggle-btn--video" aria-expanded="false" data-show="Watch Video Guide (SBP · Cashera)" data-hide="Hide Video Guide" onclick="toggleScreenshot(this)">
+                <span class="video-btn-left">
+                    <span class="video-btn-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
+                    </span>
+                    <span class="toggle-btn-label">Watch Video Guide (SBP · Cashera)</span>
+                </span>
+                <svg aria-hidden="true" class="video-btn-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="screenshot-content" style="display: none;">
+                <video class="guide-video" controls playsinline muted preload="none" width="480" height="1040" poster="img/payment_guide_poster.webp">
+                    <source src="video/payment.mp4" type="video/mp4">
+                </video>
+            </div>
         </div>
 
         <div class="content-card">
@@ -778,19 +795,99 @@
             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">All payments are processed inside the personal dashboard (Mini App) in <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="cyber-link">@CyberCrab_cc_vpn_bot</a>:</p>
 
             <div class="sol-card">
-                <b>1. Top up your balance in the “Balance” section</b>
-                <p>Open the personal dashboard (Mini App) in <b>@CyberCrab_cc_vpn_bot</b> → go to <b>“Balance”</b> and pick your preferred payment method: <b>SBP (QR code)</b>, <b>Russian bank card</b>, <b>Telegram Stars</b>, or <b>cryptocurrency</b>.</p>
-                <p>When paying via a banking app, return to the Telegram bot after confirming the transfer — your balance will be credited automatically.</p>
+                <b>1. Open the Telegram bot menu</b>
+                <p>Open the chat with <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="cyber-link">@CyberCrab_cc_vpn_bot</a> and tap the <b>“≡ Menu”</b> button in the bottom-left corner.</p>
                 <div class="screenshot-spoiler">
-                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (bot menu)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (bot menu)</button>
-                    <div class="screenshot-content" style="display: none;"><img src="img/bot_menu.webp" alt="Balance and Personal Dashboard buttons in CyberCrab Telegram bot" width="720" height="1304" loading="lazy" decoding="async"></div>
+                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (“Menu” button)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (“Menu” button)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/payment/1.webp" alt="Menu button in the bottom-left corner of CyberCrab Telegram bot chat" width="720" height="1451" loading="lazy" decoding="async"></div>
                 </div>
             </div>
+
             <div class="sol-card">
-                <b>2. Choose a plan in “Subscription” / “Plans”</b>
-                <p>Open the <b>“Subscription”</b> or <b>“Plans”</b> section, choose a plan (<b>Start</b>, <b>Premium</b>, or <b>VIP</b>) and billing period (<b>1, 3, 6, or 12 months</b> with a discount), and pay from your balance.</p>
+                <b>2. Select “Main menu” (/start)</b>
+                <p>In the command list that opens, tap <b>“Главное меню” (“Main menu”)</b> (<code>/start</code>).</p>
+                <div class="screenshot-spoiler">
+                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (“Main menu” /start)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (“Main menu” /start)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/payment/2.webp" alt="Main menu (/start) item in CyberCrab Telegram bot command list" width="720" height="1451" loading="lazy" decoding="async"></div>
+                </div>
+            </div>
+
+            <div class="sol-card">
+                <b>3. Tap the “Balance” button</b>
+                <p>In the bot’s main message, tap <b>“Balance”</b> — the Personal Dashboard (Mini App) will open on the balance top-up screen.</p>
+                <div class="screenshot-spoiler">
+                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (“Balance” button)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (“Balance” button)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/payment/3.webp" alt="Balance button in CyberCrab Telegram bot main menu" width="720" height="1451" loading="lazy" decoding="async"></div>
+                </div>
+            </div>
+
+            <div class="sol-card">
+                <b>4. Choose a payment system</b>
+                <p>Under <b>“Top up balance”</b>, select <b>Platega</b> or <b>SBP / RF Card (Cashera)</b>.</p>
+                <p>Scroll further down the list to also pay using <b>Telegram Stars</b> or <b>cryptocurrency</b>.</p>
+                <div class="screenshot-spoiler">
+                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (payment system selection)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (payment system selection)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/payment/4.webp" alt="Selecting Platega or SBP / RF Card (Cashera) in the Balance section" width="720" height="1617" loading="lazy" decoding="async"></div>
+                </div>
+            </div>
+
+            <div class="sol-card">
+                <b>5. Enter the amount and tap “Top up”</b>
+                <p>Pick a preset amount (<b>100</b>, <b>300</b>, <b>500</b>, or <b>1,000&nbsp;RUB</b>) or type your own amount in the input field, then tap <b>“Пополнить” (“Top up”)</b>.</p>
+                <div class="screenshot-spoiler">
+                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (amount &amp; “Top up”)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (amount &amp; “Top up”)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/payment/5.webp" alt="Choosing or entering top-up amount and tapping Top up in CyberCrab dashboard" width="720" height="1451" loading="lazy" decoding="async"></div>
+                </div>
+            </div>
+
+            <div class="sol-card">
+                <b>6. Select your bank and confirm the payment</b>
+                <p>Pick your bank from the list (or scan the SBP QR code with your phone camera) and confirm the transfer inside your banking app — the payment itself is now complete.</p>
+                <div class="screenshot-spoiler">
+                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (SBP bank selection)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (SBP bank selection)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/payment/6.webp" alt="SBP payment screen with QR code and bank selection list" width="720" height="1451" loading="lazy" decoding="async"></div>
+                </div>
+            </div>
+
+            <div class="sol-card">
+                <b>7. Return to the bot and check your balance</b>
+                <p>After paying in your banking app, tap <b>“Вернуться в магазин” (“Return to store”)</b> to view the confirmation screen (some banking apps such as Sberbank Online do not show this button — simply switch back to Telegram and close the checkout window with <b>×</b>). Then tap <b>“← Back”</b> in the top-left corner of the dashboard to return to the Balance screen.</p>
+                <div class="screenshot-spoiler">
+                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (“Return to store”)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (“Return to store”)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/payment/7.webp" alt="Return to store button after confirming payment in the banking app" width="720" height="1451" loading="lazy" decoding="async"></div>
+                </div>
+                <div class="screenshot-spoiler">
+                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (payment confirmation)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (payment confirmation)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/payment/8.webp" alt="Successful payment confirmation screen on Platega" width="720" height="1451" loading="lazy" decoding="async"></div>
+                </div>
+                <div class="screenshot-spoiler">
+                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (“← Back” button)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (“← Back” button)</button>
+                    <div class="screenshot-content" style="display: none;"><img src="img/payment/9.webp" alt="Back button in the top-left corner of CyberCrab Cabinet" width="720" height="1451" loading="lazy" decoding="async"></div>
+                </div>
+            </div>
+
+            <div class="sol-card">
+                <b>8. Activate a plan under “Subscription”</b>
+                <p>Switch to the <b>“Subscription”</b> tab in the bottom bar, choose a plan (<b>Start</b>, <b>Premium</b>, or <b>VIP</b>) and billing period (<b>1, 3, 6, or 12 months</b> with a discount), and pay from your balance.</p>
             </div>
         </div>
+
+        <div class="info-box" style="margin-top: 0; margin-bottom: 15px;">
+            <div class="info-box-header">
+                <svg aria-hidden="true" class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0 -14.9 -3" /><polyline points="4 4 5 8 9 7" /><path d="M4 13a8 8 0 0 0 14.9 3" /><polyline points="20 20 19 16 15 17" /></svg>
+                <span>If your balance didn’t update right away</span>
+            </div>
+            Tap the <b>three dots (⋮)</b> in the top-right corner of the dashboard window and choose <b>“Reload page”</b> — your updated balance will appear immediately.
+            <div class="screenshot-spoiler">
+                <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (three dots in top-right)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (three dots in top-right)</button>
+                <div class="screenshot-content" style="display: none;"><img src="img/payment/10.webp" alt="Three-dot menu button in the top-right corner of CyberCrab dashboard" width="720" height="1451" loading="lazy" decoding="async"></div>
+            </div>
+            <div class="screenshot-spoiler">
+                <button type="button" class="toggle-btn" aria-expanded="false" data-show="Show screenshot (“Reload page”)" data-hide="Hide screenshot" onclick="toggleScreenshot(this)">Show screenshot (“Reload page”)</button>
+                <div class="screenshot-content" style="display: none;"><img src="img/payment/11.webp" alt="Reload page option in CyberCrab dashboard menu" width="720" height="1451" loading="lazy" decoding="async"></div>
+            </div>
+        </div>
+
         <div class="success-finish">
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
             <span>Done! Your subscription is active — you can now use V&ZeroWidthSpace;Р&ZeroWidthSpace;N</span>
