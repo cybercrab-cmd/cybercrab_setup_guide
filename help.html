@@ -243,7 +243,9 @@
 
         /* Цвета пунктов главного меню */
         .diag-item[onclick*="view-setup"] { --ic: 52, 211, 153; }
-        .diag-item[onclick*="view-payment"] { --ic: 251, 191, 36; }
+        .diag-item[onclick*="view-payment"] { --ic: 251, 191, 36; background: linear-gradient(135deg, rgba(251, 191, 36, 0.14) 0%, rgba(245, 158, 11, 0.05) 100%), var(--card-bg); border-color: rgba(251, 191, 36, 0.52); box-shadow: 0 6px 20px rgba(251, 191, 36, 0.12), inset 0 1px 0 rgba(251, 191, 36, 0.16); }
+        .diag-item[onclick*="view-payment"]:hover { border-color: #fbbf24; background: linear-gradient(135deg, rgba(251, 191, 36, 0.2) 0%, rgba(245, 158, 11, 0.08) 100%), var(--card-bg); box-shadow: 0 8px 24px rgba(251, 191, 36, 0.22); }
+        .diag-item[onclick*="view-payment"] i { background: rgba(251, 191, 36, 0.2); border: 1px solid rgba(251, 191, 36, 0.35); }
         .diag-item[onclick*="view-promo"] { --ic: 167, 139, 250; }
         .diag-item[onclick*="view-devices"] { --ic: 244, 114, 182; }
         .diag-item[onclick*="view-per-app"] { --ic: 129, 140, 248; }
@@ -349,6 +351,10 @@
         .tv-app-logo--incy svg { width: 36px; height: 36px; }
         .tv-app-logo--localsend { background: #f8fafc; border-color: rgba(13, 148, 136, 0.35); }
         .tv-app-logo--localsend svg { width: 28px; height: 28px; }
+        .tv-app-logo--pay-topup { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.45); color: #fbbf24; }
+        .tv-app-logo--pay-subscribe { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.45); color: #38bdf8; }
+        .tv-app-logo--pay-renew { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.45); color: #34d399; }
+        .tv-app-body .video-guide-box { margin: 0 0 16px; }
         .tv-app-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
         .tv-app-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .tv-app-name { font-weight: 700; font-size: 1.05rem; color: #fff; line-height: 1.25; }
@@ -773,122 +779,259 @@
             Пополните баланс в личном кабинете Telegram-бота (Mini App) через <b style="color: var(--accent);">СБП (QR-код)</b>, <b style="color: var(--accent);">карту РФ</b> (Platega / Cashera), <b style="color: var(--accent);">Telegram Stars</b> или <b style="color: var(--accent);">криптовалюту</b> — средства зачисляются автоматически.
         </div>
 
-        <div class="video-guide-box video-guide-box--flush">
-            <button type="button" class="toggle-btn toggle-btn--video" aria-expanded="false" data-show="Показать видеоинструкцию (СБП · Cashera)" data-hide="Скрыть видеоинструкцию" onclick="toggleScreenshot(this)">
-                <span class="video-btn-left">
-                    <span class="video-btn-icon" aria-hidden="true">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
-                    </span>
-                    <span class="toggle-btn-label">Показать видеоинструкцию (СБП · Cashera)</span>
+        <h2 class="tv-section-title">Оплата и управление подпиской</h2>
+        <p class="tv-section-desc">Выберите нужный этап — откроется пошаговая инструкция со скриншотами или видео.</p>
+
+        <details id="pay-topup" class="tv-app-card">
+            <summary class="tv-app-summary">
+                <span class="tv-app-logo tv-app-logo--pay-topup" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3" /><line x1="3" y1="10" x2="21" y2="10" /><line x1="7" y1="15" x2="7.01" y2="15" /><line x1="11" y1="15" x2="13" y2="15" /></svg>
                 </span>
-                <svg aria-hidden="true" class="video-btn-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="screenshot-content" style="display: none;">
-                <video class="guide-video" controls playsinline muted preload="none" width="480" height="1040" poster="img/payment_guide_poster.webp">
-                    <source src="video/payment.mp4" type="video/mp4">
-                </video>
-            </div>
-        </div>
+                <span class="tv-app-meta">
+                    <span class="tv-app-name-row">
+                        <span class="tv-app-name">Пополнение баланса</span>
+                        <span class="tv-app-badge">Видео + скриншоты</span>
+                    </span>
+                    <span class="tv-app-sub">СБП, карта РФ (Platega / Cashera), Telegram Stars и криптовалюта</span>
+                </span>
+                <svg aria-hidden="true" class="tv-app-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="tv-app-body">
+                <p class="tv-app-intro">Пополнение проходит через личный кабинет (Mini App) в <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="cyber-link">Telegram-боте @CyberCrab_cc_vpn_bot</a>:</p>
 
-        <div class="content-card">
-            <h2 style="margin-top: 0; font-size: 1.15rem;">Пополнение баланса и оформление подписки</h2>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">Оплата проходит через личный кабинет (Mini App) в <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="cyber-link">Telegram-боте @CyberCrab_cc_vpn_bot</a>:</p>
+                <div class="video-guide-box">
+                    <button type="button" class="toggle-btn toggle-btn--video" aria-expanded="false" data-show="Показать видеоинструкцию (СБП · Cashera)" data-hide="Скрыть видеоинструкцию" onclick="toggleScreenshot(this)">
+                        <span class="video-btn-left">
+                            <span class="video-btn-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
+                            </span>
+                            <span class="toggle-btn-label">Показать видеоинструкцию (СБП · Cashera)</span>
+                        </span>
+                        <svg aria-hidden="true" class="video-btn-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="screenshot-content" style="display: none;">
+                        <video class="guide-video" controls playsinline muted preload="none" width="480" height="1040" poster="img/payment_guide_poster.webp">
+                            <source src="video/payment.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
 
-            <div class="sol-card">
-                <b>1. Откройте меню Telegram-бота</b>
-                <p>Зайдите в чат с <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="cyber-link">@CyberCrab_cc_vpn_bot</a> и нажмите кнопку <b>«≡ Меню»</b> в левом нижнем углу.</p>
-                <div class="screenshot-spoiler">
-                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот (кнопка «Меню»)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (кнопка «Меню»)</button>
-                    <div class="screenshot-content" style="display: none;"><img src="img/payment/1.webp" alt="Кнопка Меню в левом нижнем углу чата с Telegram-ботом CyberCrab" width="720" height="1451" loading="lazy" decoding="async"></div>
+                <div class="sol-card">
+                    <b>1. Откройте меню Telegram-бота</b>
+                    <p>Зайдите в чат с <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="cyber-link">@CyberCrab_cc_vpn_bot</a> и нажмите кнопку <b>«≡ Меню»</b> в левом нижнем углу.</p>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот (кнопка «Меню»)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (кнопка «Меню»)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/payment/1.webp" alt="Кнопка Меню в левом нижнем углу чата с Telegram-ботом CyberCrab" width="720" height="1451" loading="lazy" decoding="async"></div>
+                    </div>
+                </div>
+
+                <div class="sol-card">
+                    <b>2. Выберите «Главное меню» (/start)</b>
+                    <p>В открывшемся списке команд нажмите <b>«Главное меню»</b> (<code>/start</code>).</p>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот («Главное меню»)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот («Главное меню»)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/payment/2.webp" alt="Пункт Главное меню (/start) в списке команд Telegram-бота CyberCrab" width="720" height="1451" loading="lazy" decoding="async"></div>
+                    </div>
+                </div>
+
+                <div class="sol-card">
+                    <b>3. Нажмите кнопку «Баланс»</b>
+                    <p>В главном сообщении бота нажмите <b>«Баланс»</b> — откроется личный кабинет (Mini App) на экране пополнения.</p>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот (кнопка «Баланс»)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (кнопка «Баланс»)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/payment/3.webp" alt="Кнопка Баланс в главном меню Telegram-бота CyberCrab" width="720" height="1451" loading="lazy" decoding="async"></div>
+                    </div>
+                </div>
+
+                <div class="sol-card">
+                    <b>4. Выберите платёжную систему</b>
+                    <p>В блоке <b>«Пополнение баланса»</b> выберите <b>Platega</b> или <b>СБП / Карта РФ (Cashera)</b>.</p>
+                    <p>Также ниже в списке доступна оплата через <b>Telegram Stars</b> и <b>криптовалюту</b>.</p>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот (выбор платёжной системы)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (выбор платёжной системы)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/payment/4.webp" alt="Выбор платёжной системы Platega или СБП / Карта РФ (Cashera) в разделе Баланс" width="720" height="1617" loading="lazy" decoding="async"></div>
+                    </div>
+                </div>
+
+                <div class="sol-card">
+                    <b>5. Укажите сумму и нажмите «Пополнить»</b>
+                    <p>Выберите одну из готовых сумм (<b>100</b>, <b>300</b>, <b>500</b> или <b>1&nbsp;000&nbsp;₽</b>) либо введите нужную вручную в поле <b>«Введите сумму»</b>, затем нажмите <b>«Пополнить»</b>.</p>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот (ввод суммы и «Пополнить»)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (ввод суммы и «Пополнить»)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/payment/5.webp" alt="Выбор или ввод суммы пополнения и кнопка Пополнить в личном кабинете CyberCrab" width="720" height="1451" loading="lazy" decoding="async"></div>
+                    </div>
+                </div>
+
+                <div class="sol-card">
+                    <b>6. Выберите свой банк и подтвердите оплату</b>
+                    <p>Выберите ваш банк из списка (или отсканируйте QR-код СБП камерой телефона) и подтвердите перевод в приложении банка — на этом сама оплата завершена.</p>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот (выбор банка по СБП)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (выбор банка по СБП)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/payment/6.webp" alt="Экран оплаты по СБП с QR-кодом и выбором банка" width="720" height="1451" loading="lazy" decoding="async"></div>
+                    </div>
+                </div>
+
+                <div class="sol-card">
+                    <b>7. Вернитесь в бота и проверьте зачисление</b>
+                    <p>После оплаты нажмите <b>«Вернуться в магазин»</b> в приложении банка — появится экран <b>«Оплата прошла успешно!»</b> (в некоторых банках, например СберБанк Онлайн, этой кнопки нет — просто вернитесь в Telegram и закройте окно оплаты крестиком <b>×</b>). Затем нажмите <b>«← Назад»</b> в левом верхнем углу кабинета, чтобы перейти на экран баланса.</p>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот («Вернуться в магазин»)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот («Вернуться в магазин»)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/payment/7.webp" alt="Кнопка Вернуться в магазин после подтверждения перевода в приложении банка" width="720" height="1451" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот («Оплата прошла успешно!»)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот («Оплата прошла успешно!»)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/payment/8.webp" alt="Страница подтверждения успешной оплаты Platega" width="720" height="1451" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот (кнопка «← Назад»)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (кнопка «← Назад»)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/payment/9.webp" alt="Кнопка Назад в левом верхнем углу окна CyberCrab Cabinet" width="720" height="1451" loading="lazy" decoding="async"></div>
+                    </div>
+                </div>
+
+                <div class="info-box" style="margin-top: 12px; margin-bottom: 0;">
+                    <div class="info-box-header">
+                        <svg aria-hidden="true" class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0 -14.9 -3" /><polyline points="4 4 5 8 9 7" /><path d="M4 13a8 8 0 0 0 14.9 3" /><polyline points="20 20 19 16 15 17" /></svg>
+                        <span>Если баланс не обновился сразу</span>
+                    </div>
+                    Нажмите на <b>три точки (⋮)</b> в правом верхнем углу окна кабинета и выберите <b>«Обновить страницу»</b> — зачисленная сумма отобразится сразу.
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот (три точки в правом верхнем углу)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (три точки в правом верхнем углу)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/payment/10.webp" alt="Кнопка с тремя точками в правом верхнем углу личного кабинета CyberCrab" width="720" height="1451" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот («Обновить страницу»)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот («Обновить страницу»)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/payment/11.webp" alt="Пункт Обновить страницу в меню личного кабинета CyberCrab" width="720" height="1451" loading="lazy" decoding="async"></div>
+                    </div>
                 </div>
             </div>
+        </details>
 
-            <div class="sol-card">
-                <b>2. Выберите «Главное меню» (/start)</b>
-                <p>В открывшемся списке команд нажмите <b>«Главное меню»</b> (<code>/start</code>).</p>
-                <div class="screenshot-spoiler">
-                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот («Главное меню»)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот («Главное меню»)</button>
-                    <div class="screenshot-content" style="display: none;"><img src="img/payment/2.webp" alt="Пункт Главное меню (/start) в списке команд Telegram-бота CyberCrab" width="720" height="1451" loading="lazy" decoding="async"></div>
+        <details id="pay-subscribe" class="tv-app-card">
+            <summary class="tv-app-summary">
+                <span class="tv-app-logo tv-app-logo--pay-subscribe" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg>
+                </span>
+                <span class="tv-app-meta">
+                    <span class="tv-app-name-row">
+                        <span class="tv-app-name">Оформление подписки</span>
+                        <span class="tv-app-badge">Скриншоты</span>
+                    </span>
+                    <span class="tv-app-sub">Выбор тарифа (Start / Premium / VIP) и оплата с баланса</span>
+                </span>
+                <svg aria-hidden="true" class="tv-app-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="tv-app-body">
+                <p class="tv-app-intro">После пополнения баланса оформите новый тариф в разделе <b>«Подписка»</b> личного кабинета:</p>
+
+                <div class="sol-card">
+                    <b>1. Откройте раздел «Подписка»</b>
+                    <p>В главном меню <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="cyber-link">@CyberCrab_cc_vpn_bot</a> нажмите кнопку <b>«Подписка»</b> (или перейдите на вкладку «Подписка» в нижней панели кабинета).</p>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот (кнопка «Подписка»)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (кнопка «Подписка»)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/payment/chapter2/1.webp" alt="Кнопка Подписка в главном меню Telegram-бота CyberCrab" width="720" height="1451" loading="lazy" decoding="async"></div>
+                    </div>
+                </div>
+
+                <div class="sol-card">
+                    <b>2. Нажмите «Выберите тариф для продолжения»</b>
+                    <p>Прокрутите экран подписки вниз и нажмите плашку <b>«Выберите тариф для продолжения»</b>.</p>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот («Выберите тариф для продолжения»)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот («Выберите тариф для продолжения»)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/payment/chapter2/2.webp" alt="Кнопка Выберите тариф для продолжения в разделе Подписка личного кабинета CyberCrab" width="720" height="1669" loading="lazy" decoding="async"></div>
+                    </div>
+                </div>
+
+                <div class="sol-card">
+                    <b>3. Выберите тариф и нажмите «Купить»</b>
+                    <p>Сравните условия доступных тарифов (<b>Базовый / Start</b>, <b>Premium</b> или <b>VIP</b>) и нажмите <b>«Купить»</b> под нужным вариантом.</p>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот (выбор тарифа)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (выбор тарифа)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/payment/chapter2/3.webp" alt="Выбор тарифа и кнопка Купить на экране Оформить подписку" width="720" height="1451" loading="lazy" decoding="async"></div>
+                    </div>
+                </div>
+
+                <div class="sol-card">
+                    <b>4. Выберите период и подтвердите покупку</b>
+                    <p>Укажите срок действия — <b>1, 3, 6 или 12 месяцев</b> (при выборе большего периода действует скидка), при необходимости добавьте устройства (на Premium и VIP) и нажмите <b>«Купить»</b> внизу экрана.</p>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот (выбор периода и «Купить»)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (выбор периода и «Купить»)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/payment/chapter2/4.webp" alt="Выбор срока подписки на 1, 3, 6 или 12 месяцев и кнопка Купить" width="720" height="1451" loading="lazy" decoding="async"></div>
+                    </div>
+                </div>
+
+                <div class="sol-card" style="margin-bottom: 0;">
+                    <b>5. Подписка активирована</b>
+                    <p>Средства спишутся с баланса автоматически, а статус сменится на <b>«АКТИВНА»</b> с таймером срока действия и полным лимитом трафика.</p>
+                    <div class="screenshot-spoiler">
+                        <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот (активная подписка)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (активная подписка)</button>
+                        <div class="screenshot-content" style="display: none;"><img src="img/payment/chapter2/5.webp" alt="Экран активной подписки с таймером срока действия в личном кабинете CyberCrab" width="720" height="1451" loading="lazy" decoding="async"></div>
+                    </div>
                 </div>
             </div>
+        </details>
 
-            <div class="sol-card">
-                <b>3. Нажмите кнопку «Баланс»</b>
-                <p>В главном сообщении бота нажмите <b>«Баланс»</b> — откроется личный кабинет (Mini App) на экране пополнения.</p>
-                <div class="screenshot-spoiler">
-                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот (кнопка «Баланс»)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (кнопка «Баланс»)</button>
-                    <div class="screenshot-content" style="display: none;"><img src="img/payment/3.webp" alt="Кнопка Баланс в главном меню Telegram-бота CyberCrab" width="720" height="1451" loading="lazy" decoding="async"></div>
+        <details id="pay-renew" class="tv-app-card">
+            <summary class="tv-app-summary">
+                <span class="tv-app-logo tv-app-logo--pay-renew" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0 -14.9 -3" /><polyline points="4 4 5 8 9 7" /><path d="M4 13a8 8 0 0 0 14.9 3" /><polyline points="20 20 19 16 15 17" /></svg>
+                </span>
+                <span class="tv-app-meta">
+                    <span class="tv-app-name-row">
+                        <span class="tv-app-name">Продление подписки</span>
+                        <span class="tv-app-badge">Видео + текст</span>
+                    </span>
+                    <span class="tv-app-sub">Продление активного тарифа на 30, 90, 180 или 360 дней</span>
+                </span>
+                <svg aria-hidden="true" class="tv-app-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="tv-app-body">
+                <p class="tv-app-intro">Продлить активный тариф можно заранее — новые дни автоматически прибавятся к оставшемуся сроку:</p>
+
+                <div class="video-guide-box">
+                    <button type="button" class="toggle-btn toggle-btn--video" aria-expanded="false" data-show="Показать видеоинструкцию (Продление подписки)" data-hide="Скрыть видеоинструкцию" onclick="toggleScreenshot(this)">
+                        <span class="video-btn-left">
+                            <span class="video-btn-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
+                            </span>
+                            <span class="toggle-btn-label">Показать видеоинструкцию (Продление подписки)</span>
+                        </span>
+                        <svg aria-hidden="true" class="video-btn-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="screenshot-content" style="display: none;">
+                        <video class="guide-video" controls playsinline muted preload="none" width="480" height="1040" poster="img/payment_renew_poster.webp">
+                            <source src="video/payment_renew.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+
+                <div class="sol-card">
+                    <b>1. Откройте раздел «Подписка» в боте</b>
+                    <p>Зайдите в <a href="https://t.me/cybercrab_cc_vpn_bot" target="_blank" rel="noopener noreferrer" class="cyber-link">@CyberCrab_cc_vpn_bot</a>, отправьте <code>/start</code> и нажмите кнопку <b>«Подписка»</b>. Убедитесь, что на балансе достаточно средств (если нет — сначала пополните баланс в блоке выше).</p>
+                </div>
+
+                <div class="sol-card">
+                    <b>2. Нажмите «Продлить подписку»</b>
+                    <p>В личном кабинете на экране вашей активной подписки прокрутите страницу вниз и нажмите синюю кнопку <b>«Продлить подписку»</b>. Здесь же можно включить <b>«Автопродление»</b> (списание за 3 дня до окончания) или нажать <b>«Сменить тариф»</b>.</p>
+                </div>
+
+                <div class="sol-card">
+                    <b>3. Выберите срок продления</b>
+                    <p>На экране <b>«Продлить подписку»</b> выберите нужный период — <b>30</b>, <b>90</b>, <b>180</b> или <b>360 дней</b> (рядом указаны скидки и ваш текущий баланс).</p>
+                </div>
+
+                <div class="sol-card">
+                    <b>4. Подтвердите продление</b>
+                    <p>Нажмите кнопку продления внизу экрана и дождитесь завершения обработки (1–2 секунды).</p>
+                </div>
+
+                <div class="sol-card" style="margin-bottom: 0;">
+                    <b>5. Проверьте новый срок действия</b>
+                    <p>Кабинет вернётся на экран подписки — оплаченные дни сразу прибавятся к оставшемуся сроку (например, с 30 до 60 дней). Перенастраивать приложение на устройствах не нужно.</p>
                 </div>
             </div>
+        </details>
 
-            <div class="sol-card">
-                <b>4. Выберите платёжную систему</b>
-                <p>В блоке <b>«Пополнение баланса»</b> выберите <b>Platega</b> или <b>СБП / Карта РФ (Cashera)</b>.</p>
-                <p>Также ниже в списке доступна оплата через <b>Telegram Stars</b> и <b>криптовалюту</b>.</p>
-                <div class="screenshot-spoiler">
-                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот (выбор платёжной системы)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (выбор платёжной системы)</button>
-                    <div class="screenshot-content" style="display: none;"><img src="img/payment/4.webp" alt="Выбор платёжной системы Platega или СБП / Карта РФ (Cashera) в разделе Баланс" width="720" height="1617" loading="lazy" decoding="async"></div>
-                </div>
-            </div>
-
-            <div class="sol-card">
-                <b>5. Укажите сумму и нажмите «Пополнить»</b>
-                <p>Выберите одну из готовых сумм (<b>100</b>, <b>300</b>, <b>500</b> или <b>1&nbsp;000&nbsp;₽</b>) либо введите нужную вручную в поле <b>«Введите сумму»</b>, затем нажмите <b>«Пополнить»</b>.</p>
-                <div class="screenshot-spoiler">
-                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот (ввод суммы и «Пополнить»)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (ввод суммы и «Пополнить»)</button>
-                    <div class="screenshot-content" style="display: none;"><img src="img/payment/5.webp" alt="Выбор или ввод суммы пополнения и кнопка Пополнить в личном кабинете CyberCrab" width="720" height="1451" loading="lazy" decoding="async"></div>
-                </div>
-            </div>
-
-            <div class="sol-card">
-                <b>6. Выберите свой банк и подтвердите оплату</b>
-                <p>Выберите ваш банк из списка (или отсканируйте QR-код СБП камерой телефона) и подтвердите перевод в приложении банка — на этом сама оплата завершена.</p>
-                <div class="screenshot-spoiler">
-                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот (выбор банка по СБП)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (выбор банка по СБП)</button>
-                    <div class="screenshot-content" style="display: none;"><img src="img/payment/6.webp" alt="Экран оплаты по СБП с QR-кодом и выбором банка" width="720" height="1451" loading="lazy" decoding="async"></div>
-                </div>
-            </div>
-
-            <div class="sol-card">
-                <b>7. Вернитесь в бота и проверьте зачисление</b>
-                <p>После оплаты нажмите <b>«Вернуться в магазин»</b> в приложении банка — появится экран <b>«Оплата прошла успешно!»</b> (в некоторых банках, например СберБанк Онлайн, этой кнопки нет — просто вернитесь в Telegram и закройте окно оплаты крестиком <b>×</b>). Затем нажмите <b>«← Назад»</b> в левом верхнем углу кабинета, чтобы перейти на экран баланса.</p>
-                <div class="screenshot-spoiler">
-                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот («Вернуться в магазин»)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот («Вернуться в магазин»)</button>
-                    <div class="screenshot-content" style="display: none;"><img src="img/payment/7.webp" alt="Кнопка Вернуться в магазин после подтверждения перевода в приложении банка" width="720" height="1451" loading="lazy" decoding="async"></div>
-                </div>
-                <div class="screenshot-spoiler">
-                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот («Оплата прошла успешно!»)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот («Оплата прошла успешно!»)</button>
-                    <div class="screenshot-content" style="display: none;"><img src="img/payment/8.webp" alt="Страница подтверждения успешной оплаты Platega" width="720" height="1451" loading="lazy" decoding="async"></div>
-                </div>
-                <div class="screenshot-spoiler">
-                    <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот (кнопка «← Назад»)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (кнопка «← Назад»)</button>
-                    <div class="screenshot-content" style="display: none;"><img src="img/payment/9.webp" alt="Кнопка Назад в левом верхнем углу окна CyberCrab Cabinet" width="720" height="1451" loading="lazy" decoding="async"></div>
-                </div>
-            </div>
-
-            <div class="sol-card">
-                <b>8. Оформление подписки в разделе «Подписка»</b>
-                <p>Откройте вкладку <b>«Подписка»</b> в нижней панели кабинета, выберите подходящий тариф (<b>Start</b>, <b>Premium</b> или <b>VIP</b>) и срок действия (<b>1, 3, 6 или 12 месяцев</b> со скидкой) и подтвердите оплату с баланса.</p>
-            </div>
-        </div>
-
-        <div class="info-box" style="margin-top: 0; margin-bottom: 15px;">
-            <div class="info-box-header">
-                <svg aria-hidden="true" class="box-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0 -14.9 -3" /><polyline points="4 4 5 8 9 7" /><path d="M4 13a8 8 0 0 0 14.9 3" /><polyline points="20 20 19 16 15 17" /></svg>
-                <span>Если баланс не обновился сразу</span>
-            </div>
-            Нажмите на <b>три точки (⋮)</b> в правом верхнем углу окна кабинета и выберите <b>«Обновить страницу»</b> — зачисленная сумма отобразится сразу.
-            <div class="screenshot-spoiler">
-                <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот (три точки в правом верхнем углу)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот (три точки в правом верхнем углу)</button>
-                <div class="screenshot-content" style="display: none;"><img src="img/payment/10.webp" alt="Кнопка с тремя точками в правом верхнем углу личного кабинета CyberCrab" width="720" height="1451" loading="lazy" decoding="async"></div>
-            </div>
-            <div class="screenshot-spoiler">
-                <button type="button" class="toggle-btn" aria-expanded="false" data-show="Показать скриншот («Обновить страницу»)" data-hide="Скрыть скриншот" onclick="toggleScreenshot(this)">Показать скриншот («Обновить страницу»)</button>
-                <div class="screenshot-content" style="display: none;"><img src="img/payment/11.webp" alt="Пункт Обновить страницу в меню личного кабинета CyberCrab" width="720" height="1451" loading="lazy" decoding="async"></div>
-            </div>
-        </div>
-
-        <div class="success-finish">
+        <div class="success-finish" style="margin-top: 15px;">
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
             <span>Готово! Подписка активирована — можно пользоваться V&ZeroWidthSpace;Р&ZeroWidthSpace;N</span>
         </div>
@@ -1496,11 +1639,28 @@
             }
             return;
         }
+        if (hash === '#pay-topup' || hash === '#pay-subscribe' || hash === '#pay-renew') {
+            showView('view-payment', { pushHistory: false, scroll: false });
+            const targetCard = document.getElementById(hash.slice(1));
+            if (targetCard) {
+                targetCard.open = true;
+                setTimeout(() => {
+                    targetCard.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+                }, 40);
+            }
+            return;
+        }
         const viewId = hash.slice(1);
         if (VALID_VIEWS.has(viewId)) {
             showView(viewId, { pushHistory: false, scroll: true });
         }
     }
+
+    document.querySelectorAll('details.tv-app-card').forEach(card => {
+        card.addEventListener('toggle', () => {
+            if (!card.open) pauseAllVideos(card);
+        });
+    });
 
     window.addEventListener('DOMContentLoaded', applyLocationHash);
     window.addEventListener('hashchange', applyLocationHash);
