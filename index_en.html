@@ -653,30 +653,8 @@
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 34px;
-        }
-        .ny-promo-banner {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 14px;
-            border-radius: 999px;
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.14) 0%, rgba(2, 199, 169, 0.14) 60%, rgba(251, 191, 36, 0.12) 100%);
-            border: 1px solid rgba(56, 189, 248, 0.42);
-            color: #e0f2fe;
-            font-size: 0.88rem;
-            font-weight: 700;
-            line-height: 1.35;
-        }
-        .ny-promo-banner svg {
-            width: 16px;
-            height: 16px;
-            color: #fbbf24;
-            flex-shrink: 0;
-        }
-        .ny-promo-banner strong {
-            color: #6ee7b7;
+            gap: 10px;
+            margin-bottom: 28px;
         }
         .billing-switcher {
             display: inline-flex;
@@ -1713,15 +1691,11 @@
             </div>
 
             <div class="billing-switcher-wrap">
-                <div class="ny-promo-banner">
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M2 12h20"/><path d="M4.93 4.93l14.14 14.14"/><path d="M19.07 4.93L4.93 19.07"/></svg>
-                    <span>New Year 2027 Offer: <strong>up to 30% off</strong> all plans through December&nbsp;31</span>
-                </div>
                 <div class="billing-switcher" role="group" aria-label="Billing period">
-                    <button type="button" class="period-btn" data-period="1" aria-pressed="true">1 mo <span class="period-badge">−15%</span></button>
-                    <button type="button" class="period-btn" data-period="3" aria-pressed="false">3 mo <span class="period-badge">−20%</span></button>
-                    <button type="button" class="period-btn" data-period="6" aria-pressed="false">6 mo <span class="period-badge">−25%</span></button>
-                    <button type="button" class="period-btn" data-period="12" aria-pressed="false">12 mo <span class="period-badge">−30%</span></button>
+                    <button type="button" class="period-btn" data-period="1" aria-pressed="true">1 mo</button>
+                    <button type="button" class="period-btn" data-period="3" aria-pressed="false">3 mo <span class="period-badge">−5%</span></button>
+                    <button type="button" class="period-btn" data-period="6" aria-pressed="false">6 mo <span class="period-badge">−15%</span></button>
+                    <button type="button" class="period-btn" data-period="12" aria-pressed="false">12 mo <span class="period-badge">−25%</span></button>
                 </div>
                 <p class="currency-hint">Prices are listed in RUB. You can also pay via Telegram Stars or cryptocurrency — the exact total is converted automatically inside the bot.</p>
             </div>
@@ -1733,10 +1707,10 @@
                     <p class="plan-sub">Essential plan for a personal phone or laptop</p>
                     <div class="plan-price-block">
                         <div class="plan-price-row">
-                            <span class="plan-price" data-role="monthly">170&nbsp;₽</span>
+                            <span class="plan-price" data-role="monthly">200&nbsp;₽</span>
                             <span class="plan-period" data-role="unit">/ 30 days</span>
                         </div>
-                        <div class="plan-price-sub" data-role="summary"><span>Total <strong>170&nbsp;₽</strong> for 1&nbsp;mo</span> <s class="plan-price-old">200&nbsp;₽</s></div>
+                        <div class="plan-price-sub" data-role="summary">Billed for 30 days</div>
                     </div>
 
                     <ul class="plan-features">
@@ -1778,10 +1752,10 @@
                     <p class="plan-sub">Best everyday balance with built-in ad &amp; tracker filtering</p>
                     <div class="plan-price-block">
                         <div class="plan-price-row">
-                            <span class="plan-price" data-role="monthly">~298&nbsp;₽</span>
+                            <span class="plan-price" data-role="monthly">350&nbsp;₽</span>
                             <span class="plan-period" data-role="unit">/ 30 days</span>
                         </div>
-                        <div class="plan-price-sub" data-role="summary"><span>Total <strong>~298&nbsp;₽</strong> for 1&nbsp;mo</span> <s class="plan-price-old">350&nbsp;₽</s></div>
+                        <div class="plan-price-sub" data-role="summary">Billed for 30 days</div>
                     </div>
 
                     <ul class="plan-features">
@@ -1823,10 +1797,10 @@
                     <p class="plan-sub">Unlimited traffic and maximum flexibility for home &amp; work</p>
                     <div class="plan-price-block">
                         <div class="plan-price-row">
-                            <span class="plan-price" data-role="monthly">425&nbsp;₽</span>
+                            <span class="plan-price" data-role="monthly">500&nbsp;₽</span>
                             <span class="plan-period" data-role="unit">/ 30 days</span>
                         </div>
-                        <div class="plan-price-sub" data-role="summary"><span>Total <strong>425&nbsp;₽</strong> for 1&nbsp;mo</span> <s class="plan-price-old">500&nbsp;₽</s></div>
+                        <div class="plan-price-sub" data-role="summary">Billed for 30 days</div>
                     </div>
 
                     <ul class="plan-features">
@@ -1868,7 +1842,7 @@
 
             <div class="pricing-note">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-                <span><strong>New Year offer through December&nbsp;31:</strong> <strong>−15% for 1&nbsp;mo · −20% for 3&nbsp;mo · −25% for 6&nbsp;mo · −30% for 12&nbsp;mo</strong>. A <strong>3-day free trial in the Telegram bot</strong> is available before purchasing any plan.</span>
+                <span>A <strong>3-day free trial in the Telegram bot</strong> is available before purchasing any plan. Multi-month discounts: <strong>−5% for 3&nbsp;mo · −15% for 6&nbsp;mo · −25% for 12&nbsp;mo</strong>.</span>
             </div>
 
             <div class="payment-trust-card" aria-label="Payment methods and refund guarantee">
@@ -2145,25 +2119,25 @@
 (function () {
     const PLANS = {
         start: {
-            1:  { monthly: '170\u00a0₽',  unit: '/ 30 days', total: '170\u00a0₽',       base: '200\u00a0₽' },
-            3:  { monthly: '160\u00a0₽',  unit: '/ mo',      total: '480\u00a0₽',       base: '600\u00a0₽' },
-            6:  { monthly: '150\u00a0₽',  unit: '/ mo',      total: '900\u00a0₽',       base: '1\u00a0200\u00a0₽' },
-            12: { monthly: '140\u00a0₽',  unit: '/ mo',      total: '1\u00a0680\u00a0₽', base: '2\u00a0400\u00a0₽' }
+            1:  { monthly: '200\u00a0₽',  unit: '/ 30 days', total: null,              base: null },
+            3:  { monthly: '190\u00a0₽',  unit: '/ mo',      total: '570\u00a0₽',       base: '600\u00a0₽' },
+            6:  { monthly: '170\u00a0₽',  unit: '/ mo',      total: '1\u00a0020\u00a0₽', base: '1\u00a0200\u00a0₽' },
+            12: { monthly: '150\u00a0₽',  unit: '/ mo',      total: '1\u00a0800\u00a0₽', base: '2\u00a0400\u00a0₽' }
         },
         premium: {
-            1:  { monthly: '~298\u00a0₽', unit: '/ 30 days', total: '~298\u00a0₽',      base: '350\u00a0₽' },
-            3:  { monthly: '280\u00a0₽',  unit: '/ mo',      total: '840\u00a0₽',       base: '1\u00a0050\u00a0₽' },
-            6:  { monthly: '~263\u00a0₽', unit: '/ mo',      total: '1\u00a0575\u00a0₽', base: '2\u00a0100\u00a0₽' },
-            12: { monthly: '245\u00a0₽',  unit: '/ mo',      total: '2\u00a0940\u00a0₽', base: '4\u00a0200\u00a0₽' }
+            1:  { monthly: '350\u00a0₽',  unit: '/ 30 days', total: null,              base: null },
+            3:  { monthly: '332\u00a0₽',  unit: '/ mo',      total: '997\u00a0₽',       base: '1\u00a0050\u00a0₽' },
+            6:  { monthly: '~298\u00a0₽', unit: '/ mo',      total: '1\u00a0785\u00a0₽', base: '2\u00a0100\u00a0₽' },
+            12: { monthly: '~263\u00a0₽', unit: '/ mo',      total: '3\u00a0150\u00a0₽', base: '4\u00a0200\u00a0₽' }
         },
         vip: {
-            1:  { monthly: '425\u00a0₽',  unit: '/ 30 days', total: '425\u00a0₽',       base: '500\u00a0₽' },
-            3:  { monthly: '400\u00a0₽',  unit: '/ mo',      total: '1\u00a0200\u00a0₽', base: '1\u00a0500\u00a0₽' },
-            6:  { monthly: '375\u00a0₽',  unit: '/ mo',      total: '2\u00a0250\u00a0₽', base: '3\u00a0000\u00a0₽' },
-            12: { monthly: '350\u00a0₽',  unit: '/ mo',      total: '4\u00a0200\u00a0₽', base: '6\u00a0000\u00a0₽' }
+            1:  { monthly: '500\u00a0₽',  unit: '/ 30 days', total: null,              base: null },
+            3:  { monthly: '475\u00a0₽',  unit: '/ mo',      total: '1\u00a0425\u00a0₽', base: '1\u00a0500\u00a0₽' },
+            6:  { monthly: '425\u00a0₽',  unit: '/ mo',      total: '2\u00a0550\u00a0₽', base: '3\u00a0000\u00a0₽' },
+            12: { monthly: '375\u00a0₽',  unit: '/ mo',      total: '4\u00a0500\u00a0₽', base: '6\u00a0000\u00a0₽' }
         }
     };
-    const PERIOD_LABEL = { 1: 'for 1\u00a0mo', 3: 'for 3\u00a0mo', 6: 'for 6\u00a0mo', 12: 'for 12\u00a0mo' };
+    const PERIOD_LABEL = { 3: 'for 3 mo', 6: 'for 6 mo', 12: 'for 12 mo' };
 
     const buttons = document.querySelectorAll('.period-btn');
     const cards = document.querySelectorAll('.plan-card[data-plan]');
